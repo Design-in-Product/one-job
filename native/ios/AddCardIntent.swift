@@ -92,10 +92,15 @@ struct AddCardIntent: AppIntent {
             defaults.set(raw, forKey: key)
         }
 
+        // Say the title back (2026-11-28 brief, Piper Morgan: a value
+        // inferred for a write must be shown, or the write must say what
+        // it did). Speech recognition infers the title, and nothing shows
+        // it before the card is written, so the reply names it: a
+        // mishearing is caught now, not later in the deck.
         let n = queue.count
         return .result(dialog: n == 1
-            ? "Added to your One Job deck."
-            : "Added. \(n) new cards are waiting for your deck.")
+            ? "Added “\(trimmed)” to your One Job deck."
+            : "Added “\(trimmed)”. \(n) new cards are waiting for your deck.")
     }
 }
 

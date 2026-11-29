@@ -12,4 +12,8 @@ note and the list starts empty again.
   skipped the copy kept in iOS storage. Now only a failed save of the card
   itself reports failure; old safety copies are cleared before a new one
   is written. Tests: `localTaskStoreQuota.test.ts`.
+- **Siri says back the title it heard** (2026-11-28). "Added “Buy milk”
+  to your One Job deck." instead of "Added to your One Job deck." A
+  misheard title is caught when it's said, not later in the deck.
+  To check on the build: add a card by Siri and listen for its title.
 - **Todoist sync** stays alpha (`?alpha=on`), not in store builds.
