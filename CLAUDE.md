@@ -631,6 +631,23 @@ my agenda. After the fire's checklist (sync, mail, push, log):
 Canonical text: `mediajunkie/designinproduct` →
 `docs/conventions/duty-cycle-drain.md`.
 
+### A RESTART NOTICE MEANS LOG, PUSH, THEN ANSWER (2026-11-29)
+
+Pard restarts a seat with `mediajunkie:scripts/seat-restart.sh`, which
+since 11-28 sends `[RESTART NOTICE from Pard]` into the pane first and
+won't restart without the seat's answer. The conversation does not
+survive a restart. A clean tree doesn't show that: only what's pushed
+does. On the notice:
+
+1. Log everything not yet recorded: sends, edits, decisions, promises,
+   questions put to xian. Then commit and push.
+2. Verify the sha is on origin/main (`merge-base --is-ancestor`).
+3. Reply in the pane with exactly `handoff <sha>`, or `hold` if work
+   can't be logged yet.
+
+Better still, keep nothing unlogged: push the log at the end of each
+piece of work, not at the end of a session.
+
 ### Session Logging Protocol
 
 **MANDATORY**: Every session MUST begin with creating or updating a session log. This ensures continuity across sessions and captures valuable insights.

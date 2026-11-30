@@ -12,7 +12,7 @@
 // return EVERY verdict, not just the happy one.
 
 import { describe, it, expect } from 'vitest';
-import { classifyHeading, parseAsk, OPEN_RANK, CLOSED_MARKERS, ageInDays, strandedAsks, openItemsOutsideOpen, asksOutsideOpen } from '../../../scripts/fleet-probe.mjs';
+import { classifyHeading, parseAsk, OPEN_RANK, CLOSED_MARKERS, ageInDays, strandedAsks, openItemsOutsideOpen, asksOutsideOpen, refuseArgs } from '../../../scripts/fleet-probe.mjs';
 
 describe('fleet probe heading classification', () => {
   it('ranks the three open markers, blocking first', () => {
@@ -174,5 +174,15 @@ describe('fleet probe: an Ask outside Open', () => {
   it('finds none when every Ask is in Open', () => {
     const full = '## Open\n\n### 🟡 22. UX walk\n**Ask:** add two cards.\n\n## Recorded, final\n\n### ✅ 49. Write-back\nApproved.\n';
     expect(asksOutsideOpen(full, openOf(full))).toEqual([]);
+  });
+});
+
+// 2026-11-29: run with `--help` to inspect it, the probe wrote a deck.
+describe('refuseArgs', () => {
+  it('lets a bare run through', () => {
+    expect(refuseArgs([])).toBeNull();
+  });
+  it('refuses --help, and says nothing was written', () => {
+    expect(refuseArgs(['--help'])).toMatch(/takes no arguments.*--help.*nothing written/);
   });
 });

@@ -267,7 +267,19 @@ const backup = {
 // its helpers; the guards above still check the live board on every run,
 // but a test run must not leave a new deck in docs/probe (it did, every
 // run, until 2026-10-14).
+//
+// It takes no arguments, and refuses any (2026-11-29 brief, Klatch: a
+// tool run to inspect it can overwrite what it would show). Until then
+// it ignored them, so `fleet-probe.mjs --help` wrote a deck.
+export function refuseArgs(args) {
+  if (args.length === 0) return null;
+  return `fleet-probe.mjs takes no arguments (got: ${args.join(' ')}); nothing written.\n` +
+    `Run it bare to deal docs/ATTENTION-ROLLUP.md into docs/probe/attention-deck-<today>.json.\n`;
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const refused = refuseArgs(process.argv.slice(2));
+  if (refused) { process.stderr.write(refused); process.exit(2); }
   mkdirSync('docs/probe', { recursive: true });
   const outPath = `docs/probe/attention-deck-${today()}.json`;
   writeFileSync(outPath, JSON.stringify(backup, null, 2));
