@@ -1,0 +1,37 @@
+{
+  "app": "one-job",
+  "version": 2,
+  "exportedAt": "2026-12-02T01:50:31.693Z",
+  "tasks": [
+    {
+      "id": "e2e7eccc-dd4d-47d4-a82f-7aaf185168f3",
+      "title": "UX walk, step 3: add two cards. What feels right and what doesn't?",
+      "description": "🟡 #22 · UX walk, step 3: add a card. What works and what doesn't?\n\nCoral's rec: Start with the + button. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-01 · waiting 110 days (since 2026-08-13)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-02T01:50:31.692Z",
+      "sortOrder": 1,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "14d33423-8afa-4d77-b64a-dd8fe598ac87",
+      "title": "Go for phone build 45, with three fixes since 44?",
+      "description": "🟡 #50 · Phone build 45: cut it now?\n\nCoral's rec: Go. Fix 2 closes a duplicate-card path, and fix 1 a lost-card path. On the go, I build to your Internal group first, as with 44.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-01 · waiting 6 days (since 2026-11-25)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-02T01:50:31.693Z",
+      "sortOrder": 2,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "9e063e56-99ec-48c3-a6b9-e2e380a10361",
+      "title": "Make `?remote` dev-server only?",
+      "description": "🟡 #51 · `?remote` works on the live site: limit it to dev?\n\nCoral's rec: Limit it, with a test first. It's a few lines in src/config.ts and closes an empty-deck scare that nobody needs.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-01 · waiting 4 days (since 2026-11-27)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-02T01:50:31.693Z",
+      "sortOrder": 3,
+      "source": "coral/attention-rollup"
+    }
+  ]
+}

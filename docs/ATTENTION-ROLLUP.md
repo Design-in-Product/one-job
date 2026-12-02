@@ -1,6 +1,6 @@
-# One Job — what needs xian · v117 (2026-10-28)
+# One Job — what needs xian · v118 (2026-12-01)
 
-**Cite as "Coral rollup v117".** One file, one URL:
+**Cite as "Coral rollup v118".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,10 +8,18 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-One thing is open for you:
+Three things are open for you:
 
+- **Phone build 45 (50):** three fixes since 44 are waiting for a
+  build. Go or not yet.
+- **`?remote` on the live site (51):** limit it to the dev server, or
+  leave it.
 - **UX walk (22):** step 3, adding a card. You said you'd come back to
   it "after a bit"; the question is in this item.
+
+Added on 12-01: 50 and 51 had been waiting on you in my logs since
+11-25 and 11-27, but they weren't on this board, so your deck never
+showed them.
 
 Done on 10-28: Todoist write-back, on your approval (49, archived). A
 card done here closes its task in Todoist at the next sync; undoing
@@ -44,6 +52,33 @@ https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-1
 **Ask:** UX walk, step 3: add two cards. What feels right and what doesn't?
 **Rec:** Start with the + button. If anything makes you hesitate,
 that's the thing to tell me.
+
+### 🟡 50. Phone build 45: cut it now?
+Three fixes have reached the web app since build 44 and are waiting for
+a phone build. The list, with a check step for each, is in
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/next.md
+1. A card said to Siri while the inbox was draining is no longer lost (11-08).
+2. A full phone no longer reports a saved card as "Add failed" (11-25). Before, a retry duplicated it.
+3. Siri says back the title it heard: "Added “Buy milk” to your One Job deck." (11-28).
+Todoist stays alpha and isn't in the build.
+**Where to act:** tell Coral "go for 45" (or "not yet") in session or through Janus.
+**Since:** 2026-11-25
+**Ask:** Go for phone build 45, with three fixes since 44?
+**Rec:** Go. Fix 2 closes a duplicate-card path, and fix 1 a lost-card
+path. On the go, I build to your Internal group first, as with 44.
+
+### 🟡 51. `?remote` works on the live site: limit it to dev?
+Adding `?remote` to the app's address, in any form (even `?remote=off`),
+switches it to a server store at 127.0.0.1 that isn't there, so the
+deck looks empty. Nothing is deleted: the cards on the device are
+untouched, and they come back without `?remote`. Nobody has reported
+it. The code says the flag is "for development", but nothing enforces
+that. Found 11-27, from the cross-pollination brief on strict flags.
+**Where to act:** say "limit it" or "leave it".
+**Since:** 2026-11-27
+**Ask:** Make `?remote` dev-server only?
+**Rec:** Limit it, with a test first. It's a few lines in
+src/config.ts and closes an empty-deck scare that nobody needs.
 
 ## Recorded, final (not re-asked)
 
