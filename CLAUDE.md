@@ -908,6 +908,9 @@ uvicorn main:app --reload --port 8000
 
 ```bash
 npm test                                  # the suite (vitest)
+                                          # Never `npm test | tail`: the pipe
+                                          # exits with tail's code (12-02 brief).
+                                          # Redirect to a file, then read $?.
 npx tsc --noEmit -p tsconfig.app.json     # typecheck (CI runs this too)
 npm run build                             # production build; also syncs demo.html
 npm run preview                           # serve the production build

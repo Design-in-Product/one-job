@@ -44,8 +44,17 @@ exec 1>&2
 # stale deletion plus a similar added file shows as R, not D, and was not
 # counted. Proven in a scratch clone: a stale `git mv` committed. Without
 # renames it is a D and an A, and the D is counted.
-staged_deletions=$(git diff --cached --no-renames --name-only --diff-filter=D | wc -l | tr -d ' ')
-[ "$staged_deletions" = "0" ] && exit 0
+#
+# Fail closed (2026-12-02 brief, Klatch: a pipe reports its LAST stage's
+# exit). This was `git diff ... | wc -l`, so a failed diff counted 0
+# deletions and the guard passed. Proven with a corrupt index in a scratch
+# clone: the old line passed the commit; this one refuses it.
+deletions=$(git diff --cached --no-renames --name-only --diff-filter=D) || {
+  echo "pre-commit: could not list staged deletions (git diff failed); refusing rather than assuming none."
+  exit 1
+}
+[ -z "$deletions" ] && exit 0
+staged_deletions=$(printf '%s\n' "$deletions" | wc -l | tr -d ' ')
 
 # Only fetch when there ARE deletions — keeps normal commits offline-fast.
 git fetch -q origin 2>/dev/null || {
@@ -54,7 +63,12 @@ git fetch -q origin 2>/dev/null || {
   exit 1
 }
 
-behind=$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)
+# Same rule: an uncountable distance was `|| echo 0`, read as "up to date".
+behind=$(git rev-list --count HEAD..origin/main 2>/dev/null) || {
+  echo "pre-commit: staging $staged_deletions deletion(s) but cannot compare with origin/main; refusing."
+  echo "            If the deletions are intended, commit with --no-verify."
+  exit 1
+}
 [ "$behind" = "0" ] && exit 0
 
 echo
