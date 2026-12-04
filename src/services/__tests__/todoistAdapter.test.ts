@@ -85,6 +85,27 @@ describe('TodoistSourceAdapter', () => {
     await expect(new TodoistSourceAdapter('bad', { projectId: 'p1', name: 'x' }).fetchCards())
       .rejects.toThrow(/Todoist refused the request: 401.*Unauthorized/);
   });
+
+  // 2026-12-03 brief (Weather): a fetch that skips what failed and goes
+  // on hands downstream a shorter list, and here a shorter list means
+  // cards that look closed upstream. Page 1 alone must never come back
+  // as the whole list.
+  it('throws, not page 1 alone, when a later page fails', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(page([task({ id: 'a' })], 'CUR'))
+      .mockResolvedValueOnce(new Response('', { status: 503, statusText: 'Service Unavailable' })));
+    await expect(new TodoistSourceAdapter('tok', { projectId: 'p1', name: 'x' }).fetchCards())
+      .rejects.toThrow(/Todoist refused the request: 503/);
+  });
+
+  it('throws when the connection drops mid-read', async () => {
+    const torn = new Response('{"results":[{"id":"a"', { status: 200 });
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(page([task({ id: 'a' })], 'CUR'))
+      .mockResolvedValueOnce(torn));
+    await expect(new TodoistSourceAdapter('tok', { projectId: 'p1', name: 'x' }).fetchCards())
+      .rejects.toThrow();
+  });
 });
 
 describe('listTodoistLists', () => {
