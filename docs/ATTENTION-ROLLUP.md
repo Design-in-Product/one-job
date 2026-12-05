@@ -1,6 +1,6 @@
-# One Job — what needs xian · v118 (2026-12-01)
+# One Job — what needs xian · v119 (2026-12-04)
 
-**Cite as "Coral rollup v118".** One file, one URL:
+**Cite as "Coral rollup v119".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -54,16 +54,17 @@ https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-1
 that's the thing to tell me.
 
 ### 🟡 50. Phone build 45: cut it now?
-Three fixes have reached the web app since build 44 and are waiting for
+Four fixes have reached the web app since build 44 and are waiting for
 a phone build. The list, with a check step for each, is in
 https://github.com/Design-in-Product/one-job/blob/main/docs/releases/next.md
 1. A card said to Siri while the inbox was draining is no longer lost (11-08).
 2. A full phone no longer reports a saved card as "Add failed" (11-25). Before, a retry duplicated it.
 3. Siri says back the title it heard: "Added “Buy milk” to your One Job deck." (11-28).
+4. Two tabs of the web app no longer erase each other's cards (12-04). The phone app has one view, so this mostly matters on the web; it rides along.
 Todoist stays alpha and isn't in the build.
 **Where to act:** tell Coral "go for 45" (or "not yet") in session or through Janus.
 **Since:** 2026-11-25
-**Ask:** Go for phone build 45, with three fixes since 44?
+**Ask:** Go for phone build 45, with four fixes since 44?
 **Rec:** Go. Fix 2 closes a duplicate-card path, and fix 1 a lost-card
 path. On the go, I build to your Internal group first, as with 44.
 

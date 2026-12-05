@@ -16,4 +16,14 @@ note and the list starts empty again.
   to your One Job deck." instead of "Added to your One Job deck." A
   misheard title is caught when it's said, not later in the deck.
   To check on the build: add a card by Siri and listen for its title.
+- **Two tabs open on one deck no longer erase each other's cards**
+  (2026-12-04). The deck was loaded once and every save wrote the whole
+  of it, so a card added or finished in one tab disappeared when the
+  other tab saved. Each action now re-reads the deck first if another
+  tab saved since, and an open tab redraws when the other one saves.
+  Undo history in a tab is cleared when another tab changes the deck
+  (undoing would erase that tab's work). It also stops an older build in
+  one tab writing its older format over a newer build's data. Matters on
+  the web app (browser tabs, installed app plus a tab); the phone app
+  has one view. Tests: `localTaskStoreTwoTabs.test.ts`.
 - **Todoist sync** stays alpha (`?alpha=on`), not in store builds.

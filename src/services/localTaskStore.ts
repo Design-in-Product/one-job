@@ -61,10 +61,12 @@ export class LocalTaskStore implements TaskStore {
   }
 
   activeDeckId(): string {
+    this.fresh();
     return this.activeDeck().id;
   }
 
   async getDecks(): Promise<InteriorDeck[]> {
+    this.fresh();
     return this.decks;
   }
 
@@ -73,6 +75,7 @@ export class LocalTaskStore implements TaskStore {
       the store is mechanism, entitlement is policy (data from a pro
       backup must load anywhere). */
   async createDeck(name?: string): Promise<InteriorDeck> {
+    this.fresh();
     let finalName = name?.trim();
     if (!finalName) {
       // Plain-english defaults (Xian, 2026-08-06): "deck 2", "deck 3"…
@@ -97,6 +100,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async switchDeck(id: string): Promise<void> {
+    this.fresh();
     if (!this.decks.some(d => d.id === id)) throw new Error('Unknown deck');
     this.activeId = id;
     try {
@@ -105,6 +109,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async renameDeck(id: string, name: string): Promise<InteriorDeck> {
+    this.fresh();
     const deck = this.decks.find(d => d.id === id);
     if (!deck) throw new Error('Unknown deck');
     const trimmed = name.trim();
@@ -117,6 +122,7 @@ export class LocalTaskStore implements TaskStore {
   /** Stamp a deck as an external service's destination and persist. The
       import path binds by this key, never by name (2026-09-14). */
   async bindDeckSource(deckId: string, source: string): Promise<void> {
+    this.fresh();
     const deck = this.decks.find(d => d.id === deckId);
     if (!deck) throw new Error('Unknown deck');
     if (deck.source === source) return;
@@ -128,6 +134,7 @@ export class LocalTaskStore implements TaskStore {
       stay, and a later import of the same list makes a new deck
       (xian, 2026-10-13: "no ability to re-attach implied"). */
   async unbindDeckSource(deckId: string): Promise<void> {
+    this.fresh();
     const deck = this.decks.find(d => d.id === deckId);
     if (!deck) throw new Error('Unknown deck');
     if (deck.source === undefined) return;
@@ -141,6 +148,7 @@ export class LocalTaskStore implements TaskStore {
       service, which still has them. The user's own decks keep
       deleteDeck's empty-only rule. One save, so Undo brings it back. */
   async deleteSourceDeck(deckId: string): Promise<number> {
+    this.fresh();
     const index = this.decks.findIndex(d => d.id === deckId);
     if (index === -1) throw new Error('Unknown deck');
     if (this.decks[index].source === undefined) {
@@ -162,6 +170,7 @@ export class LocalTaskStore implements TaskStore {
       LOCAL ids and provenance already stamped; this method is dumb on
       purpose (mechanism, not policy). */
   async addCardsToDeck(deckId: string, cards: Task[]): Promise<void> {
+    this.fresh();
     const deck = this.decks.find(d => d.id === deckId);
     if (!deck) throw new Error('Unknown deck');
     deck.cards.push(...cards);
@@ -172,6 +181,7 @@ export class LocalTaskStore implements TaskStore {
       closed upstream to Done, the service's order if asked for. The
       rules live in the domain (`applySourceSync`); nothing is removed. */
   async syncSourceDeck(deckId: string, plan: SourceSyncPlan): Promise<SourceSyncOutcome> {
+    this.fresh();
     const deck = this.decks.find(d => d.id === deckId);
     if (!deck) throw new Error('Unknown deck');
     const outcome = applySourceSync(deck.cards, plan);
@@ -184,6 +194,7 @@ export class LocalTaskStore implements TaskStore {
       stops refusing and gains its meaning. Nested cards must promote
       first: the move grammar stays one altitude at a time. */
   async moveCardToDeck(cardId: string, deckId: string): Promise<Task> {
+    this.fresh();
     const target = this.decks.find(d => d.id === deckId);
     if (!target) throw new Error('Unknown deck');
     const source = this.decks.find(d => d.cards.some(c => c.id === cardId));
@@ -223,6 +234,7 @@ export class LocalTaskStore implements TaskStore {
       on top in the order they had. The emptied deck stays until it is
       deleted. Returns how many cards moved. One save. */
   async moveAllCardsToDeck(fromDeckId: string, toDeckId: string): Promise<number> {
+    this.fresh();
     const from = this.decks.find(d => d.id === fromDeckId);
     const to = this.decks.find(d => d.id === toDeckId);
     if (!from || !to) throw new Error('Unknown deck');
@@ -246,6 +258,7 @@ export class LocalTaskStore implements TaskStore {
     deckId: string,
     target: { cardId: string } | { newCardInDeckId: string },
   ): Promise<Task> {
+    this.fresh();
     const index = this.decks.findIndex(d => d.id === deckId);
     if (index === -1) throw new Error('Unknown deck');
     const deck = this.decks[index];
@@ -292,6 +305,7 @@ export class LocalTaskStore implements TaskStore {
       sealed-card lesson generalized: no operation may bury or discard
       cards as a side effect). Never the last deck. */
   async deleteDeck(id: string): Promise<void> {
+    this.fresh();
     const index = this.decks.findIndex(d => d.id === id);
     if (index === -1) throw new Error('Unknown deck');
     if (this.decks[index].cards.length > 0) {
@@ -338,6 +352,29 @@ export class LocalTaskStore implements TaskStore {
   private storedVersion: number | null = null;
   private unknownTopLevel: Record<string, unknown> = {};
 
+  /** The stored document as this instance last read or wrote it. */
+  private lastSeen: string | null = null;
+
+  /** Another tab may have saved since we last looked (2026-12-04 brief,
+      Klatch: a premise of "nothing else holds this data" broke when a
+      second instance shared the database). The deck lives in memory and
+      each save writes the whole document, so a tab acting on what it
+      loaded earlier wrote the other tab's cards out of existence.
+      Every public method calls this first: if storage changed under us,
+      reload it before acting. Undo history is dropped, because it
+      describes a deck that no longer exists and undoing would erase the
+      other tab's work. Data from a newer build throws FutureDataError, as
+      at startup: refuse rather than write an older shape over it.
+      Tests: localTaskStoreTwoTabs.test.ts. */
+  private fresh() {
+    const now = localStorage.getItem(this.storageKey);
+    if (now === null || now === this.lastSeen) return;
+    this.loadDocument(migrateDocument(JSON.parse(now)));
+    this.lastSeen = now;
+    this.undoStack = [];
+    this.redoStack = [];
+  }
+
   private loadDocument(doc: { decks: InteriorDeck[] } & Record<string, unknown>) {
     if (typeof doc.schemaVersion === 'number') this.storedVersion = doc.schemaVersion;
     this.unknownTopLevel = Object.fromEntries(
@@ -362,6 +399,9 @@ export class LocalTaskStore implements TaskStore {
     } catch { /* preference only */ }
     this.activeDeck(); // resolve now so a stale pointer heals immediately
     this.housekeep();
+    // Whatever startup read or wrote is what we have seen. (Startup may
+    // not save at all, so saveTasks alone would leave this unset.)
+    this.lastSeen = localStorage.getItem(this.storageKey);
   }
 
   // ---- Done→Archive housekeeping (Xian, 2026-07-29) ---------------------
@@ -546,10 +586,12 @@ export class LocalTaskStore implements TaskStore {
   private static readonly UNDO_DEPTH = 500;
 
   canUndo(): boolean {
+    this.fresh();
     return this.undoStack.length > 0;
   }
 
   canRedo(): boolean {
+    this.fresh();
     return this.redoStack.length > 0;
   }
 
@@ -557,6 +599,7 @@ export class LocalTaskStore implements TaskStore {
       Xian, 2026-08-06). Any NEW user action clears redo: no forked
       histories, just a line you can walk both ways until you act. */
   async redoLast(): Promise<boolean> {
+    this.fresh();
     const next = this.redoStack.pop();
     if (next === undefined) return false;
     const current = localStorage.getItem(this.storageKey);
@@ -572,6 +615,7 @@ export class LocalTaskStore implements TaskStore {
       otherwise repeated undo would bounce between two states instead of
       walking history (regression-tested). */
   async undoLast(): Promise<boolean> {
+    this.fresh();
     const prev = this.undoStack.pop();
     if (prev === undefined) return false;
     const current = localStorage.getItem(this.storageKey);
@@ -603,6 +647,7 @@ export class LocalTaskStore implements TaskStore {
     // retry duplicated it, and the native mirror below was skipped).
     // Tests: localTaskStoreQuota.test.ts.
     localStorage.setItem(this.storageKey, serialized);
+    this.lastSeen = serialized;
     mirrorToNativeStorage(this.storageKey, serialized);
     const safely = (what: string, write: () => void) => {
       try { write(); } catch (err) { console.warn(`LocalTaskStore: saved, but the ${what} could not be written:`, err); }
@@ -625,6 +670,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async getAllTasks(): Promise<Task[]> {
+    this.fresh();
     return sortTasks([...this.tasks]);
   }
 
@@ -643,6 +689,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async createTask(title: string, description?: string): Promise<Task> {
+    this.fresh();
     const sortOrder = topSortOrder(this.tasks);
     const newTask: Task = {
       id: uuidv4(),
@@ -662,6 +709,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async updateTask(id: string, updates: { title?: string; description?: string }): Promise<Task> {
+    this.fresh();
     const task = this.findTask(id);
     // Validate BEFORE assigning — a refused update must leave the card
     // untouched, not half-written.
@@ -699,6 +747,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async completeTask(id: string): Promise<Task> {
+    this.fresh();
     const found = this.findTask(id);
     this.refuseIfUnfinishedInside(found);
     const task = applyCompletion(found);
@@ -708,6 +757,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async deferTask(id: string): Promise<Task> {
+    this.fresh();
     const task = applyDeferral(this.findTask(id), this.tasks);
     this.saveTasks();
     recordCardDeferred(task.deferralCount ?? 0);
@@ -715,6 +765,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async uncompleteTask(id: string): Promise<Task> {
+    this.fresh();
     // Un-done returns the card to the TOP of whichever deck holds it:
     // sortOrder for the main deck, array order for interior decks.
     const deck = this.tasks.some(t => t.id === id)
@@ -745,6 +796,7 @@ export class LocalTaskStore implements TaskStore {
       A top-level card has no parent to rise past — that's an error. The
       promoted card lands newest-on-top of its new home. */
   async promoteCard(id: string): Promise<Task> {
+    this.fresh();
     const parentCard = findParentOfCard(this.tasks, id);
     if (!parentCard) throw new Error('Card is already at the top level');
     const card = this.removeCard(id);
@@ -764,6 +816,7 @@ export class LocalTaskStore implements TaskStore {
       creating the deck if the target has none. Newest-on-top. Rejects
       moving a card into itself or into its own descendant (no cycles). */
   async moveCardInto(id: string, targetId: string): Promise<Task> {
+    this.fresh();
     if (id === targetId) throw new Error('Cannot move a card into itself');
     const card = findCardById(this.tasks, id);
     if (!card) throw new Error('Task not found');
@@ -788,6 +841,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async createSubstack(taskId: string, name: string | null): Promise<InteriorDeck> {
+    this.fresh();
     const task = this.findTask(taskId);
     // A completed card is sealed — no new decks, no new cards (Xian,
     // 2026-07-26: "we can't allow cards to be added to finished cards").
@@ -805,6 +859,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async addSubstackTask(substackId: string, title: string, description?: string): Promise<Task> {
+    this.fresh();
     const deck = findDeckById(this.tasks, substackId);
     if (!deck) throw new Error('Substack not found');
     // Don't add work into a deck owned by a completed card — it would be
@@ -827,6 +882,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async completeSubstackTask(id: string): Promise<Task> {
+    this.fresh();
     const deck = findDeckOfCard(this.tasks, id);
     const card = deck?.cards.find(c => c.id === id);
     if (!card) throw new Error('Substack task not found');
@@ -842,6 +898,7 @@ export class LocalTaskStore implements TaskStore {
   // is actually in, so a stale UI can never skip a card down the chain.
 
   async archiveTask(id: string): Promise<Task> {
+    this.fresh();
     const task = this.findTask(id);
     if (cardRoom(task) !== 'done') throw new Error('Only done cards can be archived — complete it first');
     applyArchive(task);
@@ -850,6 +907,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async unarchiveTask(id: string): Promise<Task> {
+    this.fresh();
     const task = this.findTask(id);
     if (cardRoom(task) !== 'archive') throw new Error('Card is not archived');
     applyUnarchive(task);
@@ -858,6 +916,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async trashTask(id: string): Promise<Task> {
+    this.fresh();
     const task = this.findTask(id);
     if (cardRoom(task) !== 'archive') throw new Error('Only archived cards can be trashed — archive it first');
     applyTrash(task);
@@ -866,6 +925,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async restoreFromTrash(id: string): Promise<Task> {
+    this.fresh();
     const task = this.findTask(id);
     if (cardRoom(task) !== 'trash') throw new Error('Card is not in the trash');
     applyRestoreFromTrash(task);
@@ -878,6 +938,7 @@ export class LocalTaskStore implements TaskStore {
       2026-07-29) — the user already threw them away; the trash room is
       the confirmation. Still session-undoable like any other mutation. */
   async emptyTrash(): Promise<number> {
+    this.fresh();
     let removed = 0;
     const sweep = (cards: Task[]): Task[] =>
       cards
@@ -903,6 +964,7 @@ export class LocalTaskStore implements TaskStore {
       right on a trashed card purges it one-tap (Xian's call — "cards in
       the trash are not protected"). */
   async purgeTask(id: string): Promise<void> {
+    this.fresh();
     const holder = this.tasks.some(t => t.id === id)
       ? this.tasks
       : findDeckOfCard(this.tasks, id)?.cards;
@@ -916,6 +978,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async deferSubstackTask(id: string): Promise<Task> {
+    this.fresh();
     const deck = findDeckOfCard(this.tasks, id);
     if (!deck) throw new Error('Substack task not found');
     const index = deck.cards.findIndex(c => c.id === id);
@@ -933,6 +996,7 @@ export class LocalTaskStore implements TaskStore {
    * (completion, timestamps, deferral count, sort order).
    */
   async restoreTask(snapshot: Task): Promise<void> {
+    this.fresh();
     const holder = this.tasks.some(t => t.id === snapshot.id)
       ? this.tasks
       : findDeckOfCard(this.tasks, snapshot.id)?.cards;
@@ -943,6 +1007,7 @@ export class LocalTaskStore implements TaskStore {
   }
 
   async importTasks(payload: Task[] | { decks: InteriorDeck[] }): Promise<void> {
+    this.fresh();
     // Two shapes: a bare card list (legacy v1/v2 backups — always
     // single-deck, since root decks didn't exist yet) becomes the sole
     // root deck via migrateDocument's existing wrapping. `{ decks }`
@@ -982,6 +1047,7 @@ export class LocalTaskStore implements TaskStore {
       imported card was a shadow of an existing one. A copy must be its own
       cards: regenerate every id (Xian's call — "import-N", editable). */
   async importAsSubdeck(tasks: Task[], name?: string): Promise<void> {
+    this.fresh();
     const migrated = migrateDocument(tasks).decks.flatMap(d => d.cards).map(reviveTask);
     if (migrated.length === 0) return;
     const incoming = this.regenerateIds(migrated);

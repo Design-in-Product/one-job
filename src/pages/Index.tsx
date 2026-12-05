@@ -140,6 +140,18 @@ const Index = () => {
     return () => window.removeEventListener(INBOX_LANDED_EVENT, onLanded);
   }, [refreshTasks]);
 
+  // Another tab saved the deck (2026-12-04): show it now. The store
+  // already reloads before acting (LocalTaskStore.fresh), so this is only
+  // about not showing cards the other tab finished. 'storage' fires in
+  // OTHER tabs only, so a save here never loops back.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === 'oneJobTasks' || e.key === 'oneJobDemoTasks') refreshTasks();
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [refreshTasks]);
+
   // --- NEW: handleUpdateTask function to send PUT request for title/description ---
   const handleUpdateTask = async (taskId: string, updates: { title?: string; description?: string }) => {
     try {

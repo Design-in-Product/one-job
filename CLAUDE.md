@@ -342,6 +342,11 @@ architecture.
      (`deferTask`), never a status.
    - Saved data carries a `schemaVersion`. An older build must never
      overwrite data saved by a newer one.
+   - **Another tab may have saved.** Every public `LocalTaskStore`
+     method starts with `this.fresh()`, which re-reads storage if it
+     changed (2026-12-04: two tabs erased each other's cards). A new
+     method must too; `localTaskStoreTwoTabs.test.ts` fails if one
+     doesn't.
 
 3. **A new card takes the top, whoever adds it.** A card said to Siri
    or added by a Shortcut lands on top, exactly like one typed in
