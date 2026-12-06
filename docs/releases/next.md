@@ -27,3 +27,5 @@ note and the list starts empty again.
   the web app (browser tabs, installed app plus a tab); the phone app
   has one view. Tests: `localTaskStoreTwoTabs.test.ts`.
 - **Todoist sync** stays alpha (`?alpha=on`), not in store builds.
+  Fixed in alpha (2026-12-05): undoing a card while a sync was closing
+  its task in Todoist no longer gets reversed on the next sync.

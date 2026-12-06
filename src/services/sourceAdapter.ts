@@ -235,6 +235,7 @@ export async function syncFromSource(
   const writes = { ...noWrites };
   const agreed: AgreedState | undefined = opts.agreed && { ...opts.agreed };
   const reopened = new Set<string>();
+  const closedNow = new Set<string>();
   if (agreed && (adapter.closeUpstream || adapter.reopenUpstream)) {
     for (const c of mine) {
       const id = c.externalId!;
@@ -243,9 +244,13 @@ export async function syncFromSource(
         : !c.completed && closed.has(id) && agreed[id] === 'closed' ? adapter.reopenUpstream
         : undefined;
       if (!write) continue;
+      // Which write this is, decided NOW. `c` is the store's live card, and
+      // the user can change it while the write is on the network: re-reading
+      // c.completed afterwards recorded a close as a reopen (12-05 brief).
+      const closing = c.completed;
       try {
         await write.call(adapter, id);
-        if (c.completed) { writes.closedUpstream++; agreed[id] = 'closed'; }
+        if (closing) { writes.closedUpstream++; agreed[id] = 'closed'; closedNow.add(id); }
         else { writes.reopenedUpstream++; agreed[id] = 'open'; reopened.add(id); }
       } catch (err) {
         writes.writeFailed++;
@@ -271,7 +276,12 @@ export async function syncFromSource(
       if (c.source !== adapter.service || !c.externalId) continue;
       const id = c.externalId;
       seen.add(id);
-      const there = stillOpen.has(id) || reopened.has(id) ? 'open' : 'closed';
+      // What is true THERE now, not what the fetch said before our writes:
+      // a task this sync closed is closed, even though the open list it
+      // read still has it (12-05 brief: a stale read overwrote the write's
+      // honest record, so an undo made during the close was lost).
+      const there = closedNow.has(id) ? 'closed'
+        : stillOpen.has(id) || reopened.has(id) ? 'open' : 'closed';
       const here = c.completed ? 'closed' : 'open';
       if (here === there) agreed[id] = here;
       else if (!(id in agreed) && here === 'closed') agreed[id] = 'closed';

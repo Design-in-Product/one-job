@@ -423,6 +423,28 @@ describe('syncFromSource write-back (R3.4, xian 2026-10-28)', () => {
     expect(up.writes).toEqual([]);
   });
 
+  // 2026-12-05 brief (Klatch: a final write from a stale read overwrote
+  // the honest winner). The sync closes the task upstream, then records
+  // what both sides agree on, reading "there" from the open list it
+  // fetched BEFORE the close. If the user undid the card while the close
+  // was on the network, that stale read said "open" on both sides and
+  // overwrote the "closed" the write had just recorded. The next sync
+  // then completed the card again: the undo was lost.
+  it('undone while the close is on the network: the undo holds, and the task is reopened', async () => {
+    const { store, up, sync, agreed } = await connected(['a']);
+    const id = (await cardOf(store, 'a')).id;
+    await store.completeTask(id);
+    const close = up.closeUpstream.bind(up);
+    up.closeUpstream = async (eid: string) => { await close(eid); await store.uncompleteTask(id); };
+    await sync();
+    expect(up.closed.has('a')).toBe(true);
+    expect(agreed().a).toBe('closed');
+    up.closeUpstream = close;
+    await sync();
+    expect(up.writes).toEqual(['close a', 'reopen a']);
+    expect((await cardOf(store, 'a')).completed).toBe(false);
+  });
+
   it('undone after the close reopens the task upstream, and the card stays open here', async () => {
     const { store, up, sync } = await connected(['a']);
     const id = (await cardOf(store, 'a')).id;
