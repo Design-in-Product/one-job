@@ -55,6 +55,18 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 50. Phone build 45: cut it, test it, Pilot it (closed 2026-12-07)
+Opened 11-25 when fixes for 45 began to collect (added to the board on
+12-01). xian, through Janus, 12-07: "OneJob yes to phone build 45".
+1.1.1 (45) was uploaded to Internal the same afternoon. He then said
+"45 also to pilot, yes", after a Siri test whose full steps he asked
+to have on a card. He ran steps 1 to 5 on 45 ("the new feature works
+as expected"; "second test successful"; adding, finishing and undoing
+work too). Siri said the title back, both queued cards arrived once
+each. 45 was attached to Pilot and submitted for Beta App Review on
+12-07; Apple approved it within minutes. Pilot's 1 outside tester now
+has 45.
+
 ### ✅ 40. The agent's deck, through Todoist (design settled 2026-10-12)
 Opened 10-03 as the agent's-deck question. xian's insight (10-11): no
 special agent deck; the agent's deck is a second list in a back-end

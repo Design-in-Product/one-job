@@ -1,6 +1,6 @@
-# One Job — what needs xian · v121 (2026-12-07)
+# One Job — what needs xian · v122 (2026-12-07)
 
-**Cite as "Coral rollup v121".** One file, one URL:
+**Cite as "Coral rollup v122".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,17 +8,16 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Three things are open for you:
+Two things are open for you:
 
-- **Siri test on build 45 (50):** the steps are in the item, phone
-  only. When it passes, I send 45 to Pilot (your yes, 12-07).
 - **`?remote` on the live site (51):** limit it to the dev server, or
   leave it.
 - **UX walk (22):** step 3, adding a card. You said you'd come back to
   it "after a bit"; the question is in this item.
 
-Done on 12-07: build 1.1.1 (45) is in Internal on your go (50, now
-asking about Pilot). onejob.co/llms.txt is live on your yes, with no
+Done on 12-07: build 1.1.1 (45) is in Internal and Pilot. Your Siri
+test passed, steps 1 to 5; Apple approved it for outside testers within
+minutes, and Pilot's 1 tester has it (50, archived). onejob.co/llms.txt is live on your yes, with no
 license yet (through Janus and Duet).
 
 Added on 12-01: 50 and 51 had been waiting on you in my logs since
@@ -46,7 +45,7 @@ In progress, mine, nothing needed from you:
 
 ### 🟡 22. UX walk, step 3: add a card. What works and what doesn't?
 You said on 10-16 you're ready. Step 3 is adding a card. On the phone
-(43 or 44), add two cards the way you normally would: one from the
+(45), add two cards the way you normally would: one from the
 red + button, one from the long-press menu. Watch the form, the
 keyboard, and where each card lands. Then tell me what felt right and
 what didn't, in any form. Your words so far:
@@ -56,34 +55,6 @@ https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-1
 **Ask:** UX walk, step 3: add two cards. What feels right and what doesn't?
 **Rec:** Start with the + button. If anything makes you hesitate,
 that's the thing to tell me.
-
-### 🟡 50. Siri test on build 45: did it pass?
-Your yes, 12-07: "45 also to pilot, yes, and I can do that test
-first." I send 45 to Pilot when you say it passed. About two minutes,
-phone only.
-**Steps:**
-1. **Be on 45.** Open the TestFlight app and tap One Job. It should
-   say 1.1.1 (45). If you see Install or Update, tap it and wait.
-2. **Say:** "Hey Siri, add a card to One Job." Siri asks for the
-   title. Say "Buy milk".
-3. **Listen.** Pass: Siri says "Added “Buy milk” to your One Job
-   deck." Also a pass: "Added “Buy milk”. 2 new cards are waiting for
-   your deck." That means another Siri card is still waiting from
-   before. Fail: "Added to your One Job deck." with no title; that is
-   build 44, so go back to step 1. If the title is wrong, that's the
-   new check working (it caught a mishearing): tell me what it said.
-4. **Open One Job.** Pass: "Buy milk" is the top card, once. Fail: it
-   is missing or there twice.
-5. **Optional:** without opening the app, add two cards by Siri one
-   after the other. The second reply should say "2 new cards are
-   waiting". Open the app: both are there, once each.
-Then swipe the test cards away as done.
-**Where to act:** your phone; then tell Coral, Janus or Duet "45
-passed", or what you heard and saw.
-**Since:** 2026-12-07
-**Ask:** Siri test on build 45 (steps here): did it pass?
-**Rec:** Steps 1 to 4 are enough. On "passed" I add 45 to Pilot (its
-1 outside tester) and submit it for Apple's beta review.
 
 ### 🟡 51. `?remote` works on the live site: limit it to dev?
 Adding `?remote` to the app's address, in any form (even `?remote=off`),
