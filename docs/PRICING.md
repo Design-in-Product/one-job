@@ -105,6 +105,16 @@ Three options, in rough order of my preference:
    anyone looks closely — and someone will, because the landing page
    links the repo.
 
+**Timing, 2026-12-07 (Coral, asked by Janus for xian's license card):**
+option 1 rests on the paid features living server-side, and today they
+don't. Todoist two-way sync (Pro item 1) runs in the client, and the
+wall is a device flag. So my recommendation is: no license for now, then
+Apache-2.0 when the first paid feature needs a server (multi-device sync).
+Apache over MIT for its patent grant and its trademark clause, which
+keeps the name xian's. Reasons in full:
+`designinproduct:docs/mail/memo-coral-to-janus-cc-xian-onejob-llms-and-license-view-2026-12-07.md`.
+xian decides.
+
 Xian's instinct ("few people are GitHub savvy") is the right risk read
 either way: the paying audience buys convenience, not code. The license
 choice is about community and story, not revenue protection.
