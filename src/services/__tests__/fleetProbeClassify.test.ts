@@ -12,7 +12,7 @@
 // return EVERY verdict, not just the happy one.
 
 import { describe, it, expect } from 'vitest';
-import { classifyHeading, parseAsk, OPEN_RANK, CLOSED_MARKERS, ageInDays, strandedAsks, openItemsOutsideOpen, asksOutsideOpen, refuseArgs } from '../../../scripts/fleet-probe.mjs';
+import { classifyHeading, parseAsk, describeCard, OPEN_RANK, CLOSED_MARKERS, ageInDays, strandedAsks, openItemsOutsideOpen, asksOutsideOpen, refuseArgs } from '../../../scripts/fleet-probe.mjs';
 
 describe('fleet probe heading classification', () => {
   it('ranks the three open markers, blocking first', () => {
@@ -62,6 +62,7 @@ describe('fleet probe ask extraction', () => {
       ask: 'Ship 1.0 now? Say go and I prep everything you need.',
       rec: 'Go. Nothing about the white screen should delay the store.',
       since: null, // absent here on purpose — the **Since:** guard is what catches it
+      steps: null,
     });
   });
 
@@ -184,5 +185,41 @@ describe('refuseArgs', () => {
   });
   it('refuses --help, and says nothing was written', () => {
     expect(refuseArgs(['--help'])).toMatch(/takes no arguments.*--help.*nothing written/);
+  });
+});
+
+// 2026-12-07, xian: "I can do that test first if I have the full steps
+// in a card." A card carried only the Ask and Rec, so steps written in
+// an item never reached his phone. An optional **Steps:** block now
+// rides on the card's back, line breaks kept, so a numbered list still
+// reads as one.
+describe('steps on the card (optional **Steps:** block)', () => {
+  const body = [
+    'Context for the board only.',
+    '**Steps:**',
+    '1. Open TestFlight.',
+    '   It should say 45.',
+    '2. Say "Hey Siri".',
+    '**Since:** 2026-12-07',
+    '**Ask:** Did it pass?',
+    '**Rec:** Steps 1 to 2 are enough.',
+  ].join('\n');
+
+  it('keeps the steps with their line breaks', () => {
+    expect(parseAsk(body).steps).toBe('1. Open TestFlight.\n   It should say 45.\n2. Say "Hey Siri".');
+  });
+
+  it('puts the steps on the card, between the heading and the rec', () => {
+    const item = { heading: '🟡 50. Siri test', ...parseAsk(body) };
+    const d = describeCard(item, '2026-12-07');
+    expect(d).toContain('1. Open TestFlight.\n   It should say 45.\n2. Say "Hey Siri".');
+    expect(d.indexOf('Open TestFlight')).toBeGreaterThan(d.indexOf('#50'));
+    expect(d.indexOf('Open TestFlight')).toBeLessThan(d.indexOf("Coral's rec"));
+  });
+
+  it('leaves a card without steps as it was', () => {
+    const item = { heading: '🟡 51. Thing', ...parseAsk('**Ask:** Go?\n**Rec:** Yes.\n**Since:** 2026-12-01') };
+    expect(describeCard(item, '2026-12-07')).toBe(
+      "🟡 #51 · Thing\n\nCoral's rec: Yes.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-07 · waiting 6 days (since 2026-12-01)");
   });
 });

@@ -1,35 +1,35 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-07T22:26:35.704Z",
+  "exportedAt": "2026-12-07T22:49:10.015Z",
   "tasks": [
     {
-      "id": "f3923fcc-5e23-4788-8853-5d61f02a94ed",
+      "id": "7be862f0-422e-4bc9-a8f8-ce81f0b30607",
       "title": "UX walk, step 3: add two cards. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 3: add a card. What works and what doesn't?\n\nCoral's rec: Start with the + button. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-07 · waiting 116 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-07T22:26:35.704Z",
+      "createdAt": "2026-12-07T22:49:10.015Z",
       "sortOrder": 1,
       "source": "coral/attention-rollup"
     },
     {
-      "id": "9638f176-be83-4d88-adaf-2ed3816149ef",
-      "title": "Build 45 in Internal: send it to Pilot too?",
-      "description": "🟡 #50 · Build 45 is in Internal: send it to Pilot too?\n\nCoral's rec: Yes, once you've added one card by Siri on 45 and heard the title back. That's the one change you'd notice.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-07 · waiting 0 days (since 2026-12-07)",
+      "id": "8eeb3380-b566-4845-9def-4b0668ff183b",
+      "title": "Siri test on build 45 (steps here): did it pass?",
+      "description": "🟡 #50 · Siri test on build 45: did it pass?\n\n1. **Be on 45.** Open the TestFlight app and tap One Job. It should\n   say 1.1.1 (45). If you see Install or Update, tap it and wait.\n2. **Say:** \"Hey Siri, add a card to One Job.\" Siri asks for the\n   title. Say \"Buy milk\".\n3. **Listen.** Pass: Siri says \"Added “Buy milk” to your One Job\n   deck.\" Also a pass: \"Added “Buy milk”. 2 new cards are waiting for\n   your deck.\" That means another Siri card is still waiting from\n   before. Fail: \"Added to your One Job deck.\" with no title; that is\n   build 44, so go back to step 1. If the title is wrong, that's the\n   new check working (it caught a mishearing): tell me what it said.\n4. **Open One Job.** Pass: \"Buy milk\" is the top card, once. Fail: it\n   is missing or there twice.\n5. **Optional:** without opening the app, add two cards by Siri one\n   after the other. The second reply should say \"2 new cards are\n   waiting\". Open the app: both are there, once each.\nThen swipe the test cards away as done.\n\nCoral's rec: Steps 1 to 4 are enough. On \"passed\" I add 45 to Pilot (its 1 outside tester) and submit it for Apple's beta review.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-07 · waiting 0 days (since 2026-12-07)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-07T22:26:35.704Z",
+      "createdAt": "2026-12-07T22:49:10.015Z",
       "sortOrder": 2,
       "source": "coral/attention-rollup"
     },
     {
-      "id": "b8e37fd6-eaa0-4a12-b46a-d53da82dcde2",
+      "id": "c56f99db-1d3f-40b0-9629-79bda2214652",
       "title": "Make `?remote` dev-server only?",
       "description": "🟡 #51 · `?remote` works on the live site: limit it to dev?\n\nCoral's rec: Limit it, with a test first. It's a few lines in src/config.ts and closes an empty-deck scare that nobody needs.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-07 · waiting 10 days (since 2026-11-27)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-07T22:26:35.704Z",
+      "createdAt": "2026-12-07T22:49:10.015Z",
       "sortOrder": 3,
       "source": "coral/attention-rollup"
     }

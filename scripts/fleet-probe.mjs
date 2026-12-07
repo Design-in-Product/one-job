@@ -203,7 +203,25 @@ export const parseAsk = body => {
     const m = body.match(new RegExp(`\\*\\*${label}:\\*\\*\\s*([\\s\\S]*?)(?=\\n\\*\\*|\\n### |$)`));
     return m ? m[1].trim().replace(/\s+/g, ' ') : null;
   };
-  return { ask: grab('Ask'), rec: grab('Rec'), since: grab('Since') };
+  // **Steps:** (2026-12-07) keeps its line breaks: it is a list the
+  // reader follows on the phone, not a sentence. Trailing spaces go.
+  const steps = body.match(/\*\*Steps:\*\*\s*\n([\s\S]*?)(?=\n\*\*|\n### |$)/);
+  return {
+    ask: grab('Ask'), rec: grab('Rec'), since: grab('Since'),
+    steps: steps ? steps[1].replace(/[ \t]+$/gm, '').trim() : null,
+  };
+};
+
+// The back of a dealt card: provenance, then the steps if the item has
+// any (xian, 12-07: "the full steps in a card"), then the rec.
+export const describeCard = (item, today) => {
+  const num = (item.heading.match(/\b(\d+[a-z]?(?:\/\d+[a-z]?)*)\./) || [, '?'])[1];
+  const marker = [...item.heading.trim()][0];
+  return `${marker} #${num} · ${item.heading.replace(/^\S+\s*/, '').replace(/^\d+[a-z]?\.\s*/, '')}` +
+    (item.steps ? `\n\n${item.steps}` : '') +
+    (item.rec ? `\n\nCoral's rec: ${item.rec}` : '') +
+    `\n\nFull context: docs/ATTENTION-ROLLUP.md` +
+    `\n— dealt by Coral · ${today} · waiting ${ageInDays(item.since, today)} days (since ${item.since})`;
 };
 
 for (const i of openItems) Object.assign(i, parseAsk(i.body));
@@ -238,16 +256,10 @@ const today = () => new Date().toLocaleDateString('en-CA');
 const tasks = openItems.map((item, i) => {
   // Title = the ask itself, so the face of the card is the question.
   // Number + status stay as a short prefix for provenance and triage.
-  const num = (item.heading.match(/\b(\d+[a-z]?(?:\/\d+[a-z]?)*)\./) || [, '?'])[1];
-  const marker = [...item.heading.trim()][0];
   return {
     id: randomUUID(),
     title: item.ask,
-    description:
-      `${marker} #${num} · ${item.heading.replace(/^\S+\s*/, '').replace(/^\d+[a-z]?\.\s*/, '')}` +
-      (item.rec ? `\n\nCoral's rec: ${item.rec}` : '') +
-      `\n\nFull context: docs/ATTENTION-ROLLUP.md` +
-      `\n— dealt by Coral · ${today()} · waiting ${ageInDays(item.since, today())} days (since ${item.since})`,
+    description: describeCard(item, today()),
     completed: false,
     status: 'todo',
     createdAt: new Date().toISOString(),

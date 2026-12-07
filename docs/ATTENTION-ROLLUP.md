@@ -1,6 +1,6 @@
-# One Job — what needs xian · v120 (2026-12-07)
+# One Job — what needs xian · v121 (2026-12-07)
 
-**Cite as "Coral rollup v120".** One file, one URL:
+**Cite as "Coral rollup v121".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -10,8 +10,8 @@ The narrative is in `development/coral-logs/`.
 
 Three things are open for you:
 
-- **Build 45 to Pilot (50):** 45 is in your Internal group on your
-  go. Pilot now has one tester, still on 44.
+- **Siri test on build 45 (50):** the steps are in the item, phone
+  only. When it passes, I send 45 to Pilot (your yes, 12-07).
 - **`?remote` on the live site (51):** limit it to the dev server, or
   leave it.
 - **UX walk (22):** step 3, adding a card. You said you'd come back to
@@ -57,22 +57,33 @@ https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-1
 **Rec:** Start with the + button. If anything makes you hesitate,
 that's the thing to tell me.
 
-### 🟡 50. Build 45 is in Internal: send it to Pilot too?
-You said go on 12-07 ("OneJob yes to phone build 45", through Janus).
-Build 1.1.1 (45) is in your Internal group (3 testers) with its What to
-Test note. Its four fixes and what to check:
-https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-45.md
-Siri says the title back; a card said to Siri during the inbox drain is
-kept; a full phone no longer reports a saved card as failed; web tabs
-no longer erase each other's cards.
-Pilot has 1 tester now (it had none when 44 went there), so a Pilot
-yes reaches a real outside tester. It needs Apple's beta review, which
-took minutes for 44.
-**Where to act:** try Siri on 45, then tell Coral "Pilot 45" (or "not yet").
+### 🟡 50. Siri test on build 45: did it pass?
+Your yes, 12-07: "45 also to pilot, yes, and I can do that test
+first." I send 45 to Pilot when you say it passed. About two minutes,
+phone only.
+**Steps:**
+1. **Be on 45.** Open the TestFlight app and tap One Job. It should
+   say 1.1.1 (45). If you see Install or Update, tap it and wait.
+2. **Say:** "Hey Siri, add a card to One Job." Siri asks for the
+   title. Say "Buy milk".
+3. **Listen.** Pass: Siri says "Added “Buy milk” to your One Job
+   deck." Also a pass: "Added “Buy milk”. 2 new cards are waiting for
+   your deck." That means another Siri card is still waiting from
+   before. Fail: "Added to your One Job deck." with no title; that is
+   build 44, so go back to step 1. If the title is wrong, that's the
+   new check working (it caught a mishearing): tell me what it said.
+4. **Open One Job.** Pass: "Buy milk" is the top card, once. Fail: it
+   is missing or there twice.
+5. **Optional:** without opening the app, add two cards by Siri one
+   after the other. The second reply should say "2 new cards are
+   waiting". Open the app: both are there, once each.
+Then swipe the test cards away as done.
+**Where to act:** your phone; then tell Coral, Janus or Duet "45
+passed", or what you heard and saw.
 **Since:** 2026-12-07
-**Ask:** Build 45 in Internal: send it to Pilot too?
-**Rec:** Yes, once you've added one card by Siri on 45 and heard the
-title back. That's the one change you'd notice.
+**Ask:** Siri test on build 45 (steps here): did it pass?
+**Rec:** Steps 1 to 4 are enough. On "passed" I add 45 to Pilot (its
+1 outside tester) and submit it for Apple's beta review.
 
 ### 🟡 51. `?remote` works on the live site: limit it to dev?
 Adding `?remote` to the app's address, in any form (even `?remote=off`),
