@@ -408,6 +408,11 @@ face and in the Done list (board 48, xian: "render it please"). The
 Done view no longer lets a long text stretch a card past the screen.
 Every display rule, with its decision and reason: `docs/CARD-DESIGN.md`.
 
+*Build 45, 2026-12-07 (xian's go):* Siri says the title back; a card
+said to Siri during the inbox drain is kept; a full phone no longer
+reports a saved card as failed (a retry doubled it); two web-app tabs
+no longer erase each other's cards. Note: `docs/releases/1.1.1-45.md`.
+
 *Todoist, 2026-10-13 (alpha):* connect one project or section as a
 deck, sync one way (new tasks on top, closed tasks to Done, the
 user's order rule), disconnect. Build log and known limits:

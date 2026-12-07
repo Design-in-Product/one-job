@@ -1,0 +1,37 @@
+{
+  "app": "one-job",
+  "version": 2,
+  "exportedAt": "2026-12-07T22:26:35.704Z",
+  "tasks": [
+    {
+      "id": "f3923fcc-5e23-4788-8853-5d61f02a94ed",
+      "title": "UX walk, step 3: add two cards. What feels right and what doesn't?",
+      "description": "🟡 #22 · UX walk, step 3: add a card. What works and what doesn't?\n\nCoral's rec: Start with the + button. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-07 · waiting 116 days (since 2026-08-13)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-07T22:26:35.704Z",
+      "sortOrder": 1,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "9638f176-be83-4d88-adaf-2ed3816149ef",
+      "title": "Build 45 in Internal: send it to Pilot too?",
+      "description": "🟡 #50 · Build 45 is in Internal: send it to Pilot too?\n\nCoral's rec: Yes, once you've added one card by Siri on 45 and heard the title back. That's the one change you'd notice.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-07 · waiting 0 days (since 2026-12-07)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-07T22:26:35.704Z",
+      "sortOrder": 2,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "b8e37fd6-eaa0-4a12-b46a-d53da82dcde2",
+      "title": "Make `?remote` dev-server only?",
+      "description": "🟡 #51 · `?remote` works on the live site: limit it to dev?\n\nCoral's rec: Limit it, with a test first. It's a few lines in src/config.ts and closes an empty-deck scare that nobody needs.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-07 · waiting 10 days (since 2026-11-27)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-07T22:26:35.704Z",
+      "sortOrder": 3,
+      "source": "coral/attention-rollup"
+    }
+  ]
+}

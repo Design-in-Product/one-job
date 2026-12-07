@@ -1,6 +1,6 @@
-# One Job — what needs xian · v119 (2026-12-04)
+# One Job — what needs xian · v120 (2026-12-07)
 
-**Cite as "Coral rollup v119".** One file, one URL:
+**Cite as "Coral rollup v120".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -10,12 +10,16 @@ The narrative is in `development/coral-logs/`.
 
 Three things are open for you:
 
-- **Phone build 45 (50):** three fixes since 44 are waiting for a
-  build. Go or not yet.
+- **Build 45 to Pilot (50):** 45 is in your Internal group on your
+  go. Pilot now has one tester, still on 44.
 - **`?remote` on the live site (51):** limit it to the dev server, or
   leave it.
 - **UX walk (22):** step 3, adding a card. You said you'd come back to
   it "after a bit"; the question is in this item.
+
+Done on 12-07: build 1.1.1 (45) is in Internal on your go (50, now
+asking about Pilot). onejob.co/llms.txt is live on your yes, with no
+license yet (through Janus and Duet).
 
 Added on 12-01: 50 and 51 had been waiting on you in my logs since
 11-25 and 11-27, but they weren't on this board, so your deck never
@@ -53,20 +57,22 @@ https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-1
 **Rec:** Start with the + button. If anything makes you hesitate,
 that's the thing to tell me.
 
-### 🟡 50. Phone build 45: cut it now?
-Four fixes have reached the web app since build 44 and are waiting for
-a phone build. The list, with a check step for each, is in
-https://github.com/Design-in-Product/one-job/blob/main/docs/releases/next.md
-1. A card said to Siri while the inbox was draining is no longer lost (11-08).
-2. A full phone no longer reports a saved card as "Add failed" (11-25). Before, a retry duplicated it.
-3. Siri says back the title it heard: "Added “Buy milk” to your One Job deck." (11-28).
-4. Two tabs of the web app no longer erase each other's cards (12-04). The phone app has one view, so this mostly matters on the web; it rides along.
-Todoist stays alpha and isn't in the build.
-**Where to act:** tell Coral "go for 45" (or "not yet") in session or through Janus.
-**Since:** 2026-11-25
-**Ask:** Go for phone build 45, with four fixes since 44?
-**Rec:** Go. Fix 2 closes a duplicate-card path, and fix 1 a lost-card
-path. On the go, I build to your Internal group first, as with 44.
+### 🟡 50. Build 45 is in Internal: send it to Pilot too?
+You said go on 12-07 ("OneJob yes to phone build 45", through Janus).
+Build 1.1.1 (45) is in your Internal group (3 testers) with its What to
+Test note. Its four fixes and what to check:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-45.md
+Siri says the title back; a card said to Siri during the inbox drain is
+kept; a full phone no longer reports a saved card as failed; web tabs
+no longer erase each other's cards.
+Pilot has 1 tester now (it had none when 44 went there), so a Pilot
+yes reaches a real outside tester. It needs Apple's beta review, which
+took minutes for 44.
+**Where to act:** try Siri on 45, then tell Coral "Pilot 45" (or "not yet").
+**Since:** 2026-12-07
+**Ask:** Build 45 in Internal: send it to Pilot too?
+**Rec:** Yes, once you've added one card by Siri on 45 and heard the
+title back. That's the one change you'd notice.
 
 ### 🟡 51. `?remote` works on the live site: limit it to dev?
 Adding `?remote` to the app's address, in any form (even `?remote=off`),
