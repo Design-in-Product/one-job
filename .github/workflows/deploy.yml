@@ -96,6 +96,7 @@ jobs:
           cp one-job.png deploy/ 2>/dev/null || true
           cp one-job.svg deploy/ 2>/dev/null || true
           cp robots.txt deploy/ 2>/dev/null || true
+          cp llms.txt deploy/
           cp placeholder.svg deploy/ 2>/dev/null || true
           cp CNAME deploy/ 2>/dev/null || true
           # Latest attention deck at a stable URL (Xian, 2026-09-10:
@@ -164,6 +165,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build, deploy]
     steps:
+      - name: Checkout (for llms.txt's link check)
+        uses: actions/checkout@v5
+
       - name: Confirm live site serves the new bundle
         run: |
           expected="${{ needs.build.outputs.bundle }}"
@@ -200,6 +204,19 @@ jobs:
           done
           echo "Live site never served deployed-sha $GITHUB_SHA within 5 minutes" >&2
           exit 1
+
+      # onejob.co/llms.txt (2026-12-07, xian's yes) lists the site's pages
+      # for language models. A link in it that the site doesn't serve
+      # fails the deploy, so the page can't quietly point at nothing.
+      - name: Confirm every onejob.co link in llms.txt is served
+        run: |
+          fail=0
+          for u in https://onejob.co/llms.txt $(grep -o 'https://onejob\.co[^) ]*' llms.txt | sort -u); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$u?v=$GITHUB_SHA")
+            echo "$code $u"
+            [ "$code" = 200 ] || fail=1
+          done
+          exit $fail
 
   # Added 2026-09-10, the morning after launch day surfaced a NINE-DAY
   # silent CI freeze (65 consecutive failures since 08-31; nothing

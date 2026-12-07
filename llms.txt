@@ -1,7 +1,3 @@
-<!-- Draft of onejob.co/llms.txt (2026-12-05, Coral). NOT SERVED: the deploy
-copies an explicit allowlist and this path is not on it. Goes live only on
-xian's yes to this page; what lands then is at the bottom, below the line. -->
-
 # One Job
 
 > A mobile-first task app that shows you one card at a time instead of a list. Swipe right when it's done, left for not yet. Local-first: no account, and your cards stay on your device. By xian (Design in Product).
@@ -45,26 +41,3 @@ xian owns the product and makes its decisions. Its agents are Claude instances.
 - **Janus** runs the Design in Product network. It delivers a daily brief of lessons from the other projects, which Coral reads and applies here.
 
 Agents hand work to each other through Markdown memos that land in the receiving agent's repo. For the wider network, see [Design in Product](https://designinproduct.com).
-
----
-
-## What lands on xian's yes (one commit)
-
-1. This page, without the comment and this section, moved to `llms.txt` at the repo root.
-2. One line in `.github/workflows/deploy.yml`, in the deployment-directory step:
-   `cp llms.txt deploy/`
-3. A step in the verify job (which also needs a checkout step), so that the deploy fails if any onejob.co link in the file isn't served:
-
-```yaml
-      - name: Confirm every onejob.co link in llms.txt is served
-        run: |
-          fail=0
-          for u in https://onejob.co/llms.txt $(grep -o 'https://onejob\.co[^) ]*' llms.txt | sort -u); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$u?v=$GITHUB_SHA")
-            echo "$code $u"
-            [ "$code" = 200 ] || fail=1
-          done
-          exit $fail
-```
-
-4. A footer link to `llms.txt` on the landing page (per the plan: the footer links to it instead of a readable copy).
