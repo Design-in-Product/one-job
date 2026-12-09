@@ -14,10 +14,13 @@ import { join, resolve } from 'node:path';
 
 const root = resolve(__dirname, '../../..');
 let dir: string;
-const today = (() => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-})();
+// A log dated far in the future: the clock guard refuses it at any hour.
+// It used to be dated today from the real clock, which a run across
+// midnight turned into yesterday's log, and a 23:59 heading needed a skip
+// in that minute (12-08 brief, Piper Morgan: tests that count by day use
+// a fixed instant, never an offset from the real now). The heading-time
+// rule is tested at fixed instants in checkLogClock.test.ts.
+const FUTURE_DAY = '2999-12-31';
 
 beforeAll(() => {
   dir = mkdtempSync(join(tmpdir(), 'logguards-'));
@@ -31,9 +34,9 @@ beforeAll(() => {
   writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
   git('add', '-A');
   git('commit', '-qm', 'init');
-  // Known-bad on both counts: a fire with no Drain line, at 23:59 (later
-  // than the clock unless the suite runs in the last minute of the day).
-  writeFileSync(join(dir, `development/coral-logs/${today}-coral-log.md`), '## Fire: 23:59 PST (duty cycle)\n- nothing\n');
+  // Known-bad on both counts, whatever the clock: a fire with no Drain
+  // line, in a log dated after today.
+  writeFileSync(join(dir, `development/coral-logs/${FUTURE_DAY}-coral-log.md`), '## Fire: 12:00 PST (duty cycle)\n- nothing\n');
   git('add', '-A');
 });
 
@@ -59,9 +62,7 @@ describe('coral-log guards hold under any diff config', () => {
     expect(run('check-log-drain.mjs', cfg)).toBe(1);
   });
 
-  it.each(configs)('clock guard refuses a future heading under %s', (_, cfg) => {
-    const d = new Date();
-    if (d.getHours() === 23 && d.getMinutes() === 59) return; // 23:59 is not future in that minute
+  it.each(configs)('clock guard refuses a future-dated log under %s', (_, cfg) => {
     expect(run('check-log-clock.mjs', cfg)).toBe(1);
   });
 });
