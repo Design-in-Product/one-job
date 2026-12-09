@@ -9,8 +9,10 @@ const params = new URLSearchParams(window.location.search);
  * One Job is local-first: tasks live on the device by default.
  *
  * - 'demo':   seeded, sandboxed local store — demo.html, ?demo, or VITE_DEMO_MODE
- * - 'remote': FastAPI backend — only when VITE_API_URL is baked into the build
- *             (or ?remote during development, e.g. http://localhost:8080/?remote)
+ * - 'remote': FastAPI backend — only when VITE_API_URL is baked into the build,
+ *             or ?remote on the dev server (e.g. http://localhost:8081/?remote).
+ *             Elsewhere ?remote is ignored (board item 51, xian 2026-12-08):
+ *             on the live site it pointed at a server that isn't there.
  * - 'local':  everything else (the default)
  */
 export const storageMode: StorageMode =
@@ -18,7 +20,7 @@ export const storageMode: StorageMode =
   window.location.pathname.endsWith('/demo.html') ||
   import.meta.env.VITE_DEMO_MODE === 'true'
     ? 'demo'
-    : import.meta.env.VITE_API_URL || params.has('remote')
+    : import.meta.env.VITE_API_URL || (import.meta.env.DEV && params.has('remote'))
       ? 'remote'
       : 'local';
 

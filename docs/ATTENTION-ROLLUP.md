@@ -1,6 +1,6 @@
-# One Job — what needs xian · v122 (2026-12-07)
+# One Job — what needs xian · v123 (2026-12-08)
 
-**Cite as "Coral rollup v122".** One file, one URL:
+**Cite as "Coral rollup v123".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,12 +8,14 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Two things are open for you:
+One thing is open for you:
 
-- **`?remote` on the live site (51):** limit it to the dev server, or
-  leave it.
 - **UX walk (22):** step 3, adding a card. You said you'd come back to
   it "after a bit"; the question is in this item.
+
+Done on 12-08: `?remote` now works only on the dev server, on your
+"let's limit it" (51, archived). On onejob.co it is ignored, so it can
+no longer show an empty deck.
 
 Done on 12-07: build 1.1.1 (45) is in Internal and Pilot. Your Siri
 test passed, steps 1 to 5; Apple approved it for outside testers within
@@ -56,21 +58,9 @@ https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-1
 **Rec:** Start with the + button. If anything makes you hesitate,
 that's the thing to tell me.
 
-### 🟡 51. `?remote` works on the live site: limit it to dev?
-Adding `?remote` to the app's address, in any form (even `?remote=off`),
-switches it to a server store at 127.0.0.1 that isn't there, so the
-deck looks empty. Nothing is deleted: the cards on the device are
-untouched, and they come back without `?remote`. Nobody has reported
-it. The code says the flag is "for development", but nothing enforces
-that. Found 11-27, from the cross-pollination brief on strict flags.
-**Where to act:** say "limit it" or "leave it".
-**Since:** 2026-11-27
-**Ask:** Make `?remote` dev-server only?
-**Rec:** Limit it, with a test first. It's a few lines in
-src/config.ts and closes an empty-deck scare that nobody needs.
-
 ## Recorded, final (not re-asked)
 
+- 2026-12-08 · **`?remote` limited to the dev server** (51). Your words, in session: "I agree, let's limit it."
 - 2026-10-28 · **Todoist write-back approved** (49). Your words, relayed by Janus: "Please let Coral know they are approved to work on the Todoist write-back." No conditions. Built the same morning.
 - 2026-10-16 · **Pilot 44** (36). Your words, relayed by Janus: "Pilot 44, yes, to Coral". Attached and submitted for Beta App Review at 16:4x.
 - 2026-10-16 · **Go for build 44 before the Pilot update.** Your words: "go for 44 before the pilot update".

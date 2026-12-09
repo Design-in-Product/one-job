@@ -55,6 +55,16 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 51. `?remote` limited to the dev server (closed 2026-12-08)
+Opened 11-27 from the cross-pollination brief on strict flags (added to
+the board on 12-01). `?remote`, in any spelling, switched the live app
+to a server store at 127.0.0.1 that isn't there, so the deck looked
+empty (nothing was deleted). xian, in session, 12-08: "I agree, let's
+limit it." `src/config.ts` now honours `?remote` only on the dev
+server; a build with `VITE_API_URL` baked in is unchanged. Test first
+(`configRemoteFlag.test.ts`: 2 red, then green); the production bundle
+no longer contains the remote branch.
+
 ### ✅ 50. Phone build 45: cut it, test it, Pilot it (closed 2026-12-07)
 Opened 11-25 when fixes for 45 began to collect (added to the board on
 12-01). xian, through Janus, 12-07: "OneJob yes to phone build 45".
