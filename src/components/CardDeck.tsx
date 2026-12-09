@@ -13,6 +13,7 @@ import CardBack from './CardBack';
 import FlipCard, { CARD_GEOMETRY, FlipPreset, randomFlipPreset } from './FlipCard';
 import SwipeableCard from './SwipeableCard';
 import LongPressMenu from './LongPressMenu';
+import { PendingAdd, revealsAddedCard } from './addedCardReveal';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Plus } from 'lucide-react';
@@ -82,6 +83,9 @@ const CardDeck: React.FC<CardDeckProps> = ({
   // same task stays on top (e.g. deferring the only remaining task).
   const [deal, setDeal] = useState(0);
   const revealTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Set when the add form is submitted; the card that then reaches the
+  // top is turned face up (UX walk step 3, 2026-12-08).
+  const pendingAddRef = useRef<PendingAdd | null>(null);
 
   const currentTask = tasks[0];
 
@@ -102,6 +106,12 @@ const CardDeck: React.FC<CardDeckProps> = ({
     setIsFirstLaunch(false);
   }, []);
 
+  useEffect(() => {
+    if (!revealsAddedCard(pendingAddRef.current, currentTask?.id ?? null)) return;
+    pendingAddRef.current = null;
+    if (!isFlipped) reveal();
+  }, [currentTask?.id, isFlipped, reveal]);
+
   const handleCardTap = useCallback(() => {
     if (!isFlipped && tasks.length > 0) reveal();
   }, [isFlipped, tasks.length, reveal]);
@@ -110,6 +120,7 @@ const CardDeck: React.FC<CardDeckProps> = ({
   // `remaining` is computed at call time from the pre-update task list,
   // so there's no stale-closure race with the parent's state update.
   const swipeAndRedeal = (remaining: number) => {
+    pendingAddRef.current = null;
     setIsFlipped(false);
     setDeal(d => d + 1);
     if (revealTimeoutRef.current) clearTimeout(revealTimeoutRef.current);
@@ -237,6 +248,7 @@ const CardDeck: React.FC<CardDeckProps> = ({
           <div className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
             <TaskForm
               onAddTask={(task) => {
+                pendingAddRef.current = { topAtSubmit: currentTask?.id ?? null };
                 onAddTask(task);
                 setShowAddForm(false);
               }}

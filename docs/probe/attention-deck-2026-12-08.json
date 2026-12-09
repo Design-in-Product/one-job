@@ -1,15 +1,15 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-09T00:46:38.963Z",
+  "exportedAt": "2026-12-09T01:28:37.075Z",
   "tasks": [
     {
-      "id": "ed71c8f2-cca2-430e-9636-2d0f03b5fd64",
-      "title": "UX walk, step 3: add two cards. What feels right and what doesn't?",
-      "description": "🟡 #22 · UX walk, step 3: add a card. What works and what doesn't?\n\nCoral's rec: Start with the + button. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-08 · waiting 117 days (since 2026-08-13)",
+      "id": "4a6b4fd3-c3a9-4d7e-be52-4d8a414bf711",
+      "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
+      "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-08 · waiting 117 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-09T00:46:38.963Z",
+      "createdAt": "2026-12-09T01:28:37.075Z",
       "sortOrder": 1,
       "source": "coral/attention-rollup"
     }

@@ -6,13 +6,13 @@ step is exhausted, then the next. The rails are in
 `UX-SESSION-PREP-2026-09.md` ("The walk order"). xian's words are the
 data; Coral's notes are marked as Coral's.
 
-**Where we are:** step 2, opened 2026-10-12. xian has spoken on swipes and on the open card. Card shape agreed. Waiting for xian to say whether step 2 is exhausted.
+**Where we are:** step 3 given 2026-12-08 (adding a card works; one fix, made the same day). Step 4, the interior deck, is next, when xian is ready.
 
 | Step | Topic | State |
 |---|---|---|
 | 1 | Cold open: deck face-down, tap to reveal | Narrated 10-12; xian moved on to step 2 |
-| 2 | The active card: swipes, tap, edit | **Open**: swipes, and the open card, given 10-12; one follow-up out |
-| 3 | Add (and 3b, add from outside) | Partly given 10-12 (see below) |
+| 2 | The active card: swipes, tap, edit | Closed 10-13 on "rebuild card feels good" |
+| 3 | Add (and 3b, add from outside) | Given 12-08: both ways work; a card added over a face-down card now shows face up |
 | 4 | Into a card: the interior deck | Not started |
 | 5 | Multi-deck | Not started |
 | 6 | The rooms: Done, Archive, Trash | Not started |
@@ -214,3 +214,16 @@ right and what doesn't? Not yet answered.
   would, one from the red + button and one from the long-press menu.
   Watch the form, the keyboard, and where each card lands. What felt
   right, and what didn't?
+- *xian (12-08, in session, on 45):* "both methods felt good and worked
+  as expected, except that when the top card on the deck is face down
+  and I add a new card, the new card is also added face down, so I
+  don't immediately see it (face up) as I would expect."
+- *Coral's notes:* the deck never changed its face-up state when a card
+  was added, so a new card took the state of the card it covered. On
+  an empty deck the first card came up face down too. Fixed the same
+  day: a card you add from the form turns face up when it reaches the
+  top (`src/components/addedCardReveal.ts`, rule in `CARD-DESIGN.md`
+  § 2). Checked at phone size with and without the fix. Live in the web
+  app; in the phone app from the next build. Not changed: a card that
+  arrives by Siri or a sync keeps the deck's state. Asked whether it
+  should turn face up too.

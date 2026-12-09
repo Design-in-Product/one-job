@@ -26,6 +26,7 @@ it in build 1.1.1 (44).
 |---|---|---|---|
 | The title and the description are sized to fill the face. | 2026-08 (fit text) | One card at a time: the face should read from arm's length. | `useFitText` in `TaskCard.tsx` |
 | The description is a preview: plain text, Markdown marks dropped, cut on a word at 180 characters with "…". | Cut: earlier. Plain text: xian, 2026-10-16 (board 48) | The face is for recognising the card, not reading it. Marks like `##` are noise there. | `previewText` in `src/domain/markdown.ts`; used by `TaskCard.tsx` |
+| A card you add from the form shows face up when it reaches the top, even if the card it covers was face down. A card arriving by Siri or a sync keeps the deck's state. | xian, 2026-12-08 (UX walk step 3) | You should see what you just added. It had taken the face-down state of the card it covered. | `revealsAddedCard` in `src/components/addedCardReveal.ts`; used by `CardDeck.tsx` |
 
 ## 3. The open card
 

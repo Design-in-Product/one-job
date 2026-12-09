@@ -1,6 +1,6 @@
-# One Job — what needs xian · v123 (2026-12-08)
+# One Job — what needs xian · v124 (2026-12-08)
 
-**Cite as "Coral rollup v123".** One file, one URL:
+**Cite as "Coral rollup v124".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -10,8 +10,8 @@ The narrative is in `development/coral-logs/`.
 
 One thing is open for you:
 
-- **UX walk (22):** step 3, adding a card. You said you'd come back to
-  it "after a bit"; the question is in this item.
+- **UX walk (22):** step 4, going into a card. Step 3 is given; the
+  question is in this item.
 
 Done on 12-08: `?remote` now works only on the dev server, on your
 "let's limit it" (51, archived). On onejob.co it is ignored, so it can
@@ -45,21 +45,23 @@ In progress, mine, nothing needed from you:
 
 ## Open
 
-### 🟡 22. UX walk, step 3: add a card. What works and what doesn't?
-You said on 10-16 you're ready. Step 3 is adding a card. On the phone
-(45), add two cards the way you normally would: one from the
-red + button, one from the long-press menu. Watch the form, the
-keyboard, and where each card lands. Then tell me what felt right and
-what didn't, in any form. Your words so far:
+### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
+Step 3 (adding a card) is given: both ways work. Your one catch, a card
+added over a face-down card arriving face down, is fixed in the web
+app (12-08). Step 4 is the deck inside a card. On the phone (45): open
+a card's sub-deck, add a card inside it, try to finish the outer card
+while inside cards are unfinished, then come back out. Tell me what
+felt right and what didn't, in any form. Your words so far:
 https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-10.md
 **Where to act:** One Job on your phone, then tell Coral in session.
 **Since:** 2026-08-13
-**Ask:** UX walk, step 3: add two cards. What feels right and what doesn't?
-**Rec:** Start with the + button. If anything makes you hesitate,
-that's the thing to tell me.
+**Ask:** UX walk, step 4: go into a card. What feels right and what doesn't?
+**Rec:** Start from a card with a sub-deck. If anything makes you
+hesitate, that's the thing to tell me.
 
 ## Recorded, final (not re-asked)
 
+- 2026-12-08 · **UX walk step 3: adding a card works both ways** (22). Your words, in session: "both methods felt good and worked as expected, except that when the top card on the deck is face down and I add a new card, the new card is also added face down". Fixed the same day: a card you add shows face up.
 - 2026-12-08 · **`?remote` limited to the dev server** (51). Your words, in session: "I agree, let's limit it."
 - 2026-10-28 · **Todoist write-back approved** (49). Your words, relayed by Janus: "Please let Coral know they are approved to work on the Todoist write-back." No conditions. Built the same morning.
 - 2026-10-16 · **Pilot 44** (36). Your words, relayed by Janus: "Pilot 44, yes, to Coral". Attached and submitted for Beta App Review at 16:4x.
