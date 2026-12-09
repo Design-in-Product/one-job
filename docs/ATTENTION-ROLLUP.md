@@ -1,6 +1,6 @@
-# One Job — what needs xian · v124 (2026-12-08)
+# One Job — what needs xian · v125 (2026-12-09)
 
-**Cite as "Coral rollup v124".** One file, one URL:
+**Cite as "Coral rollup v125".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -61,6 +61,7 @@ hesitate, that's the thing to tell me.
 
 ## Recorded, final (not re-asked)
 
+- 2026-12-09 · **Cards from every source land face up** (follow-up to step 3). Your words, in session: "they should also land face up from other sources." Done the same session.
 - 2026-12-08 · **UX walk step 3: adding a card works both ways** (22). Your words, in session: "both methods felt good and worked as expected, except that when the top card on the deck is face down and I add a new card, the new card is also added face down". Fixed the same day: a card you add shows face up.
 - 2026-12-08 · **`?remote` limited to the dev server** (51). Your words, in session: "I agree, let's limit it."
 - 2026-10-28 · **Todoist write-back approved** (49). Your words, relayed by Janus: "Please let Coral know they are approved to work on the Todoist write-back." No conditions. Built the same morning.

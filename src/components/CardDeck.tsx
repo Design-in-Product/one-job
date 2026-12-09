@@ -13,7 +13,7 @@ import CardBack from './CardBack';
 import FlipCard, { CARD_GEOMETRY, FlipPreset, randomFlipPreset } from './FlipCard';
 import SwipeableCard from './SwipeableCard';
 import LongPressMenu from './LongPressMenu';
-import { PendingAdd, revealsAddedCard } from './addedCardReveal';
+import { DeckSnapshot, revealsArrival } from './cardArrivalReveal';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Plus } from 'lucide-react';
@@ -48,6 +48,9 @@ interface CardDeckProps {
   inchwormOn?: boolean;
   /** Active deck identity (only when the device has >1 deck) */
   deckIdentity?: { name: string | null; color?: { g1: string; g2: string } };
+  /** Which deck is showing, so switching decks isn't taken for cards
+      arriving (cardArrivalReveal.ts). */
+  deckKey?: string;
 }
 
 const CardDeck: React.FC<CardDeckProps> = ({
@@ -71,7 +74,8 @@ const CardDeck: React.FC<CardDeckProps> = ({
   deckActions,
   onInchworm,
   inchwormOn,
-  deckIdentity
+  deckIdentity,
+  deckKey = 'deck'
 }) => {
   const { t } = useTranslation();
   const [isFlipped, setIsFlipped] = useState(startRevealed);
@@ -83,9 +87,9 @@ const CardDeck: React.FC<CardDeckProps> = ({
   // same task stays on top (e.g. deferring the only remaining task).
   const [deal, setDeal] = useState(0);
   const revealTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // Set when the add form is submitted; the card that then reaches the
-  // top is turned face up (UX walk step 3, 2026-12-08).
-  const pendingAddRef = useRef<PendingAdd | null>(null);
+  // The last loaded list. A card that arrives on top, from any source,
+  // is turned face up (UX walk step 3, 2026-12-08).
+  const lastLoadedRef = useRef<DeckSnapshot | null>(null);
 
   const currentTask = tasks[0];
 
@@ -107,10 +111,14 @@ const CardDeck: React.FC<CardDeckProps> = ({
   }, []);
 
   useEffect(() => {
-    if (!revealsAddedCard(pendingAddRef.current, currentTask?.id ?? null)) return;
-    pendingAddRef.current = null;
-    if (!isFlipped) reveal();
-  }, [currentTask?.id, isFlipped, reveal]);
+    if (loading) return;
+    const now: DeckSnapshot = { deck: deckKey, ids: tasks.map(t => t.id) };
+    const arrived = revealsArrival(lastLoadedRef.current, now);
+    lastLoadedRef.current = now;
+    if (arrived && !isFlipped) reveal();
+    // isFlipped is read, not watched: flipping must not count as an arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tasks, loading, deckKey, reveal]);
 
   const handleCardTap = useCallback(() => {
     if (!isFlipped && tasks.length > 0) reveal();
@@ -120,7 +128,6 @@ const CardDeck: React.FC<CardDeckProps> = ({
   // `remaining` is computed at call time from the pre-update task list,
   // so there's no stale-closure race with the parent's state update.
   const swipeAndRedeal = (remaining: number) => {
-    pendingAddRef.current = null;
     setIsFlipped(false);
     setDeal(d => d + 1);
     if (revealTimeoutRef.current) clearTimeout(revealTimeoutRef.current);
@@ -248,7 +255,6 @@ const CardDeck: React.FC<CardDeckProps> = ({
           <div className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
             <TaskForm
               onAddTask={(task) => {
-                pendingAddRef.current = { topAtSubmit: currentTask?.id ?? null };
                 onAddTask(task);
                 setShowAddForm(false);
               }}

@@ -8,6 +8,6 @@ note and the list starts empty again.
 - **`?remote` is ignored outside the dev server.** Adding it to the
   address no longer shows an empty deck. The phone app was never
   affected.
-- **A card you add shows face up**, even when the top card was face
-  down. Before, it arrived face down and you didn't see what you'd
-  added (xian, UX walk step 3).
+- **A new card shows face up**, whether you add it, say it to Siri, or
+  it arrives by a sync, even when the top card was face down. Before,
+  it arrived face down and you didn't see it (xian, UX walk step 3).

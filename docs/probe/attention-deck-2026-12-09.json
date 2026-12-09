@@ -1,0 +1,17 @@
+{
+  "app": "one-job",
+  "version": 2,
+  "exportedAt": "2026-12-09T17:39:17.622Z",
+  "tasks": [
+    {
+      "id": "e0db7d78-80fd-45b4-b39b-76b2f531ba21",
+      "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
+      "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-09 · waiting 118 days (since 2026-08-13)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-09T17:39:17.622Z",
+      "sortOrder": 1,
+      "source": "coral/attention-rollup"
+    }
+  ]
+}

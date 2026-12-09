@@ -1018,6 +1018,7 @@ const Index = () => {
                   onInchworm={inchwormAvailable ? toggleInchworm : undefined}
                   inchwormOn={inchworm && inchwormAvailable}
                   deckIdentity={activeDeckIdentity}
+                  deckKey={getTaskStore().activeDeckId?.() ?? 'deck'}
                 />
               </motion.div>
             )}
@@ -1044,6 +1045,7 @@ const Index = () => {
                 onInchworm={inchwormAvailable ? toggleInchworm : undefined}
                 inchwormOn={inchworm && inchwormAvailable}
                 deckIdentity={activeDeckIdentity}
+                deckKey={getTaskStore().activeDeckId?.() ?? 'deck'}
               />
             )}
             

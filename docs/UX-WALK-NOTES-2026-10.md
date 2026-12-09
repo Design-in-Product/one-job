@@ -222,8 +222,14 @@ right and what doesn't? Not yet answered.
   was added, so a new card took the state of the card it covered. On
   an empty deck the first card came up face down too. Fixed the same
   day: a card you add from the form turns face up when it reaches the
-  top (`src/components/addedCardReveal.ts`, rule in `CARD-DESIGN.md`
-  § 2). Checked at phone size with and without the fix. Live in the web
-  app; in the phone app from the next build. Not changed: a card that
-  arrives by Siri or a sync keeps the deck's state. Asked whether it
-  should turn face up too.
+  top (rule in `CARD-DESIGN.md` § 2). Checked at phone size with and
+  without the fix. Live in the web app; in the phone app from the next
+  build. Asked whether cards from Siri or a sync should turn face up
+  too.
+- *xian (12-08/09, in session):* "they should also land face up from
+  other sources. will do step 4 asap."
+- *Coral's notes:* done: any card that arrives on top now shows face up
+  (`src/components/cardArrivalReveal.ts`). The cold open stays face
+  down. Checked at phone size: a form add, a card from another tab, and
+  a Siri arrival (the drain's end state, simulated in the browser) all
+  land face up.
