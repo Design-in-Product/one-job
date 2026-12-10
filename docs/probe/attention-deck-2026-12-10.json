@@ -1,0 +1,27 @@
+{
+  "app": "one-job",
+  "version": 2,
+  "exportedAt": "2026-12-10T14:49:54.663Z",
+  "tasks": [
+    {
+      "id": "48c13cc8-e9b2-4c8b-81b8-f3d6a26d1d80",
+      "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
+      "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-10 · waiting 119 days (since 2026-08-13)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-10T14:49:54.662Z",
+      "sortOrder": 1,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "be4702be-1ace-4f69-9386-4c747b362289",
+      "title": "Let Coral run a one-time gitleaks scan of old commits?",
+      "description": "🟡 #52 · Secret scanning is on. Scan the old commits once too?\n\nCoral's rec: Scan it. GitHub's scanner covers known provider keys; this covers the rest, once, and nothing changes without your word.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-10 · waiting 1 days (since 2026-12-09)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-10T14:49:54.663Z",
+      "sortOrder": 2,
+      "source": "coral/attention-rollup"
+    }
+  ]
+}
