@@ -1,16 +1,26 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-09T17:39:17.622Z",
+  "exportedAt": "2026-12-10T01:49:51.537Z",
   "tasks": [
     {
-      "id": "e0db7d78-80fd-45b4-b39b-76b2f531ba21",
+      "id": "221ad987-c8ee-43ec-96a6-e4c06749d88f",
       "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-09 · waiting 118 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-09T17:39:17.622Z",
+      "createdAt": "2026-12-10T01:49:51.536Z",
       "sortOrder": 1,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "0c66b20a-aaea-4d44-8ce9-6baff374864e",
+      "title": "Turn on secret scanning for the public repo?",
+      "description": "🟡 #52 · This public repo has no secret scanning: turn it on?\n\nCoral's rec: Yes to both. The settings change is free and reversible. The history scan prints no values (redacted), and I'd report each finding to you before touching anything.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-09 · waiting 0 days (since 2026-12-09)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-10T01:49:51.537Z",
+      "sortOrder": 2,
       "source": "coral/attention-rollup"
     }
   ]

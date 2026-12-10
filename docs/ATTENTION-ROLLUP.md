@@ -1,6 +1,6 @@
-# One Job — what needs xian · v125 (2026-12-09)
+# One Job — what needs xian · v126 (2026-12-09)
 
-**Cite as "Coral rollup v125".** One file, one URL:
+**Cite as "Coral rollup v126".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,8 +8,10 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-One thing is open for you:
+Two things are open for you:
 
+- **Secret scanning (52):** this public repo has none. Turn on GitHub's
+  free scanner, and let me scan the history once.
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
 
@@ -58,6 +60,24 @@ https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-1
 **Ask:** UX walk, step 4: go into a card. What feels right and what doesn't?
 **Rec:** Start from a card with a sub-deck. If anything makes you
 hesitate, that's the thing to tell me.
+
+### 🟡 52. This public repo has no secret scanning: turn it on?
+Nothing checks this repo for passwords or keys committed by mistake.
+GitHub's free scanner for public repos is switched off here (read from
+the repo's settings through the API, 12-09), and CI has no scan. I know
+of no leaked secret; nothing has looked. From the 12-09 brief (Piper
+Morgan added a scan to a repo with years of unscanned history). Two
+parts: (1) switch on GitHub's secret scanning and push protection, a
+settings change I can make on your word; (2) a one-time scan of all 972
+commits with gitleaks. I downloaded it to my scratchpad and the
+checksum matched, but the permission system blocked running it, so it
+needs your allow or an install.
+**Where to act:** say "yes to both", or which part.
+**Since:** 2026-12-09
+**Ask:** Turn on secret scanning for the public repo?
+**Rec:** Yes to both. The settings change is free and reversible. The
+history scan prints no values (redacted), and I'd report each finding
+to you before touching anything.
 
 ## Recorded, final (not re-asked)
 
