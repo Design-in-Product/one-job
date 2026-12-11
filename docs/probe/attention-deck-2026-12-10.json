@@ -1,26 +1,16 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-10T22:08:23.662Z",
+  "exportedAt": "2026-12-11T00:02:41.431Z",
   "tasks": [
     {
-      "id": "24bdd873-00cb-4a0c-aaf1-ecde7d7dff36",
+      "id": "8625caf9-b970-4671-b58c-7d6e40a5e040",
       "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-10 · waiting 119 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-10T22:08:23.662Z",
+      "createdAt": "2026-12-11T00:02:41.431Z",
       "sortOrder": 1,
-      "source": "coral/attention-rollup"
-    },
-    {
-      "id": "2a952e27-a034-44d7-8aea-24bd3034adc4",
-      "title": "Paste one line in Coral's session to run the gitleaks scan",
-      "description": "🟡 #52 · The gitleaks scan needs one pasted line from you\n\n1. On Amber, open Coral's Claude Code session.\n2. Paste the line from Coral's last message there (it starts with \"!\"), and press return.\n3. Tell Coral \"ran it\". Coral reads the report and gives you the count.\n\nCoral's rec: If the scratchpad has been cleared by then, tell me and I'll unpack it again first. Or say \"install it with Homebrew\" and I'll try that route instead.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-10 · waiting 1 days (since 2026-12-09)",
-      "completed": false,
-      "status": "todo",
-      "createdAt": "2026-12-10T22:08:23.662Z",
-      "sortOrder": 2,
       "source": "coral/attention-rollup"
     }
   ]

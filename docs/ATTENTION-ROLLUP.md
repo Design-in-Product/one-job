@@ -1,6 +1,6 @@
-# One Job — what needs xian · v128 (2026-12-10)
+# One Job — what needs xian · v129 (2026-12-10)
 
-**Cite as "Coral rollup v128".** One file, one URL:
+**Cite as "Coral rollup v129".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,12 +8,15 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Two things are open for you:
+One thing is open for you:
 
-- **History scan (52):** you said yes, but the permission system
-  still blocks me from running it. One pasted line from you starts it.
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
+
+Done on 12-10: the history scan ran (52, archived). gitleaks read all
+963 commits and flagged 3 lines; none is a secret. All three are the
+same line in `docs/attention-briefing.html`: the name the page saves
+its state under in the browser. GitHub's own scanner shows 0 alerts.
 
 Done on 12-08: `?remote` now works only on the dev server, on your
 "let's limit it" (51, archived). On onejob.co it is ignored, so it can
@@ -61,28 +64,10 @@ https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-1
 **Rec:** Start from a card with a sub-deck. If anything makes you
 hesitate, that's the thing to tell me.
 
-### 🟡 52. The gitleaks scan needs one pasted line from you
-You said yes to the scan (12-10, through Janus). Claude Code's
-permission system still refuses to let me run the downloaded program
-(tried 12-09 and 12-10), and I won't work around it. If you run the
-line yourself in my session, the scan happens and I read the report.
-It prints no secret values. I report each finding to you before
-touching anything. gitleaks 8.30.1 is unpacked in my scratchpad; its
-checksum matched the release's.
-**Steps:**
-1. On Amber, open Coral's Claude Code session.
-2. Paste the line from Coral's last message there (it starts with "!"), and press return.
-3. Tell Coral "ran it". Coral reads the report and gives you the count.
-**Where to act:** Coral's session on Amber.
-**Since:** 2026-12-09
-**Ask:** Paste one line in Coral's session to run the gitleaks scan
-**Rec:** If the scratchpad has been cleared by then, tell me and I'll
-unpack it again first. Or say "install it with Homebrew" and I'll try
-that route instead.
-
 ## Recorded, final (not re-asked)
 
-- 2026-12-10 · **gitleaks history scan approved** (52). Your words, relayed by Janus: "Yes, Coral may run gitleaks as described." The run itself still needs one line from you; see 52.
+- 2026-12-10 · **gitleaks history scan run: 3 flagged, 0 secrets** (52). You ran the line in my session; I read the report. Nothing was changed.
+- 2026-12-10 · **gitleaks history scan approved** (52). Your words, relayed by Janus: "Yes, Coral may run gitleaks as described." You ran it the same day.
 - 2026-12-10 · **Secret scanning and push protection turned on** (52, first part). Your words, relayed by Janus: "definitely we can turn on secret scanning for one job". Both read back as enabled the same morning.
 - 2026-12-09 · **Cards from every source land face up** (follow-up to step 3). Your words, in session: "they should also land face up from other sources." Done the same session.
 - 2026-12-08 · **UX walk step 3: adding a card works both ways** (22). Your words, in session: "both methods felt good and worked as expected, except that when the top card on the deck is face down and I add a new card, the new card is also added face down". Fixed the same day: a card you add shows face up.

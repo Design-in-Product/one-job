@@ -55,6 +55,19 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 52. Secret scanning on; gitleaks history scan clean (closed 2026-12-10)
+Opened 12-09 from the cross-pollination brief on secret scanning. xian
+said yes to both parts on 12-10, through Janus: "definitely we can turn
+on secret scanning for one job" and "Yes, Coral may run gitleaks as
+described." GitHub secret scanning and push protection are on (read
+back as enabled; 0 alerts). The permission system refused to let Coral
+run the downloaded gitleaks, so xian ran the one line in Coral's
+session. gitleaks 8.30.1, redacted, over `origin/main`: 963 commits, 3
+flagged, 0 secrets. All three are the rule `generic-api-key` on one
+line of `docs/attention-briefing.html` (commits 29f41368, f754c3c9,
+c6bd0d93): `const KEY = 'oj-briefing-<date>'`, the localStorage name
+the page saves its state under. Nothing was changed.
+
 ### ✅ 51. `?remote` limited to the dev server (closed 2026-12-08)
 Opened 11-27 from the cross-pollination brief on strict flags (added to
 the board on 12-01). `?remote`, in any spelling, switched the live app
