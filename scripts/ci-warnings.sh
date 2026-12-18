@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
-# ci-warnings.sh — print every warning and notice on the latest deploy run.
+# ci-warnings.sh — print every annotation (warning, notice, failure) that
+# GitHub attached to the jobs of the latest deploy run.
+#
+# What it does NOT read (2026-12-17, brief: a script's note should claim
+# only what it can verify): warnings that appear only in a job's log
+# text, such as an npm deprecation line. The verdict says "annotations",
+# not "warnings", so a clean verdict isn't read as a clean log.
 #
 # Why (2026-11-01, cross-pollination brief, PM's methodology-57: "an alarm
 # needs a reader"): a green run can carry a warning that nothing reads. A
@@ -14,7 +20,7 @@ echo "run $run"
 found=0 jobs=0 distinct=""
 for job in $(gh run view "$run" --json jobs -q '.jobs[].databaseId'); do
   jobs=$((jobs + 1))
-  out=$(gh api "repos/{owner}/{repo}/check-runs/$job/annotations" \
+  out=$(gh api --paginate "repos/{owner}/{repo}/check-runs/$job/annotations" \
     --jq '.[] | "  \(.annotation_level): \(.message | split("\n")[0])"')
   if [ -n "$out" ]; then
     echo "job $job:"; echo "$out"; found=$((found + $(printf '%s\n' "$out" | wc -l)))
@@ -29,7 +35,7 @@ done
 if [ "$jobs" = 0 ]; then
   echo "VERDICT: read 0 jobs. The check is blind, not clean." >&2; exit 1
 elif [ "$found" = 0 ]; then
-  echo "VERDICT: $jobs jobs, no warnings or notices"
+  echo "VERDICT: $jobs jobs, no annotations (log text not read)"
 else
   echo "VERDICT: $jobs jobs, $found annotations, distinct:"
   printf '%s\n' "$distinct"
