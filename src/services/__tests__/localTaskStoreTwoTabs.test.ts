@@ -101,22 +101,77 @@ describe('two tabs open on one deck', () => {
 
 // The fix holds only while every public method re-reads first. A new
 // method that skips it brings the loss back for that action, silently.
-describe('every public LocalTaskStore method re-reads storage first', () => {
-  it('starts each public method with this.fresh()', async () => {
-    const { readFileSync } = await import('node:fs');
-    const src = readFileSync('src/services/localTaskStore.ts', 'utf8');
-    const lines = src.split('\n');
-    const missing: string[] = [];
-    let found = 0;
-    for (let i = 0; i < lines.length; i++) {
-      const m = /^  (?:async )?([a-zA-Z]+)\(/.exec(lines[i]);
-      if (!m || m[1] === 'constructor') continue;
+//
+// This check reads source text, so each result is named for exactly
+// what was measured (2026-12-22, from the cross-pollination brief: a
+// gate that said WRAPPED was read as "caught"):
+//   missing    = a `name(` or `async name(` member whose first body
+//                line is not `this.fresh();`
+//   unreadable = a public member written in a shape the scan above
+//                does not read (arrow property, getter or setter,
+//                generic, `public`/`static` keyword), so it would
+//                pass unseen
+// It does not prove the re-read happens: only that the call is the
+// first line. The behaviour is proven by the two-tab tests above.
+const scanForFresh = (src: string) => {
+  const lines = src.split('\n');
+  const missing: string[] = [];
+  const unreadable: string[] = [];
+  let found = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^  (?:async )?([a-zA-Z]+)\(/.exec(lines[i]);
+    if (m) {
+      if (m[1] === 'constructor') continue;
       let j = i;
       while (!/\{\s*$/.test(lines[j])) j++;
       found++;
       if (lines[j + 1].trim() !== 'this.fresh();') missing.push(m[1]);
+      continue;
     }
+    // Function-valued public members in any other spelling.
+    const u = /^  (?:(?:public|static|readonly|async) )*(?:(?:get|set) )?([A-Za-z_$][\w$]*)\s*(?:<[^>]*>)?\s*(?:\(|=\s*(?:async\b|function\b|\(|[A-Za-z_$][\w$]*\s*=>))/.exec(lines[i]);
+    if (u) unreadable.push(u[1]);
+  }
+  return { found, missing, unreadable };
+};
+
+describe('every public LocalTaskStore method re-reads storage first', () => {
+  it('starts each public method with this.fresh()', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync('src/services/localTaskStore.ts', 'utf8');
+    const { found, missing, unreadable } = scanForFresh(src);
     expect(found).toBeGreaterThan(35);
     expect(missing).toEqual([]);
+    expect(unreadable).toEqual([]);
+  });
+
+  // The scan must be able to say no. Each planted member is a way a new
+  // method could skip the re-read; each must be reported, by name.
+  it('reports a planted method that skips the re-read, in every spelling', () => {
+    const cls = (member: string) => `class X {\n${member}\n}\n`;
+    const held = cls('  async good(): Promise<void> {\n    this.fresh();\n    this.save();\n  }');
+    expect(scanForFresh(held)).toEqual({ found: 1, missing: [], unreadable: [] });
+
+    const late = cls('  async late(): Promise<void> {\n    this.save();\n    this.fresh();\n  }');
+    expect(scanForFresh(late).missing).toEqual(['late']);
+
+    const spellings: Record<string, string> = {
+      arrow: '  arrow = async () => {\n    this.save();\n  };',
+      plainArrow: '  plainArrow = (id: string) => {\n    this.save();\n  };',
+      oneArg: '  oneArg = id => {\n    this.save();\n  };',
+      fn: '  fn = function () {\n    this.save();\n  };',
+      size: '  get size() {\n    return this.tasks.length;\n  }',
+      generic: '  async generic<T>(x: T): Promise<T> {\n    return x;\n  }',
+      pub: '  public async pub(): Promise<void> {\n    this.save();\n  }',
+      under_score: '  async under_score(): Promise<void> {\n    this.save();\n  }',
+    };
+    for (const [name, member] of Object.entries(spellings)) {
+      const r = scanForFresh(cls(member));
+      expect([...r.missing, ...r.unreadable], name).toEqual([name]);
+    }
+
+    // Not members that can skip a re-read: left alone.
+    const quiet = cls('  private capturingUndo = true;\n  lastHousekeeping = 0;\n  private helper() {\n    return 1;\n  }\n  protected saveTasks() {\n    return 1;\n  }');
+    expect(scanForFresh(quiet)).toEqual({ found: 0, missing: [], unreadable: [] });
   });
 });
