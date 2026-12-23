@@ -66,6 +66,16 @@ the card face; my internal reasoning is not an ask. Write the Ask
 short enough to read at a glance on a phone (~60 chars); put the
 elaboration in the Rec.
 
+**1a. Every open item also says how long it takes and where** (Janus,
+2026-12-23, from xian's card rollup). An `**Effort:**` line holds one
+of four words: `click`, `minutes`, `sitting` (10 to 30 minutes) or
+`writing`. xian filters his rollup on "quick ones" (`click` and
+`minutes`), so pick the honest word, not the hopeful one. A `**Where
+to act:**` line links or names the place the action happens. One ask
+per item, with the smallest answer that unblocks it. Not yet checked
+by the probe. Format:
+`designinproduct:docs/conventions/attention-cards.md`.
+
 **2. Audit for staleness before every regeneration.** His other
 observation: *"some items seemed possibly stale."* He was right — five
 open items had been overtaken by events and never marked. An item

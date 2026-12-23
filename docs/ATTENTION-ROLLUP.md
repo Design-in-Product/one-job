@@ -1,6 +1,6 @@
-# One Job — what needs xian · v129 (2026-12-10)
+# One Job — what needs xian · v130 (2026-12-23)
 
-**Cite as "Coral rollup v129".** One file, one URL:
+**Cite as "Coral rollup v130".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -60,6 +60,7 @@ felt right and what didn't, in any form. Your words so far:
 https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-10.md
 **Where to act:** One Job on your phone, then tell Coral in session.
 **Since:** 2026-08-13
+**Effort:** sitting (10 to 30 minutes: the walk on the phone, then telling me)
 **Ask:** UX walk, step 4: go into a card. What feels right and what doesn't?
 **Rec:** Start from a card with a sub-deck. If anything makes you
 hesitate, that's the thing to tell me.
