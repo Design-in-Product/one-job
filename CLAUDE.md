@@ -927,6 +927,14 @@ npm test                                  # the suite (vitest)
                                           # exits with tail's code (12-02 brief).
                                           # Redirect to a file, then read $?.
 npx tsc --noEmit -p tsconfig.app.json     # typecheck (CI runs this too)
+                                          # Covers `src` only, tests included.
+                                          # Outside it (checked 2026-12-23, all
+                                          # clean): `vite.config.ts` is in
+                                          # tsconfig.node.json, which CI does not
+                                          # run; `capacitor.config.ts` and
+                                          # `tailwind.config.ts` are in no
+                                          # project; `scripts/*.mjs` is plain JS.
+                                          # Keep test code under `src`.
 npm run build                             # production build; also syncs demo.html
 npm run preview                           # serve the production build
 
