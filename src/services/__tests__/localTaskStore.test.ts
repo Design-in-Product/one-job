@@ -1375,7 +1375,9 @@ describe('redo (Xian 2026-08-06: "especially if undoing too fast")', () => {
 // from Klatch round 165): "an enumeration of all writers that
 // grep-scopes to insert paths can pass cleanly while an update path
 // violates the invariant silently." Ours was exactly that: TaskForm
-// guards empty titles at create (TaskForm.tsx:36), but updateTask was a
+// guards empty titles at create (`if (!title.trim()) return` in
+// TaskForm's handleSubmit; cited as TaskForm.tsx:36 until 2026-12-25,
+// when the pin was still right), but updateTask was a
 // bare Object.assign — edit any card's title to whitespace and save,
 // and the deck renders a blank card face. The invariant "a card always
 // has a title" is enforced HERE, at the store, where every writer
