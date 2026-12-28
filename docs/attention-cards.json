@@ -1,0 +1,25 @@
+[
+  {
+    "id": "onejob-ux-walk-step-4",
+    "project": "One Job",
+    "poc": "Coral",
+    "owner": "Coral",
+    "type": "write",
+    "essence": "UX walk step 4: go into a card. What works, what doesn't?",
+    "hover": "Step 3 (adding a card) is answered; step 4 is the deck inside a card, on the phone.",
+    "why": {
+      "reason": "waiting",
+      "calm": true,
+      "text": "Open since 2026-08-13; step 3 was answered on 2026-12-08. It blocks no other work."
+    },
+    "briefing": "On the phone (build 45): open a card's sub-deck, add a card inside it, try to finish the outer card while inside cards are unfinished, then come back out. Tell Coral what felt right and what didn't, in any form. Coral's recommendation: start from a card with a sub-deck, and if anything makes you hesitate, that is the thing to say. Your words go into the UX walk notes and become the next fixes.",
+    "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-10.md",
+    "ctxlabel": "Your walk notes so far (GitHub)",
+    "ask": {
+      "prompt": "What felt right, and what didn't, going into a card?",
+      "placeholder": "Anything that made you hesitate"
+    },
+    "effort": "sitting",
+    "rank": 1
+  }
+]

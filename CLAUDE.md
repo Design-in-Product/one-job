@@ -72,9 +72,20 @@ of four words: `click`, `minutes`, `sitting` (10 to 30 minutes) or
 `writing`. xian filters his rollup on "quick ones" (`click` and
 `minutes`), so pick the honest word, not the hopeful one. A `**Where
 to act:**` line links or names the place the action happens. One ask
-per item, with the smallest answer that unblocks it. Not yet checked
-by the probe. Format:
+per item, with the smallest answer that unblocks it. Format:
 `designinproduct:docs/conventions/attention-cards.md`.
+
+**1b. The open asks are also published as cards** (2026-12-27) in
+`docs/attention-cards.json`, a plain list in that format, written by
+hand. The board stays the source. Each open item names its card with
+a `**Card:** <id>` line; settle an item and its card leaves the file
+in the same commit. `checkAttentionCards.test.ts` fails if an open
+item has no card, a card has no open item, the efforts disagree, or a
+card's `ask` doesn't fit its type
+(`scripts/check-attention-cards.mjs`). It checks shape, not whether a
+briefing is true. A card keeps its id until answered; a new ask on the
+same topic gets a new id. Nothing gathers the file yet (Janus, after
+Exec).
 
 **2. Audit for staleness before every regeneration.** His other
 observation: *"some items seemed possibly stale."* He was right — five
