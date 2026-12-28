@@ -5,7 +5,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { findCardProblems, openItems } from '../../../scripts/check-attention-cards.mjs';
+import { findCardProblems, findFileProblems, openItems, pacificStamp, FORMAT, BOARD_URL } from '../../../scripts/check-attention-cards.mjs';
 
 const board = (...items: string[]) =>
   ['# Board', '', '## Open', '', ...items, '', '## Recorded, final', '', '- old'].join('\n');
@@ -98,13 +98,44 @@ describe('attention cards stay in step with the board', () => {
     expect(openItems(text)!.map(i => i.heading)).toEqual(['🟡 7. Merge the fix?']);
   });
 
+  const file = (over: Record<string, unknown> = {}) => ({
+    generated_by: 'Coral', format: FORMAT, as_of: '2026-12-27 17:51 PST', board: BOARD_URL, cards: [card()], ...over,
+  });
+
+  it('passes a well-formed file, and still reports its cards', () => {
+    expect(findFileProblems(good, file())).toEqual([]);
+    expect(findFileProblems(good, file({ cards: [] })).join('\n')).toMatch(/which is not in the file/);
+  });
+
+  it('fires on a bare list, the shape before 2026-12-27', () => {
+    expect(findFileProblems(good, [card()])[0]).toMatch(/not one object wrapping/);
+  });
+
+  it('fires on each wrapper field', () => {
+    const one = (over: Record<string, unknown>) => findFileProblems(good, file(over)).join('\n');
+    expect(one({ generated_by: 'Janus' })).toMatch(/generated_by is "Janus"/);
+    expect(one({ format: 'v1' })).toMatch(/format is "v1"/);
+    expect(one({ board: 'https://example.com' })).toMatch(/not the board's address/);
+    expect(one({ as_of: '' })).toMatch(/as_of is ""/);
+    expect(one({ as_of: '2026-12-27' })).toMatch(/as_of is "2026-12-27"/);
+    expect(one({ as_of: '2026-12-27T17:51:00Z' })).toMatch(/as_of is/);
+    expect(one({ as_of: '2026-07-01 09:05 PDT' })).toBe('');
+    expect(one({ cards: undefined })).toMatch(/not a list of cards/);
+  });
+
+  it('stamps Pacific time in the form as_of takes, in winter and summer', () => {
+    expect(pacificStamp(new Date('2026-12-28T01:51:00Z'))).toBe('2026-12-27 17:51 PST');
+    expect(pacificStamp(new Date('2026-07-01T07:05:00Z'))).toBe('2026-07-01 00:05 PDT');
+    expect(findFileProblems(good, file({ as_of: pacificStamp() }))).toEqual([]);
+  });
+
   it('the real file agrees with the real board', () => {
     const boardText = readFileSync('docs/ATTENTION-ROLLUP.md', 'utf8');
-    const cards = JSON.parse(readFileSync('docs/attention-cards.json', 'utf8'));
+    const real = JSON.parse(readFileSync('docs/attention-cards.json', 'utf8'));
     const items = openItems(boardText)!;
     // Blind spot: if the parser read no open items AND the file were
     // empty, both sides would be 0 and this would pass.
-    expect(items.length).toBe(cards.length);
-    expect(findCardProblems(boardText, cards)).toEqual([]);
+    expect(items.length).toBe(real.cards.length);
+    expect(findFileProblems(boardText, real)).toEqual([]);
   });
 });

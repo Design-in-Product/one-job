@@ -76,16 +76,22 @@ per item, with the smallest answer that unblocks it. Format:
 `designinproduct:docs/conventions/attention-cards.md`.
 
 **1b. The open asks are also published as cards** (2026-12-27) in
-`docs/attention-cards.json`, a plain list in that format, written by
-hand. The board stays the source. Each open item names its card with
+`docs/attention-cards.json`: one object wrapping a `cards` list in
+that format (shape, place and ids confirmed by Janus, 12-27), written
+by hand. The board stays the source. **Every fire, run `node
+scripts/check-attention-cards.mjs`**: it checks the file against the
+board and, only if they agree, writes the clock time into `as_of`, so
+a reader can tell an unchanged file from a neglected one. Commit the
+stamp with the fire's log. **Send Janus a line when a card is added or
+comes off**, until Janus gathers the file. Each open item names its card with
 a `**Card:** <id>` line; settle an item and its card leaves the file
 in the same commit. `checkAttentionCards.test.ts` fails if an open
 item has no card, a card has no open item, the efforts disagree, or a
 card's `ask` doesn't fit its type
 (`scripts/check-attention-cards.mjs`). It checks shape, not whether a
 briefing is true. A card keeps its id until answered; a new ask on the
-same topic gets a new id. Nothing gathers the file yet (Janus, after
-Exec).
+same topic gets a new id. Don't move the file. Nothing gathers it yet
+(Janus, after Exec).
 
 **2. Audit for staleness before every regeneration.** His other
 observation: *"some items seemed possibly stale."* He was right — five

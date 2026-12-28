@@ -93,3 +93,51 @@ export function findCardProblems(boardText, cards) {
   }
   return problems;
 }
+
+// The file itself: one object wrapping the list (Janus, 2026-12-27).
+// `as_of` says when the cards were last checked against the board, so
+// a reader can tell an unchanged file from a neglected one.
+export const FORMAT = 'designinproduct docs/conventions/attention-cards.md';
+export const BOARD_URL = 'https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md';
+const AS_OF = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} P[SD]T$/;
+
+export function findFileProblems(boardText, file) {
+  if (!file || typeof file !== 'object' || Array.isArray(file))
+    return ['attention-cards.json is not one object wrapping a "cards" list'];
+  const problems = [];
+  if (file.generated_by !== 'Coral') problems.push(`generated_by is "${file.generated_by}", not "Coral"`);
+  if (file.format !== FORMAT) problems.push(`format is "${file.format}", not "${FORMAT}"`);
+  if (file.board !== BOARD_URL) problems.push(`board is "${file.board}", not the board's address`);
+  if (typeof file.as_of !== 'string' || !AS_OF.test(file.as_of))
+    problems.push(`as_of is "${file.as_of}", not "YYYY-MM-DD HH:MM PST" (or PDT)`);
+  return problems.concat(findCardProblems(boardText, file.cards));
+}
+
+// Pacific wall-clock time, read from the clock at the moment of writing.
+export function pacificStamp(now = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short',
+  }).formatToParts(now).map(p => [p.type, p.value]));
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute} ${parts.timeZoneName}`;
+}
+
+// Run bare: check the real file against the real board, and only if
+// they agree, write the time of this check into as_of. A file that
+// disagrees is left untouched, so as_of never vouches for a failed check.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const path = 'docs/attention-cards.json';
+  const boardText = readFileSync('docs/ATTENTION-ROLLUP.md', 'utf8');
+  const file = JSON.parse(readFileSync(path, 'utf8'));
+  const candidate = { ...file, as_of: pacificStamp() };
+  const problems = findFileProblems(boardText, candidate);
+  if (problems.length) {
+    console.error(`attention cards: ${problems.length} problem(s); as_of NOT updated:\n` + problems.map(p => `  - ${p}`).join('\n'));
+    process.exit(1);
+  }
+  writeFileSync(path, JSON.stringify(candidate, null, 2) + '\n');
+  console.log(`attention cards: ${candidate.cards.length} card(s) agree with ${openItems(boardText).length} open board item(s); as_of ${candidate.as_of}`);
+}
