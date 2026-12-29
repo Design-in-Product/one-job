@@ -746,6 +746,10 @@ piece of work, not at the end of a session.
    `scripts/ci-warnings.sh`: a green run can carry a warning that no
    step reads (2026-11-01: a Node 20 deprecation sat on every deploy).
    The reader is me, every fire, here.
+   Then `npm audit` (added 2026-12-28): Dependabot alerts are off on
+   this repo, so nothing else tells me about a published advisory. A
+   critical one in the phone app's native layer sat for twelve weeks.
+   Fix in range with a SCOPED `npm update <names>`, never a bare one.
 5. Create TodoWrite list for session tasks
 6. Verify development environment if implementing
 7. Check docs/ROADMAP.md and the board for current status (REQUIREMENTS.md is retired)
