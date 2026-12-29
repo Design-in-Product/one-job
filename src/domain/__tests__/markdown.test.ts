@@ -119,6 +119,31 @@ describe('safeHref', () => {
     expect(safeHref('data:text/html,hi')).toBeNull();
     expect(safeHref('/relative')).toBeNull();
   });
+
+  // GHSA-rvm3-566m-v7fv (Capacitor, 2026-10): a link the user taps
+  // inside the app's WebView could reach the internal HTTP proxy path
+  // and load remote content at the app's own origin. The real fix is
+  // the Capacitor upgrade; this keeps such a link from ever being a
+  // link, whatever the native layer does.
+  it('never links to the app\'s own schemes or to Capacitor\'s internal proxy path', () => {
+    expect(safeHref('capacitor://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fevil.example')).toBeNull();
+    expect(safeHref('ionic://localhost/x')).toBeNull();
+    expect(safeHref('https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fevil.example')).toBeNull();
+    expect(safeHref('http://localhost/_capacitor_http_interceptor_/x')).toBeNull();
+    expect(safeHref('https://a.b/_CAPACITOR_HTTP_INTERCEPTOR_?u=x')).toBeNull();
+    expect(safeHref('https://a.b/%5Fcapacitor_http_interceptor_?u=x')).toBeNull();
+    expect(safeHref('https://a.b/_capacitor_file_/etc/hosts')).toBeNull();
+    // An ordinary address that merely mentions the words elsewhere stays a link.
+    expect(safeHref('https://a.b/docs?q=_capacitor_http_interceptor_')).toBe('https://a.b/docs?q=_capacitor_http_interceptor_');
+    expect(safeHref('https://a.b/blog/capacitor-http')).toBe('https://a.b/blog/capacitor-http');
+  });
+
+  it('a bare address in the text obeys the same rule as a bracketed link', () => {
+    const bad = 'https://localhost/_capacitor_http_interceptor_?u=x';
+    expect(parseInline(`see ${bad} now`).some(n => n.type === 'link')).toBe(false);
+    expect(parseInline(`[tap](${bad})`).some(n => n.type === 'link')).toBe(false);
+    expect(parseInline('see https://a.b/c now').some(n => n.type === 'link')).toBe(true);
+  });
 });
 
 describe('previewText: what the card face and the Done list show', () => {

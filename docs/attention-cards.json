@@ -1,9 +1,31 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-28 16:42 PST",
+  "as_of": "2026-12-28 17:53 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
+    {
+      "id": "onejob-build-46-security",
+      "project": "One Job",
+      "poc": "Coral",
+      "owner": "Coral",
+      "type": "approve",
+      "essence": "Go for phone build 46? It carries a critical security fix.",
+      "hover": "The phone app's native layer (Capacitor 8.5.0) has a critical advisory; the fix needs a new build.",
+      "why": {
+        "reason": "blocking",
+        "calm": false,
+        "text": "Found 2026-12-28. The fix is in the repo; only a new build puts it on phones. Three smaller changes have waited for this build since 12-08."
+      },
+      "briefing": "The phone app is built on Capacitor 8.5.0, which has a critical advisory (GHSA-rvm3-566m-v7fv, published 2026-10-05): a link tapped inside the app could load outside content with the app's own trust, including the saved cards. Coral believes every build since 08-16 has it, the App Store version included, from the repo's pin; Coral can't inspect the shipped builds. Exposure looks low: only web and mail addresses in a card become links, and Coral found no way for one to reach the weak spot, but that is a reading of the code, not a test on a phone. On go: Relay builds 46 with the fix (8.5.3), you check it on your phone, then it goes to Pilot and App Store review. On no: the phone app stays as it is. Coral recommends go.",
+      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/releases/next.md",
+      "ctxlabel": "What build 46 would carry (GitHub)",
+      "ask": {
+        "what": "Coral and Relay may cut phone build 46 with the Capacitor security fix and the queued changes."
+      },
+      "effort": "click",
+      "rank": 1
+    },
     {
       "id": "onejob-ux-walk-step-4",
       "project": "One Job",
@@ -25,7 +47,7 @@
         "placeholder": "Anything that made you hesitate"
       },
       "effort": "sitting",
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "onejob-claude-md-trim",
@@ -47,7 +69,7 @@
         "what": "Coral may cut One Job's CLAUDE.md toward 200 lines, moving reference material into docs/ and keeping the old wording in the history file."
       },
       "effort": "click",
-      "rank": 2
+      "rank": 3
     }
   ]
 }

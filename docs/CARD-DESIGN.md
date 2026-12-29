@@ -60,7 +60,9 @@ Safety rules, each tested in `src/domain/__tests__/markdown.test.ts`:
 - **Links go only to the web or to mail** (`http:`, `https:`,
   `mailto:`). Anything else, such as `javascript:`, shows as its
   words with no link. Links open in a new page and don't start an
-  edit.
+  edit. An address whose path starts with `/_capacitor_` is never a
+  link either (2026-12-28, after Capacitor advisory
+  GHSA-rvm3-566m-v7fv): those paths are the phone app's own internals.
 - **Images are never loaded.** `![a chart](…)` shows as "a chart",
   linked when the address is safe. Loading a picture from imported
   text would tell its host when you looked at the card.

@@ -27,7 +27,24 @@ export type Block =
     relative path) is shown as text, not as a link. */
 export function safeHref(url: string): string | null {
   const u = url.trim();
-  return /^(https?:\/\/|mailto:)/i.test(u) ? u : null;
+  if (!/^(https?:\/\/|mailto:)/i.test(u)) return null;
+  if (reachesCapacitorInternals(u)) return null;
+  return u;
+}
+
+// Capacitor serves internal paths (`/_capacitor_http_interceptor_`,
+// `/_capacitor_file_`) at the app's own origin. GHSA-rvm3-566m-v7fv
+// (2026-10): a tapped link to the first could load remote content with
+// the app's full trust. The upgrade is the fix; this is the second
+// lock: no address whose PATH starts with `/_capacitor_` is ever a
+// link, on any host, however it is spelled. A query string that merely
+// mentions the words is fine.
+function reachesCapacitorInternals(u: string): boolean {
+  const m = u.match(/^https?:\/\/[^/?#]*([^?#]*)/i);
+  if (!m) return false;
+  let path = m[1];
+  try { path = decodeURIComponent(path); } catch { return true; }
+  return path.toLowerCase().replace(/^\/+/, '/').startsWith('/_capacitor_');
 }
 
 const HEADING = /^(#{1,6})\s+(.*?)\s*#*\s*$/;
@@ -139,9 +156,11 @@ export function parseInline(text: string): Inline[] {
     if (c === 'h' && !wordChar(text[i - 1])) {
       const url = rest.match(BARE_URL);
       if (url) {
-        const href = url[0].replace(TRAILING, '');
-        push({ type: 'link', href, children: [{ type: 'text', text: href }] });
-        i += href.length;
+        const shown = url[0].replace(TRAILING, '');
+        const href = safeHref(shown);
+        if (href) push({ type: 'link', href, children: [{ type: 'text', text: shown }] });
+        else buf += shown;
+        i += shown.length;
         continue;
       }
     }
