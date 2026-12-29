@@ -1,6 +1,6 @@
-# One Job — what needs xian · v135 (2026-12-28)
+# One Job — what needs xian · v136 (2026-12-28)
 
-**Cite as "Coral rollup v135".** One file, one URL:
+**Cite as "Coral rollup v136".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,8 +8,10 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Two things are open for you:
+Three things are open for you:
 
+- **Build 46 on your phone (55):** four checks, a few minutes. It is in
+  TestFlight now. New on 12-28.
 
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
@@ -18,8 +20,8 @@ Two things are open for you:
 
 Done on 12-28: you approved phone build 46 (54, archived), which
 carries a critical security fix for the layer under the phone app.
-Coral makes the build; your check on the phone comes next, as its own
-item, once the build is in TestFlight.
+Coral made the build the same evening: 1.1.1 (46) is in TestFlight's
+Internal group (3 testers), not in Pilot. Your check is item 55.
 
 Done on 12-10: the history scan ran (52, archived). gitleaks read all
 963 commits and flagged 3 lines; none is a secret. All three are the
@@ -57,6 +59,28 @@ In progress, mine, nothing needed from you:
   doc. It is not in a store build.
 
 ## Open
+
+### 🔴 55. Build 46 is on TestFlight. Do the four checks pass on your phone?
+Build 1.1.1 (46) carries the security fix you approved (Capacitor
+8.5.0 to 8.5.3) and the change that shows a new card face up. It is in
+TestFlight's Internal group only. Nothing should look different except
+step 2. Step 1 matters most: an update must never lose a card. If any
+step fails, stop there and tell me what you saw; don't delete the app
+or clear anything. On a pass I ask you, as its own item, whether 46
+goes to Pilot and to App Store review. The build's note:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-46.md
+**Steps:**
+1. Update One Job in TestFlight to 1.1.1 (46), then open it. All your cards and decks should be there, in the same order as before.
+2. Turn the top card face down, then add a card. The new card should be on top, face up.
+3. Add a card by Siri ("Add a card in One Job"). Siri should say the title back, and the card should be on top, face up.
+4. Open a card whose description has a web link and tap the link. The page should open outside One Job. Come back: the app should be as you left it.
+**Where to act:** TestFlight and One Job on your phone. Then this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-28
+**Effort:** minutes (four checks on the phone)
+**Card:** onejob-build-46-phone-check
+**Ask:** Build 46 is on TestFlight. Do the four checks pass on your phone?
+**Rec:** Do step 1 first. If the cards are all there, the rest takes
+two or three minutes.
 
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card

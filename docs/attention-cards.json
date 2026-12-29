@@ -1,9 +1,38 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-28 18:06 PST",
+  "as_of": "2026-12-28 18:12 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
+    {
+      "id": "onejob-build-46-phone-check",
+      "project": "One Job",
+      "poc": "Coral",
+      "owner": "Coral",
+      "type": "pick",
+      "essence": "Build 46 is on TestFlight. Do the four checks pass on your phone?",
+      "hover": "1.1.1 (46) has the security fix you approved; it is in TestFlight's Internal group only.",
+      "why": {
+        "reason": "blocking",
+        "calm": false,
+        "text": "Uploaded 2026-12-28. Pilot and App Store review wait on this check, and the fix reaches no other phone until then."
+      },
+      "briefing": "Build 1.1.1 (46) carries the security fix you approved (Capacitor 8.5.0 to 8.5.3) and shows a new card face up. The four checks: 1. Update One Job in TestFlight to 1.1.1 (46) and open it; all your cards and decks should be there, in the same order. 2. Turn the top card face down, then add a card; the new card should be on top, face up. 3. Add a card by Siri (\"Add a card in One Job\"); Siri should say the title back, and the card should be on top, face up. 4. Open a card whose description has a web link and tap it; the page should open outside One Job, and the app should be as you left it when you come back. If a step fails, stop and say which; don't delete the app or clear anything. On a pass, Coral asks you separately whether 46 goes to Pilot and App Store review.",
+      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-46.md",
+      "ctxlabel": "What's in build 46 (GitHub)",
+      "ask": {
+        "options": [
+          {
+            "label": "All four pass"
+          },
+          {
+            "label": "A step failed (I'll say which)"
+          }
+        ]
+      },
+      "effort": "minutes",
+      "rank": 1
+    },
     {
       "id": "onejob-ux-walk-step-4",
       "project": "One Job",
@@ -25,7 +54,7 @@
         "placeholder": "Anything that made you hesitate"
       },
       "effort": "sitting",
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "onejob-claude-md-trim",
@@ -47,7 +76,7 @@
         "what": "Coral may cut One Job's CLAUDE.md toward 200 lines, moving reference material into docs/ and keeping the old wording in the history file."
       },
       "effort": "click",
-      "rank": 2
+      "rank": 3
     }
   ]
 }
