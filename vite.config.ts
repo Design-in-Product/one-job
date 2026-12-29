@@ -15,10 +15,21 @@ export default defineConfig(({ mode }) => ({
     outDir: mode === 'capacitor' ? 'dist-native' : 'app',
   },
   server: {
-    // Bind all interfaces (IPv4 + IPv6). The previous "::" was IPv6-only,
-    // which made the dev server unreachable from browsers hitting 127.0.0.1.
-    host: true,
-    port: 8080,
+    // This machine only, by default (2026-12-28). Vite 5's dev server
+    // has a critical advisory when reachable from the network
+    // (GHSA-p4f5-76q4-ffq7), and Amber is a shared machine on a LAN.
+    // To test from a phone, opt in for that run: `ONEJOB_DEV_LAN=1 npm
+    // run dev` binds all interfaces (IPv4 + IPv6), as `host: true` did
+    // before. Never "::" alone: that was IPv6-only and unreachable from
+    // browsers hitting 127.0.0.1.
+    host: process.env.ONEJOB_DEV_LAN === '1' ? true : '127.0.0.1',
+    // 8081 is One Job's port on Amber; 8080 is mediajunkie's. Ask for
+    // 8081 outright and refuse to start elsewhere. With a loopback-only
+    // host, asking for 8080 no longer falls back: it binds 127.0.0.1:8080
+    // in front of the other service (it did, for about ten seconds, on
+    // 2026-12-28).
+    port: 8081,
+    strictPort: true,
   },
   plugins: [
     react(),

@@ -636,7 +636,7 @@ Since One Job is mobile-first, testing must include actual mobile devices:
 
 ```bash
 # Start development server for mobile testing:
-npm run dev  # localhost:8081 on Amber (8080 is occupied). No backend needed.
+npm run dev  # localhost:8081, this machine only (ONEJOB_DEV_LAN=1 for a phone). No backend needed.
 
 # Verify mobile-critical components:
 grep -r "swipe\|gesture\|touch" src/components/ --include="*.tsx"
@@ -792,9 +792,12 @@ worktree. Sibling agents' repos are siblings on the same volume — which
 is how mail reaches them (see the mail rules at the top of this file).
 
 **Current Service Configuration:**
-- **Frontend**: Vite — `npm run dev`. Config asks for **8080**, but
-  **8080 is taken on Amber** by mediajunkie's `local_chat.py`, so Vite
-  auto-falls-back to **8081**. Both are expected; don't "fix" it.
+- **Frontend**: Vite — `npm run dev` serves **http://localhost:8081/**
+  and nothing else: port 8081 with `strictPort`, bound to this machine
+  only (2026-12-28). 8080 is mediajunkie's `local_chat.py`; never ask
+  for it. To reach the dev server from a phone, opt in for that run
+  with `ONEJOB_DEV_LAN=1 npm run dev`, and stop it afterwards: Vite 5's
+  dev server has a critical advisory when the network can reach it.
 - **Backend**: FastAPI on `http://127.0.0.1:8000` (8000 is free and ours).
   Optional — the app is local-first and needs no backend unless `?remote`.
 - **Database**: SQLite at `backend/onejob.db` (only in remote mode).
@@ -802,8 +805,8 @@ is how mail reaches them (see the mail rules at the top of this file).
 **Environment Setup Commands:**
 ```bash
 # Frontend (from /Users/xian/Development/one-job)
-npm run dev  # → http://localhost:8081/ on Amber (8080 is occupied).
-             # host: true binds IPv4+IPv6 — the old "::" was IPv6-only,
+npm run dev  # → http://localhost:8081/, this machine only.
+             # ONEJOB_DEV_LAN=1 binds IPv4+IPv6 — the old "::" was IPv6-only,
              # which read as "server unreachable" for a whole session.
 
 # Backend, only if you need ?remote (from backend/)
@@ -944,7 +947,7 @@ Before starting ANY implementation:
 
 ```bash
 npm ci
-npm run dev            # asks for 8080; lands on 8081 on Amber
+npm run dev            # http://localhost:8081, this machine only
 
 # Backend, only for ?remote work (venv is not provisioned on Amber)
 cd backend
