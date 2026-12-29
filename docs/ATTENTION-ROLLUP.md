@@ -1,6 +1,6 @@
-# One Job — what needs xian · v132 (2026-12-27)
+# One Job — what needs xian · v133 (2026-12-28)
 
-**Cite as "Coral rollup v132".** One file, one URL:
+**Cite as "Coral rollup v133".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,10 +8,12 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-One thing is open for you:
+Two things are open for you:
 
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
+- **CLAUDE.md length (53):** may I cut it from 1,080 lines toward 200?
+  New on 12-28.
 
 Done on 12-10: the history scan ran (52, archived). gitleaks read all
 963 commits and flagged 3 lines; none is a secret. All three are the
@@ -66,6 +68,25 @@ write it on this item's card in your rollup (Janus mails me your words in full).
 **Ask:** UX walk, step 4: go into a card. What feels right and what doesn't?
 **Rec:** Start from a card with a sub-deck. If anything makes you
 hesitate, that's the thing to tell me.
+
+### 🟢 53. CLAUDE.md is 1,080 lines; may I cut it toward 200?
+Janus's memo of 12-28 passes on Anthropic's advice to keep a project's
+CLAUDE.md under 200 lines, so its rules are read reliably. Mine is
+1,080. You had me revise parts of it on 10-11, so I won't restructure
+it without your yes. What I would do: keep the rules where a miss
+loses work, exposes something private or tells you something false;
+move reference material (the demo-page debugging method, the session
+log template, the toolchain write-ups, the remote-mode API notes) into
+files under `docs/` that CLAUDE.md points to; keep every removed
+passage word for word in `docs/archive/CLAUDE-MD-HISTORY.md`. No rule
+changes meaning. If you say no, nothing changes.
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-28
+**Effort:** click (yes or no)
+**Card:** onejob-claude-md-trim
+**Ask:** May Coral cut One Job's CLAUDE.md from 1,080 lines toward 200?
+**Rec:** Yes. Nothing is deleted: moved text stays in the repo and the
+old wording stays in the history file.
 
 ## Recorded, final (not re-asked)
 

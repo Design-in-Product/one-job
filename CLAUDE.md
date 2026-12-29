@@ -21,6 +21,14 @@ remove on finding it: report it, because removing it from history is
 a rewrite and that is xian's call. Full text:
 `designinproduct:docs/conventions/people-details-stay-private.md`.
 
+**No tester check-ins until xian declares a program active** (xian,
+2026-09-27: "do not start any check-ins because we don't have an
+active program running yet."). An empty Day-0 column is by design, not
+a gap to fix. Don't send the week-1 question or any other message to
+testers on my own. Starting the program is gate G5 in
+`docs/TRACK-B-RECRUITING-PLAN-2026-09.md`, and it is xian's call.
+(Moved here from memory, 2026-12-28.)
+
 ## Cross-Pollination & Mail (added 2026-07-05)
 
 One Job is a registered participant in the Design in Product cross-pollination network. Read the daily brief at session start, alongside the usual pattern-discovery pass, **from https://designinproduct.com/internal/briefs/latest/** (xian's "Switch", 2026-12-21, via Janus). That page always shows the newest brief and names its permanent dated address; past briefs are at `/internal/briefs/YYYY-MM-DD-brief/`. Check the date on the page is today's before logging it as read. If the page can't be fetched, say "refused" in the log and whether the fetch tool was missing or the site was blocked; the source is still in the private repo `mediajunkie/designinproduct` → `src/internal/briefs/YYYY-MM-DD-brief.md`, read from a scratchpad clone (`git clone --depth 1`), never from a sibling's working tree. **This repo is public, so the brief's text is not copied here**; `docs/briefs/cross-pollination/current.md` holds one line pointing at that address, and no new file arrives there since 2026-12-24 (xian's approval, via Janus). A missing morning file is not a missed brief.
@@ -44,8 +52,10 @@ This mirrors how every other agent in the constellation already does it (Piper M
   `reply-to` path.** If that's missing, use the dispatch routing table;
   never guess. Standard: `designinproduct:docs/conventions/mail-frontmatter.md`.
 - **Deliver into a sibling repo through a scratchpad clone** (or an
-  exact-path commit). Never stash, pull or rebase in another agent's
-  working tree.
+  exact-path commit). Never stash, pull, rebase, checkout or merge in
+  another agent's working tree. A dirty tree there is a reason to use
+  the clone, never a reason to stash theirs (2026-10-08: I left
+  Pard's index half-staged doing otherwise).
 - **Unsure where a memo goes?** Route via the recipient project's POC agent, escalating to Janus if necessary (ratified 2026-09-12) — never guess, and never file it in this repo as "sent." Destination table: `dispatch/CLAUDE.md` § "Mail routing — where mail actually goes"; full convention: `mediajunkie/docs/convention-cross-repo-mail-delivery.md`.
 
 ## ATTENTION ROLLUP & THE FLEET PROBE (convention, 2026-08-31 — from Xian's probe feedback)
@@ -659,6 +669,13 @@ my agenda. After the fire's checklist (sync, mail, push, log):
    2026-11-19, after 6 guessed headings and 1 UTC-dated file turned up
    in the history). A guess rounded down still passes, so the habit
    matters too.
+6. **A push is verified by my commit's sha, not by the branch tip.**
+   `git fetch -q origin && git merge-base --is-ancestor <my-sha>
+   origin/main`. The fire prompt's `git log origin/main --oneline -1`
+   prints the tip and never names my commit. Never pass a branch and a
+   sha to one `git log`: it prints the tip whatever the sha. Don't
+   tell xian something is pushed on any other evidence. (Moved here
+   from memory, 2026-12-28.)
 
 Canonical text: `mediajunkie/designinproduct` →
 `docs/conventions/duty-cycle-drain.md`.
