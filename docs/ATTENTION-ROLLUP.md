@@ -1,6 +1,6 @@
-# One Job — what needs xian · v134 (2026-12-28)
+# One Job — what needs xian · v135 (2026-12-28)
 
-**Cite as "Coral rollup v134".** One file, one URL:
+**Cite as "Coral rollup v135".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,15 +8,18 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Three things are open for you:
+Two things are open for you:
 
-- **Phone build 46 (54):** your go. It now carries a critical security
-  fix for the phone app. New on 12-28.
 
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
 - **CLAUDE.md length (53):** may I cut it from 1,080 lines toward 200?
   New on 12-28.
+
+Done on 12-28: you approved phone build 46 (54, archived), which
+carries a critical security fix for the layer under the phone app.
+Coral makes the build; your check on the phone comes next, as its own
+item, once the build is in TestFlight.
 
 Done on 12-10: the history scan ran (52, archived). gitleaks read all
 963 commits and flagged 3 lines; none is a secret. All three are the
@@ -51,7 +54,7 @@ In progress, mine, nothing needed from you:
 
 - **Todoist:** sync both ways for completion, at the alpha stage
   (https://onejob.co/app/?alpha=on). Known limits are in the design
-  doc. It is not in a store build; a phone build waits on your go (54).
+  doc. It is not in a store build.
 
 ## Open
 
@@ -91,31 +94,9 @@ changes meaning. If you say no, nothing changes.
 **Rec:** Yes. Nothing is deleted: moved text stays in the repo and the
 old wording stays in the history file.
 
-### 🔴 54. Go for phone build 46? It carries a critical security fix.
-The phone app is built on Capacitor 8.5.0, which has a critical
-advisory (GHSA-rvm3-566m-v7fv, published 2026-10-05; I found it on
-12-28 by running `npm audit`, which I had not run since August). A
-link tapped inside the app could load outside content with the app's
-own trust, which includes the saved cards. This repo has pinned 8.5.0
-for the phone app since 08-16, so I believe every build since then
-has it, the App Store version included; I can't inspect the shipped
-builds from here. How exposed One Job is: a card's description can
-hold links, but only web and mail addresses become links, and I have
-not found a way for one to reach the weak spot. That is my reading of
-the code, not a test on a phone. The fix (8.5.3) is in the repo and
-queued, and only a new build puts it on phones. The build also carries
-the three small changes already waiting:
-https://github.com/Design-in-Product/one-job/blob/main/docs/releases/next.md
-**Where to act:** this item's card in your rollup, or tell Coral in session.
-**Since:** 2026-12-28
-**Effort:** click (say go; testing the build on your phone comes after, as its own ask)
-**Card:** onejob-build-46-security
-**Ask:** Go for phone build 46? It carries a critical security fix.
-**Rec:** Go. Then Relay builds it, you check it on your phone, and it
-goes to Pilot and to App Store review.
-
 ## Recorded, final (not re-asked)
 
+- 2026-12-28 · **Go for phone build 46** (54). Your words, in Janus's session and relayed: "Yes, I approve." Janus's question was: "Do you approve making One Job phone build 46 with the security fix and the three waiting changes?" It covers making the build; you check it on the phone before Pilot and App Store review.
 - 2026-12-10 · **gitleaks history scan run: 3 flagged, 0 secrets** (52). You ran the line in my session; I read the report. Nothing was changed.
 - 2026-12-10 · **gitleaks history scan approved** (52). Your words, relayed by Janus: "Yes, Coral may run gitleaks as described." You ran it the same day.
 - 2026-12-10 · **Secret scanning and push protection turned on** (52, first part). Your words, relayed by Janus: "definitely we can turn on secret scanning for one job". Both read back as enabled the same morning.

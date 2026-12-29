@@ -55,6 +55,29 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 54. Go for phone build 46, with a critical security fix (answered 2026-12-28)
+Opened and answered the same evening. xian's words, in Janus's session
+and relayed: "Yes, I approve." The item as it stood:
+
+The phone app is built on Capacitor 8.5.0, which has a critical
+advisory (GHSA-rvm3-566m-v7fv, published 2026-10-05; I found it on
+12-28 by running `npm audit`, which I had not run since August). A
+link tapped inside the app could load outside content with the app's
+own trust, which includes the saved cards. This repo has pinned 8.5.0
+for the phone app since 08-16, so I believe every build since then
+has it, the App Store version included; I can't inspect the shipped
+builds from here. How exposed One Job is: a card's description can
+hold links, but only web and mail addresses become links, and I have
+not found a way for one to reach the weak spot. That is my reading of
+the code, not a test on a phone. The fix (8.5.3) is in the repo and
+queued, and only a new build puts it on phones. The build also carries
+the three small changes already waiting:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/next.md
+
+The item first said Relay would make the build. That was wrong: Relay
+has been retired since 09-07 and Coral has made every build since
+(Janus caught it). The card was `onejob-build-46-security`.
+
 ### ✅ 52. Secret scanning on; gitleaks history scan clean (closed 2026-12-10)
 Opened 12-09 from the cross-pollination brief on secret scanning. xian
 said yes to both parts on 12-10, through Janus: "definitely we can turn
