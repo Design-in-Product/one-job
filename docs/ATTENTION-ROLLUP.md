@@ -1,6 +1,6 @@
-# One Job — what needs xian · v138 (2026-12-30)
+# One Job — what needs xian · v139 (2026-12-30)
 
-**Cite as "Coral rollup v138".** One file, one URL:
+**Cite as "Coral rollup v139".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,12 +8,15 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Two things are open for you:
+One thing is open for you, and you have said it waits:
 
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
-- **CLAUDE.md length (53):** may I cut it from 1,080 lines toward 200?
-  New on 12-28.
+
+Done on 12-30: CLAUDE.md cut from 1,093 lines to 200 on your yes (53,
+archived). The full text moved word for word to `docs/agent/`; the
+old file is whole in the history file. A test now fails if it grows
+back or loses one of ten rules.
 
 Done on 12-30, on your two yeses in session (56 and 57, archived):
 build 46 is in the Pilot group, and Apple's beta review approved it
@@ -87,27 +90,9 @@ write it on this item's card in your rollup (Janus mails me your words in full).
 **Rec:** Start from a card with a sub-deck. If anything makes you
 hesitate, that's the thing to tell me.
 
-### 🟢 53. CLAUDE.md is 1,080 lines; may I cut it toward 200?
-Janus's memo of 12-28 passes on Anthropic's advice to keep a project's
-CLAUDE.md under 200 lines, so its rules are read reliably. Mine is
-1,080. You had me revise parts of it on 10-11, so I won't restructure
-it without your yes. What I would do: keep the rules where a miss
-loses work, exposes something private or tells you something false;
-move reference material (the demo-page debugging method, the session
-log template, the toolchain write-ups, the remote-mode API notes) into
-files under `docs/` that CLAUDE.md points to; keep every removed
-passage word for word in `docs/archive/CLAUDE-MD-HISTORY.md`. No rule
-changes meaning. If you say no, nothing changes.
-**Where to act:** this item's card in your rollup, or tell Coral in session.
-**Since:** 2026-12-28
-**Effort:** click (yes or no)
-**Card:** onejob-claude-md-trim
-**Ask:** May Coral cut One Job's CLAUDE.md from 1,080 lines toward 200?
-**Rec:** Yes. Nothing is deleted: moved text stays in the repo and the
-old wording stays in the history file.
-
 ## Recorded, final (not re-asked)
 
+- 2026-12-30 · **Cut CLAUDE.md toward 200 lines** (53). Your words, in session: "Yes, it sounds overdue and will make everyone's job lighter. I trust you aren't cutting something "load-bearing" and that we watch out for anomalous or otherwise unintended side-effects." Done the same day; a second reader checked the cut and its seven findings were put back.
 - 2026-12-30 · **Build 46 to App Store review as 1.1.1** (57). Your word, in session: "yes". Submitted 11:13 PT; Apple reads "WAITING_FOR_REVIEW", release manual. Store text as proposed in the item.
 - 2026-12-30 · **Build 46 to Pilot** (56). Your word, in session: "yes". Attached the same minute; beta review reads "APPROVED". Pilot has 1 tester.
 - 2026-12-30 · **The UX walk waits.** Your words, in session: "walk still has to wait". Item 22 stays open; no reminders from me.

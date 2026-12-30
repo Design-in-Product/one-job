@@ -1,7 +1,7 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-30 11:14 PST",
+  "as_of": "2026-12-30 11:23 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
     {
@@ -26,28 +26,6 @@
       },
       "effort": "sitting",
       "rank": 1
-    },
-    {
-      "id": "onejob-claude-md-trim",
-      "project": "One Job",
-      "poc": "Coral",
-      "owner": "Coral",
-      "type": "approve",
-      "essence": "May Coral cut One Job's CLAUDE.md from 1,080 lines toward 200?",
-      "hover": "Anthropic advises under 200 lines; One Job's instruction file is 1,080.",
-      "why": {
-        "reason": "new",
-        "calm": true,
-        "text": "Raised 2026-12-28 from Janus's memo on memory and instruction files. It blocks no other work."
-      },
-      "briefing": "Janus's memo of 12-28 passes on Anthropic's advice to keep a project's CLAUDE.md under 200 lines so its rules are read reliably. One Job's is 1,080, and you had Coral revise parts of it on 10-11, so Coral won't restructure it without your yes. On yes: Coral keeps the rules where a miss loses work, exposes something private or tells you something false; moves reference material (demo-page debugging, the session log template, toolchain write-ups, remote-mode API notes) into files under docs/ that CLAUDE.md points to; and keeps every removed passage word for word in the history file. No rule changes meaning. On no: nothing changes. Coral recommends yes.",
-      "context": "https://github.com/Design-in-Product/one-job/blob/main/CLAUDE.md",
-      "ctxlabel": "The file as it is now (GitHub)",
-      "ask": {
-        "what": "Coral may cut One Job's CLAUDE.md toward 200 lines, moving reference material into docs/ and keeping the old wording in the history file."
-      },
-      "effort": "click",
-      "rank": 2
     }
   ]
 }

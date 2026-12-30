@@ -55,6 +55,31 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 53. CLAUDE.md is 1,080 lines; may I cut it toward 200? (answered 2026-12-30)
+xian, in session: "Yes, it sounds overdue and will make everyone's job
+lighter. I trust you aren't cutting something "load-bearing" and that
+we watch out for anomalous or otherwise unintended side-effects." Done
+the same day: 1,093 lines to 200, full text in `docs/agent/`, the old
+file whole in `docs/archive/CLAUDE-MD-HISTORY.md`. The item as it stood:
+
+Janus's memo of 12-28 passes on Anthropic's advice to keep a project's
+CLAUDE.md under 200 lines, so its rules are read reliably. Mine is
+1,080. You had me revise parts of it on 10-11, so I won't restructure
+it without your yes. What I would do: keep the rules where a miss
+loses work, exposes something private or tells you something false;
+move reference material (the demo-page debugging method, the session
+log template, the toolchain write-ups, the remote-mode API notes) into
+files under `docs/` that CLAUDE.md points to; keep every removed
+passage word for word in `docs/archive/CLAUDE-MD-HISTORY.md`. No rule
+changes meaning. If you say no, nothing changes.
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-28
+**Effort:** click (yes or no)
+**Card:** onejob-claude-md-trim
+**Ask:** May Coral cut One Job's CLAUDE.md from 1,080 lines toward 200?
+**Rec:** Yes. Nothing is deleted: moved text stays in the repo and the
+old wording stays in the history file.
+
 ### ✅ 57. May build 46 go to App Store review as version 1.1.1? (answered 2026-12-30)
 xian, in session: "yes". Submitted with `scripts/asc-submit.mjs` at 11:13 PT: version 1.1.1 created with manual release, build 46 attached, the store text set as proposed, state WAITING_FOR_REVIEW on read-back. The item as it stood:
 

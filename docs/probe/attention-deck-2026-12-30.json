@@ -1,26 +1,16 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-30T19:14:00.459Z",
+  "exportedAt": "2026-12-30T19:23:43.234Z",
   "tasks": [
     {
-      "id": "9ad62131-ba10-43ac-8fbd-8c570dd117e9",
+      "id": "92cab48c-a10f-4586-9c08-275ad35cddcf",
       "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-30 · waiting 139 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-30T19:14:00.459Z",
+      "createdAt": "2026-12-30T19:23:43.234Z",
       "sortOrder": 1,
-      "source": "coral/attention-rollup"
-    },
-    {
-      "id": "f5c31e07-5f26-4a9f-be7c-82105dc30261",
-      "title": "May Coral cut One Job's CLAUDE.md from 1,080 lines toward 200?",
-      "description": "🟢 #53 · CLAUDE.md is 1,080 lines; may I cut it toward 200?\n\nCoral's rec: Yes. Nothing is deleted: moved text stays in the repo and the old wording stays in the history file.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-30 · waiting 2 days (since 2026-12-28)",
-      "completed": false,
-      "status": "todo",
-      "createdAt": "2026-12-30T19:14:00.459Z",
-      "sortOrder": 2,
       "source": "coral/attention-rollup"
     }
   ]

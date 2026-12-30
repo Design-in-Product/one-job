@@ -11,7 +11,7 @@
 //     (780×1688 = 390×844 @2x, matching the landing page's figures)
 //
 // Playwright comes from the session scratchpad per the repo rule:
-// it is deliberately NOT a project dependency (CLAUDE.md, toolchain
+// it is deliberately NOT a project dependency (docs/agent/AMBER-ENVIRONMENT.md, toolchain
 // traps §3). Set PLAYWRIGHT_DIR if yours lives elsewhere.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
