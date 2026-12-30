@@ -1,0 +1,47 @@
+{
+  "app": "one-job",
+  "version": 2,
+  "exportedAt": "2026-12-30T18:25:35.522Z",
+  "tasks": [
+    {
+      "id": "5f212f69-a359-4037-a371-2706cb54f28a",
+      "title": "Build 46 passed your checks. May it go to the Pilot group?",
+      "description": "🔴 #56 · Build 46 passed your checks. May it go to the Pilot group?\n\nCoral's rec: Yes. It is the build you checked, and it closes the flaw for the Pilot tester.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-30 · waiting 0 days (since 2026-12-30)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-30T18:25:35.522Z",
+      "sortOrder": 1,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "2c8c40f3-2789-4733-a9c9-cb1be036efa1",
+      "title": "May build 46 go to App Store review as version 1.1.1?",
+      "description": "🔴 #57 · May build 46 go to App Store review as version 1.1.1?\n\nCoral's rec: Yes. This is the step that gets the security fix to people who installed from the App Store.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-30 · waiting 0 days (since 2026-12-30)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-30T18:25:35.522Z",
+      "sortOrder": 2,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "26517790-c0b2-472b-bc94-aa9f2c9e9621",
+      "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
+      "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-30 · waiting 139 days (since 2026-08-13)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-30T18:25:35.522Z",
+      "sortOrder": 3,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "a52388dd-0754-40d6-b0dd-7b301bfa2882",
+      "title": "May Coral cut One Job's CLAUDE.md from 1,080 lines toward 200?",
+      "description": "🟢 #53 · CLAUDE.md is 1,080 lines; may I cut it toward 200?\n\nCoral's rec: Yes. Nothing is deleted: moved text stays in the repo and the old wording stays in the history file.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-30 · waiting 2 days (since 2026-12-28)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-30T18:25:35.522Z",
+      "sortOrder": 4,
+      "source": "coral/attention-rollup"
+    }
+  ]
+}

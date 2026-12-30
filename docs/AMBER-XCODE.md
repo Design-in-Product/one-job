@@ -91,10 +91,13 @@ xcrun altool --upload-app -f build/export/App.ipa -t ios \
   --apiKey $KEY_ID --apiIssuer $ISSUER_ID
 # NOT OPTIONAL (standing practice 2026-09-12, from Xian's tester
 # feedback on 1.1(38): "it isn't clear what's new"): every upload ends
-# with a release note in docs/releases/<version>-<build>.md AND that
-# note pushed to TestFlight's What-to-Test field:
+# with a release note in docs/releases/<version>-<build>.md AND a
+# plain-text note for testers, <version>-<build>-testflight.txt, pushed
+# to TestFlight's What-to-Test field. The tester note is about the app
+# only: no markdown, no agent names, no process (xian, 2026-12-30). The
+# script refuses a note that fails scripts/tester-note.mjs.
 SCRATCHPAD=<this session scratchpad, with jsonwebtoken> \
-  node scripts/asc-whats-new.mjs <version> <build> docs/releases/<version>-<build>.md
+  node scripts/asc-whats-new.mjs <version> <build> docs/releases/<version>-<build>-testflight.txt
 ```
 
 API key: `~/.appstoreconnect/private_keys/AuthKey_$KEY_ID.p8`, LIVE

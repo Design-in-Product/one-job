@@ -1,6 +1,6 @@
-# One Job — what needs xian · v136 (2026-12-28)
+# One Job — what needs xian · v137 (2026-12-30)
 
-**Cite as "Coral rollup v136".** One file, one URL:
+**Cite as "Coral rollup v137".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,15 +8,21 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Three things are open for you:
+Four things are open for you:
 
-- **Build 46 on your phone (55):** four checks, a few minutes. It is in
-  TestFlight now. New on 12-28.
+- **Build 46 to Pilot (56):** yes or no. New on 12-30.
+- **Build 46 to App Store review (57):** yes or no. New on 12-30.
 
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
 - **CLAUDE.md length (53):** may I cut it from 1,080 lines toward 200?
   New on 12-28.
+
+Done on 12-30: you ran the four phone checks on build 46 and all
+passed (55, archived). You also said the tester note showed raw
+markdown and talked about Janus and process. Fixed the same morning:
+the note on 46 is now plain text about the app only, and the script
+that sends it refuses anything else.
 
 Done on 12-28: you approved phone build 46 (54, archived), which
 carries a critical security fix for the layer under the phone app.
@@ -60,27 +66,44 @@ In progress, mine, nothing needed from you:
 
 ## Open
 
-### 🔴 55. Build 46 is on TestFlight. Do the four checks pass on your phone?
-Build 1.1.1 (46) carries the security fix you approved (Capacitor
-8.5.0 to 8.5.3) and the change that shows a new card face up. It is in
-TestFlight's Internal group only. Nothing should look different except
-step 2. Step 1 matters most: an update must never lose a card. If any
-step fails, stop there and tell me what you saw; don't delete the app
-or clear anything. On a pass I ask you, as its own item, whether 46
-goes to Pilot and to App Store review. The build's note:
-https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-46.md
-**Steps:**
-1. Update One Job in TestFlight to 1.1.1 (46), then open it. All your cards and decks should be there, in the same order as before.
-2. Turn the top card face down, then add a card. The new card should be on top, face up.
-3. Add a card by Siri ("Add a card in One Job"). Siri should say the title back, and the card should be on top, face up.
-4. Open a card whose description has a web link and tap the link. The page should open outside One Job. Come back: the app should be as you left it.
-**Where to act:** TestFlight and One Job on your phone. Then this item's card in your rollup, or tell Coral in session.
-**Since:** 2026-12-28
-**Effort:** minutes (four checks on the phone)
-**Card:** onejob-build-46-phone-check
-**Ask:** Build 46 is on TestFlight. Do the four checks pass on your phone?
-**Rec:** Do step 1 first. If the cards are all there, the rest takes
-two or three minutes.
+### 🔴 56. Build 46 passed your checks. May it go to the Pilot group?
+You ran the four checks on 12-30 and all passed. 46 is in the Internal
+group only. Pilot (1 tester) is on 45, which still has the Capacitor
+flaw. Sending 46 to Pilot means I attach it to the group and submit it
+for Apple's beta review (`scripts/asc-pilot.mjs`, as for 44). The
+tester then reads the "What to Test" note, which I rewrote today as
+plain text after your two points about it:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-46-testflight.txt
+I send the tester nothing myself.
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-30
+**Effort:** click (yes or no)
+**Card:** onejob-build-46-pilot
+**Ask:** Build 46 passed your checks. May it go to the Pilot group?
+**Rec:** Yes. It is the build you checked, and it closes the flaw for
+the Pilot tester.
+
+### 🔴 57. May build 46 go to App Store review as version 1.1.1?
+The App Store version is 1.1, built on Capacitor 8.5.0, so it has the
+critical flaw (GHSA-rvm3-566m-v7fv) that 46 fixes. Until 1.1.1 is
+approved and released, every App Store user stays on the flawed
+version. 46 also carries what 1.1.1 has gathered on TestFlight since
+October (builds 42 to 45): the note for each is in
+https://github.com/Design-in-Product/one-job/tree/main/docs/releases
+A yes covers submitting for review, with release held for your button
+as with 1.0. I have not submitted a version update before: I will try
+it through the App Store Connect key, and if it can't be done that
+way I bring you the exact clicks. The store's "What's New" text I
+would use: "A security fix, a new card now shows face up, Siri says
+the title back, and fixes that keep your cards safe when the phone is
+full or two windows are open."
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-30
+**Effort:** click (yes or no; say so if you want different store text)
+**Card:** onejob-build-46-app-store-review
+**Ask:** May build 46 go to App Store review as version 1.1.1?
+**Rec:** Yes. This is the step that gets the security fix to people
+who installed from the App Store.
 
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card
@@ -120,6 +143,8 @@ old wording stays in the history file.
 
 ## Recorded, final (not re-asked)
 
+- 2026-12-30 · **Build 46 passed the four phone checks** (55). Your words, relayed by Janus: "1. Decks there as before 2. Worked as expected 3. Worked as expected (though I had to dismiss siri for the action to complete fwiw) 4. perfect, as long as it's a well formed url with a proper https:// prefix". Pilot and App Store review are items 56 and 57.
+- 2026-12-30 · **The tester note is plain text about the app.** Your words on build 46's note, relayed by Janus: "It renders as raw markdown" and "It mentions Janus and process issues that would seem irrelevant and potentially confusing to an arbitrary tester who is not me". Fixed the same morning.
 - 2026-12-28 · **Go for phone build 46** (54). Your words, in Janus's session and relayed: "Yes, I approve." Janus's question was: "Do you approve making One Job phone build 46 with the security fix and the three waiting changes?" It covers making the build; you check it on the phone before Pilot and App Store review.
 - 2026-12-10 · **gitleaks history scan run: 3 flagged, 0 secrets** (52). You ran the line in my session; I read the report. Nothing was changed.
 - 2026-12-10 · **gitleaks history scan approved** (52). Your words, relayed by Janus: "Yes, Coral may run gitleaks as described." You ran it the same day.

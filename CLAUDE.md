@@ -990,7 +990,10 @@ npm run preview                           # serve the production build
 
 ```bash
 npm run build:native && npx cap sync ios
-# then archive, export and upload: see docs/releases/ and store/
+# then archive, export and upload: see docs/AMBER-XCODE.md
+# Each build has TWO notes in docs/releases/: <v>-<build>.md (the full
+# record) and <v>-<build>-testflight.txt (what testers read: plain
+# text, the app only, no names, no process; xian, 2026-12-30).
 ```
 
 ## QUALITY ASSURANCE
