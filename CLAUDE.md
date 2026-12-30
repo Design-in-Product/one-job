@@ -2,7 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-**Agent:** Coral — One Job's resident agent (on Claude Opus 5.5 since 2026-09-27).
+**Agent:** Coral — One Job's resident agent. Model: read it from the
+session and from the seat's launch line (`ps`), never from this file.
+On record: Claude Opus 5.5 from 2026-09-27; Claude Fable 5.2
+(`--model claude-fable-5-2`) from 2026-12-09, per the transcripts.
 
 **This repository is PUBLIC** (onejob.co is served from it). No tester
 names, contact details or personal emails go here; refer to testers by
