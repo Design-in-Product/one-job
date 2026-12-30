@@ -55,6 +55,49 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 57. May build 46 go to App Store review as version 1.1.1? (answered 2026-12-30)
+xian, in session: "yes". Submitted with `scripts/asc-submit.mjs` at 11:13 PT: version 1.1.1 created with manual release, build 46 attached, the store text set as proposed, state WAITING_FOR_REVIEW on read-back. The item as it stood:
+
+The App Store version is 1.1, built on Capacitor 8.5.0, so it has the
+critical flaw (GHSA-rvm3-566m-v7fv) that 46 fixes. Until 1.1.1 is
+approved and released, every App Store user stays on the flawed
+version. 46 also carries what 1.1.1 has gathered on TestFlight since
+October (builds 42 to 45): the note for each is in
+https://github.com/Design-in-Product/one-job/tree/main/docs/releases
+A yes covers submitting for review, with release held for your button
+as with 1.0. I have not submitted a version update before: I will try
+it through the App Store Connect key, and if it can't be done that
+way I bring you the exact clicks. The store's "What's New" text I
+would use: "A security fix, a new card now shows face up, Siri says
+the title back, and fixes that keep your cards safe when the phone is
+full or two windows are open."
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-30
+**Effort:** click (yes or no; say so if you want different store text)
+**Card:** onejob-build-46-app-store-review
+**Ask:** May build 46 go to App Store review as version 1.1.1?
+**Rec:** Yes. This is the step that gets the security fix to people
+who installed from the App Store.
+
+### ✅ 56. Build 46 passed your checks. May it go to the Pilot group? (answered 2026-12-30)
+xian, in session: "yes". `scripts/asc-pilot.mjs` attached 46 to Pilot (1 tester) and submitted it; a read a moment later showed beta review APPROVED. The item as it stood:
+
+You ran the four checks on 12-30 and all passed. 46 is in the Internal
+group only. Pilot (1 tester) is on 45, which still has the Capacitor
+flaw. Sending 46 to Pilot means I attach it to the group and submit it
+for Apple's beta review (`scripts/asc-pilot.mjs`, as for 44). The
+tester then reads the "What to Test" note, which I rewrote today as
+plain text after your two points about it:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-46-testflight.txt
+I send the tester nothing myself.
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-30
+**Effort:** click (yes or no)
+**Card:** onejob-build-46-pilot
+**Ask:** Build 46 passed your checks. May it go to the Pilot group?
+**Rec:** Yes. It is the build you checked, and it closes the flaw for
+the Pilot tester.
+
 ### ✅ 55. Build 46 is on TestFlight. Do the four checks pass on your phone? (answered 2026-12-30)
 xian ran the checks on the morning of 12-30. His words, relayed by
 Janus: "1. Decks there as before 2. Worked as expected 3. Worked as

@@ -1,0 +1,1 @@
+A security fix, a new card now shows face up, Siri says the title back, and fixes that keep your cards safe when the phone is full or two windows are open.

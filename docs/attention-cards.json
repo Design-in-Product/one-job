@@ -1,53 +1,9 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-30 10:25 PST",
+  "as_of": "2026-12-30 11:14 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
-    {
-      "project": "One Job",
-      "poc": "Coral",
-      "owner": "Coral",
-      "id": "onejob-build-46-pilot",
-      "type": "approve",
-      "essence": "Build 46 passed your checks. May it go to the Pilot group?",
-      "hover": "46 is in the Internal group only; Pilot (1 tester) is on 45, which has the Capacitor flaw.",
-      "why": {
-        "reason": "blocking",
-        "calm": false,
-        "text": "You passed the checks on 2026-12-30. The Pilot tester stays on the flawed build until this is answered."
-      },
-      "briefing": "You ran the four phone checks on build 1.1.1 (46) on 12-30 and all passed. A yes means Coral attaches 46 to the Pilot group and submits it for Apple's beta review, as for build 44. The tester then sees the What to Test note, which Coral rewrote on 12-30 as plain text about the app only, after your two points about it. Coral sends the tester nothing directly. Coral's recommendation: yes.",
-      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-46-testflight.txt",
-      "ctxlabel": "The note testers will read (GitHub)",
-      "ask": {
-        "what": "Coral may attach build 1.1.1 (46) to the Pilot group and submit it for Apple's beta review."
-      },
-      "effort": "click",
-      "rank": 1
-    },
-    {
-      "project": "One Job",
-      "poc": "Coral",
-      "owner": "Coral",
-      "id": "onejob-build-46-app-store-review",
-      "type": "approve",
-      "essence": "May build 46 go to App Store review as version 1.1.1?",
-      "hover": "The App Store version (1.1) has the critical Capacitor flaw; 46 fixes it.",
-      "why": {
-        "reason": "blocking",
-        "calm": false,
-        "text": "Every App Store user stays on the flawed version until 1.1.1 is approved and released."
-      },
-      "briefing": "The App Store version is 1.1, built on Capacitor 8.5.0, which has the critical flaw that build 46 fixes. 46 also carries what 1.1.1 gathered on TestFlight since October (builds 42 to 45). A yes covers submitting 46 for App Store review, with release held for your button, as with 1.0. Coral has not submitted a version update before: Coral will try it with the App Store Connect key and, if that can't be done, bring you the exact clicks. Proposed What's New text for the store: \"A security fix, a new card now shows face up, Siri says the title back, and fixes that keep your cards safe when the phone is full or two windows are open.\" Say so if you want different text. Coral's recommendation: yes.",
-      "context": "https://github.com/Design-in-Product/one-job/tree/main/docs/releases",
-      "ctxlabel": "Release notes, builds 42 to 46 (GitHub)",
-      "ask": {
-        "what": "Coral may submit build 46 for App Store review as version 1.1.1, with release held for your button."
-      },
-      "effort": "click",
-      "rank": 2
-    },
     {
       "id": "onejob-ux-walk-step-4",
       "project": "One Job",
@@ -69,7 +25,7 @@
         "placeholder": "Anything that made you hesitate"
       },
       "effort": "sitting",
-      "rank": 3
+      "rank": 1
     },
     {
       "id": "onejob-claude-md-trim",
@@ -91,7 +47,7 @@
         "what": "Coral may cut One Job's CLAUDE.md toward 200 lines, moving reference material into docs/ and keeping the old wording in the history file."
       },
       "effort": "click",
-      "rank": 4
+      "rank": 2
     }
   ]
 }

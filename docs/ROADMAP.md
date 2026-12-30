@@ -417,6 +417,9 @@ no longer erase each other's cards. Note: `docs/releases/1.1.1-45.md`.
 a critical advisory in the native layer (GHSA-rvm3-566m-v7fv); links
 never reach Capacitor's internal paths; a new card shows face up from
 any source. Note: `docs/releases/1.1.1-46.md`.
+*2026-12-30:* xian passed 46 on his phone. On his yes, 46 went to the
+Pilot group (beta review approved) and to App Store review as version
+1.1.1, release held for his button (`scripts/asc-submit.mjs`).
 
 *Todoist, 2026-10-13 (alpha):* connect one project or section as a
 deck, sync one way (new tasks on top, closed tasks to Done, the
