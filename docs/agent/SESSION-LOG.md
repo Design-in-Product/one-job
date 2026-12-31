@@ -62,6 +62,11 @@ whole file as it stood that day is in
    this repo, so nothing else tells me about a published advisory. A
    critical one in the phone app's native layer sat for twelve weeks.
    Fix in range with a SCOPED `npm update <names>`, never a bare one.
+   (2026-12-30: xian turned Dependabot alerts on, via Janus. Read
+   them every fire as well: `gh api
+   'repos/Design-in-Product/one-job/dependabot/alerts?state=open&per_page=100'`.
+   They cover `requirements.txt`, which `npm audit` never sees: four
+   findings in the backend pins had sat unseen.)
 5. Create TodoWrite list for session tasks
 6. Verify development environment if implementing
 7. Check docs/ROADMAP.md and the board for current status (REQUIREMENTS.md is retired)
