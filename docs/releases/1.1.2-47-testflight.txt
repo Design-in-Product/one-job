@@ -1,0 +1,18 @@
+One Job 1.1.2 (47)
+
+WHAT'S NEW
+
+- Security fixes in the layer under the app. Nothing looks different.
+
+WHAT TO TEST
+
+1. Open the app after updating. All your cards and decks should be there, in the same order as before.
+2. Add a card with Siri ("Add a card in One Job"). Siri should say the title back. When Siri closes, the card should be on top, face up.
+3. Swipe one card to finish it and another to put it off. Each should move as before.
+4. Open a card whose description has a web address starting with https:// and tap it. The page should open outside One Job. Come back: the app should be as you left it.
+
+If anything looks wrong, please send feedback from TestFlight. Don't delete the app: your cards live on your phone.
+
+NOT IN THIS BUILD
+
+Cards inside a card's own deck still can't be edited.

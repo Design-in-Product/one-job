@@ -1,4 +1,4 @@
-# Next phone build: changes since 1.1.1 (46)
+# Next phone build: changes since 1.1.2 (47)
 
 Live on the web app as each lands; in the phone app from the next build
 (waits on xian's go). When the build is cut, this becomes its release

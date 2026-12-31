@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",
-    "@capacitor/core": "~8.5.3",
+    "@capacitor/core": "~8.7.2",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/preferences": "^8.0.1",
     "@hookform/resolvers": "^3.9.0",
@@ -72,9 +72,9 @@
     "vaul": "^0.9.3"
   },
   "devDependencies": {
-    "@capacitor/android": "~8.5.3",
-    "@capacitor/cli": "~8.5.3",
-    "@capacitor/ios": "~8.5.3",
+    "@capacitor/android": "~8.7.2",
+    "@capacitor/cli": "~8.7.2",
+    "@capacitor/ios": "~8.7.2",
     "@eslint/js": "^9.9.0",
     "@tailwindcss/typography": "^0.5.15",
     "@types/node": "^22.5.5",

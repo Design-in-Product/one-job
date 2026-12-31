@@ -421,6 +421,12 @@ any source. Note: `docs/releases/1.1.1-46.md`.
 Pilot group (beta review approved) and to App Store review as version
 1.1.1, release held for his button (`scripts/asc-submit.mjs`).
 
+*Build 47, 2026-12-30 (xian's go):* Capacitor 8.5.3 to 8.7.2: a
+security fix to the native bridge (GHSA-7h4g-wwcm-g79w), hardened
+internal routes, and fixed build tools (`npm audit` 14 to 10). No
+change to the app's own code. Version 1.1.2, because 1.1.1 is in App
+Store review. Note: `docs/releases/1.1.2-47.md`.
+
 *Todoist, 2026-10-13 (alpha):* connect one project or section as a
 deck, sync one way (new tasks on top, closed tasks to Done, the
 user's order rule), disconnect. Build log and known limits:
