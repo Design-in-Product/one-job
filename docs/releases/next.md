@@ -5,3 +5,4 @@ Live on the web app as each lands; in the phone app from the next build
 note and the list starts empty again.
 
 - **Todoist sync** stays alpha (`?alpha=on`), not in store builds.
+- **React Router 6 to 7** under the app (a security update). Nothing should look different.
