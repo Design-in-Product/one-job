@@ -100,7 +100,7 @@ In progress, mine, nothing needed from you:
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card
 added over a face-down card arriving face down, is fixed in the web
-app (12-08). Step 4 is the deck inside a card. On the phone (45): open
+app (12-08). Step 4 is the deck inside a card. On the phone (47): open
 a card's sub-deck, add a card inside it, try to finish the outer card
 while inside cards are unfinished, then come back out. Tell me what
 felt right and what didn't, in any form. Your words so far:

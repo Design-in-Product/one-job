@@ -1,7 +1,7 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-31 13:50 PST",
+  "as_of": "2026-12-31 13:51 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
     {
@@ -17,7 +17,7 @@
         "calm": true,
         "text": "Open since 2026-08-13; step 3 was answered on 2026-12-08. It blocks no other work."
       },
-      "briefing": "On the phone (build 45): open a card's sub-deck, add a card inside it, try to finish the outer card while inside cards are unfinished, then come back out. Tell Coral what felt right and what didn't, in any form. Coral's recommendation: start from a card with a sub-deck, and if anything makes you hesitate, that is the thing to say. Your words go into the UX walk notes and become the next fixes.",
+      "briefing": "On the phone (build 47): open a card's sub-deck, add a card inside it, try to finish the outer card while inside cards are unfinished, then come back out. Tell Coral what felt right and what didn't, in any form. Coral's recommendation: start from a card with a sub-deck, and if anything makes you hesitate, that is the thing to say. Your words go into the UX walk notes and become the next fixes.",
       "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/UX-WALK-NOTES-2026-10.md",
       "ctxlabel": "Your walk notes so far (GitHub)",
       "ask": {
