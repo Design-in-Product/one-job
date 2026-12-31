@@ -427,6 +427,12 @@ internal routes, and fixed build tools (`npm audit` 14 to 10). No
 change to the app's own code. Version 1.1.2, because 1.1.1 is in App
 Store review. Note: `docs/releases/1.1.2-47.md`.
 
+*Build tools, 2026-12-30 (web, live):* Vite 5 to 8, React Router 6 to
+7, and two overrides for build-time packages. `npm audit` reads 0
+(15 that morning). The app's own code is unchanged. A browser check
+of the built app now exists: `scripts/smoke-built-app.mjs`. In the
+phone app from the next build after 47.
+
 *Todoist, 2026-10-13 (alpha):* connect one project or section as a
 deck, sync one way (new tasks on top, closed tasks to Done, the
 user's order rule), disconnect. Build log and known limits:

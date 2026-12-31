@@ -1,7 +1,7 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-30 18:52 PST",
+  "as_of": "2026-12-30 19:06 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
     {
@@ -35,6 +35,36 @@
       "rank": 1
     },
     {
+      "id": "onejob-web-rebuild-eyeball",
+      "project": "One Job",
+      "poc": "Coral",
+      "owner": "Coral",
+      "type": "pick",
+      "essence": "Web app rebuilt on new tools. Does it look right on your laptop?",
+      "hover": "Vite 5 to 8 and React Router 6 to 7 are live; Coral's browser checks pass, yours is the look it can't give.",
+      "why": {
+        "reason": "waiting",
+        "calm": true,
+        "text": "Live since 2026-12-30. Coral's automated browser checks pass; a real browser that had the old version is the untested case."
+      },
+      "briefing": "Tonight the web app moved from Vite 5 to 8 and React Router 6 to 7; npm audit went from 15 findings to 0. The app's own code is unchanged and it is live. Four steps on your laptop: 1. Open https://onejob.co/app/ in the browser you normally use for it; your cards should be there, in the same order. 2. Reload once; it should come back the same. 3. Turn a card over, open its details, and swipe one card to finish or put off; say anything that looks or moves differently. 4. If One Job is installed as an app on the laptop, open that and do step 1. If something is off, say what you saw; don't clear the site's data.",
+      "context": "https://onejob.co/app/",
+      "ctxlabel": "The web app (onejob.co)",
+      "ask": {
+        "what": "Does the rebuilt web app look and act right?",
+        "options": [
+          {
+            "label": "Looks and acts right"
+          },
+          {
+            "label": "Something is off (I'll say what)"
+          }
+        ]
+      },
+      "effort": "minutes",
+      "rank": 2
+    },
+    {
       "id": "onejob-ux-walk-step-4",
       "project": "One Job",
       "poc": "Coral",
@@ -55,7 +85,7 @@
         "placeholder": "Anything that made you hesitate"
       },
       "effort": "sitting",
-      "rank": 2
+      "rank": 3
     }
   ]
 }
