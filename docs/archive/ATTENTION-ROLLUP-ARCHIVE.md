@@ -55,6 +55,35 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 60. Apple approved 1.1.1. Release it to the App Store? (answered 2026-12-31)
+xian, in Janus's session, relayed by Janus: "Just handled 1-4" (the release was item 1 on Janus's list). Read back from Apple at 13:22 PST: version 1.1.1 READY_FOR_DISTRIBUTION, build 46. The item as it stood:
+
+Apple finished its review on Wed 12-30 at 21:20 PT. I read the state
+from App Store Connect on 12-31 at 12:40 PT: version 1.1.1 (build 46)
+is "PENDING_DEVELOPER_RELEASE", release manual. Nothing reaches the
+App Store until you press the button. 1.1.1 carries the critical
+security fix (GHSA-rvm3-566m-v7fv); everyone who installed from the
+App Store is on 1.1 without it. You passed 46 on your phone on 12-30
+and it has been with the Pilot tester since. I can't press this one:
+it needs your sign-in. I recall the button as "Release This Version"
+but have not seen the page, so the wording may differ. After you
+press it I read the state back from Apple and record it. The build's
+note:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-46.md
+**Steps:**
+1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.
+2. In the left rail, under iOS App, open 1.1.1 (it says Pending Developer Release).
+3. Press the release button at the top right, and confirm.
+
+**Where to act:** App Store Connect, with your sign-in. Then tell Coral
+in session, or mark this item's card in your rollup.
+**Since:** 2026-12-31
+**Effort:** minutes (sign in, one button)
+**Card:** onejob-release-1-1-1
+**Ask:** Release version 1.1.1 to the App Store?
+**Rec:** Release it now. It is the step that gets the security fix to
+App Store users.
+
 ### ✅ 61. Build 47 passed your checks. May it go to the Pilot group? (answered 2026-12-31)
 xian, in session: "Yes, please." Attached with `scripts/asc-pilot.mjs 1.1.2 47` at 12:44 PST: attached = true, beta review WAITING_FOR_REVIEW on read-back, Pilot 1 tester. The item as it stood:
 

@@ -1,6 +1,6 @@
-# One Job — what needs xian · v144 (2026-12-31)
+# One Job — what needs xian · v145 (2026-12-31)
 
-**Cite as "Coral rollup v144".** One file, one URL:
+**Cite as "Coral rollup v145".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,12 +8,16 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Two things are open for you. The first is new; the second you have
-said waits:
-- **Release 1.1.1 (60):** Apple approved it on 12-30. It is held for
-  your button in App Store Connect.
+Two things are open for you. The first is new, with a first date of
+Jan 12; the second you have said waits:
+- **Apple's notices (62):** four questions about what the app does.
+  I think every answer is No.
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
+
+Done on 12-31: you released 1.1.1 to the App Store (60, archived).
+Apple reads "READY_FOR_DISTRIBUTION" at 13:22 PST. Apple also approved
+build 47 for the Pilot group.
 
 Done on 12-31, on your "Yes, please." (61, archived): build 47 is in
 the Pilot group. Apple's beta review read "WAITING_FOR_REVIEW" at
@@ -86,32 +90,37 @@ In progress, mine, nothing needed from you:
 
 ## Open
 
-### 🔴 60. Apple approved 1.1.1. Release it to the App Store?
-Apple finished its review on Wed 12-30 at 21:20 PT. I read the state
-from App Store Connect on 12-31 at 12:40 PT: version 1.1.1 (build 46)
-is "PENDING_DEVELOPER_RELEASE", release manual. Nothing reaches the
-App Store until you press the button. 1.1.1 carries the critical
-security fix (GHSA-rvm3-566m-v7fv); everyone who installed from the
-App Store is on 1.1 without it. You passed 46 on your phone on 12-30
-and it has been with the Pilot tester since. I can't press this one:
-it needs your sign-in. I recall the button as "Release This Version"
-but have not seen the page, so the wording may differ. After you
-press it I read the state back from Apple and record it. The build's
-note:
-https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-46.md
-**Steps:**
-1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.
-2. In the left rail, under iOS App, open 1.1.1 (it says Pending Developer Release).
-3. Press the release button at the top right, and confirm.
-
-**Where to act:** App Store Connect, with your sign-in. Then tell Coral
-in session, or mark this item's card in your rollup.
+### 🔴 62. Three Apple notices want four answers. Is "No" to all four right?
+Apple's 1.1.1 page shows three notices. Each is a question about what
+the app does, and for One Job I believe every answer is No. I searched
+the app's code for location and AI features and found none.
+- **Age rating, two new questions** (Shared Location; Dating and
+  Relationships). Apple's news post says all apps must answer by Jan
+  12, 2027; the notice you saw says Jan 15. I'd treat it as Jan 12.
+  Both are unanswered now (read from Apple on 12-31). Apple also asks
+  for them at the next App Store submission, so 1.1.2 can't go to
+  review without them.
+- **China mainland, two declarations** (AI-generated content; security
+  assessment), due verified by Jan 31, 2027. One Job is on sale in
+  China mainland, as in all 175 stores (read from Apple on 12-31).
+  The assessment is for apps with features such as AI-generated
+  content or encrypted messaging; One Job has neither. Apple's help
+  page says an app must declare; I have not seen the form, so I
+  can't promise that a No needs no document. If it asks for a filing,
+  leaving the China mainland store is the simple way out, and that is
+  yours to choose.
+On a yes I try to set the two age answers with the App Store Connect
+key. The China declarations are on the App Compliance page; if the key
+can't set them I bring you the exact clicks. Apple's pages:
+https://developer.apple.com/news/?id=yxkh08us
+https://developer.apple.com/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information/
+**Where to act:** this item's card in your rollup, or tell Coral in session.
 **Since:** 2026-12-31
-**Effort:** minutes (sign in, one button)
-**Card:** onejob-release-1-1-1
-**Ask:** Release version 1.1.1 to the App Store?
-**Rec:** Release it now. It is the step that gets the security fix to
-App Store users.
+**Effort:** click (one choice; the first date is Jan 12)
+**Card:** onejob-apple-notices-jan-2027
+**Ask:** May I answer No to Apple's four new questions?
+**Rec:** Yes, No to all four, and stay in the China mainland store
+unless its form demands a filing.
 
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card
@@ -132,6 +141,7 @@ hesitate, that's the thing to tell me.
 
 ## Recorded, final (not re-asked)
 
+- 2026-12-31 · **1.1.1 released to the App Store** (60). Your words, in Janus's session and relayed: "Just handled 1-4" (the release was item 1 on Janus's list). I read Apple at 13:22 PST: version 1.1.1 "READY_FOR_DISTRIBUTION", build 46.
 - 2026-12-31 · **Build 47 to Pilot** (61). Your words, in session: "Yes, please." Attached at 12:44 PST; beta review reads "WAITING_FOR_REVIEW". Pilot has 1 tester.
 - 2026-12-31 · **Build 47 passed the four phone checks** (58). Your words, on the rollup card at 10:25 PT, relayed by Janus: "All four pass". That is the button's label; no note came with it. Pilot is item 61.
 - 2026-12-30 · **Rebuilt web app looks and acts right** (59). Your words, on the rollup card at 19:32 PT, relayed by Janus: "Looks and acts right." No note with it, so the installed app is not known to be covered. Vite 8 and Router 7 stay live.

@@ -422,6 +422,8 @@ Pilot group (beta review approved) and to App Store review as version
 1.1.1, release held for his button (`scripts/asc-submit.mjs`).
 *2026-12-31:* Apple approved 1.1.1 (12-30, 21:20 PT). It is pending
 xian's release button (board item 60).
+Released by xian the same day; Apple reads READY_FOR_DISTRIBUTION
+(13:22 PST). 1.1.1 is the App Store version.
 
 *Build 47, 2026-12-30 (xian's go):* Capacitor 8.5.3 to 8.7.2: a
 security fix to the native bridge (GHSA-7h4g-wwcm-g79w), hardened
@@ -432,6 +434,7 @@ Store review. Note: `docs/releases/1.1.2-47.md`.
 waits for his word (board item 61).
 On his "Yes, please." the same day, 47 went to the Pilot group; beta
 review pending at 12:44 PST.
+Beta review approved by 13:22 PST.
 
 *Build tools, 2026-12-30 (web, live):* Vite 5 to 8, React Router 6 to
 7, and two overrides for build-time packages. `npm audit` reads 0

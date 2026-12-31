@@ -1,29 +1,40 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-31 12:44 PST",
+  "as_of": "2026-12-31 13:22 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
     {
-      "id": "onejob-release-1-1-1",
+      "id": "onejob-apple-notices-jan-2027",
       "project": "One Job",
       "poc": "Coral",
       "owner": "Coral",
-      "type": "misc",
-      "essence": "Apple approved 1.1.1. Release it to the App Store?",
-      "hover": "Version 1.1.1 (build 46) is Pending Developer Release; nothing ships until you press the button.",
+      "type": "pick",
+      "essence": "Apple's three notices: is No to all four questions right?",
+      "hover": "Two age-rating questions (by Jan 12) and two China mainland declarations (by Jan 31).",
       "why": {
-        "reason": "new",
+        "reason": "due",
         "calm": false,
-        "text": "Apple finished review on 2026-12-30 at 21:20 PT. App Store users stay on 1.1, without the critical security fix, until this is pressed."
+        "text": "First date is 2027-01-12 (Apple's news post; the notice on the page says Jan 15). The China declarations are due verified by 2027-01-31."
       },
-      "briefing": "Apple approved version 1.1.1 (build 46) on 12-30. Coral read the state from App Store Connect on 12-31 at 12:40 PT: Pending Developer Release, release manual. 1.1.1 carries the critical security fix (GHSA-rvm3-566m-v7fv); you passed build 46 on your phone on 12-30 and it has been with the Pilot tester since. The steps: 1. Sign in at appstoreconnect.apple.com/apps and open One Job. 2. In the left rail, under iOS App, open 1.1.1 (it says Pending Developer Release). 3. Press the release button at the top right, and confirm. Coral recalls the button as \"Release This Version\" but has not seen the page, so the wording may differ. Coral can't press it: it needs your sign-in. Afterwards Coral reads the state back from Apple and records it. Coral's recommendation: release it now.",
-      "context": "https://appstoreconnect.apple.com/apps",
-      "ctxlabel": "App Store Connect (your sign-in)",
+      "briefing": "Apple's 1.1.1 page shows three notices, four questions in all. Age rating: does the app have Shared Location, or Dating and Relationships? China mainland: does it offer AI-generated content, and does it need a security assessment? Coral searched the app's code for location and AI features and found none, so Coral believes every answer is No. One Job is on sale in China mainland, as in all 175 stores. On a yes, Coral tries to set the two age answers with the App Store Connect key, and brings you the exact clicks for anything the key can't set. Coral has not seen the China form: if a No there still demands a filing, leaving the China mainland store is the simple way out, and Coral asks you before that. Apple also asks the age questions at the next App Store submission, so 1.1.2 can't go to review without them. Coral's recommendation: No to all four, and stay in the China store unless its form demands a filing.",
+      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
+      "ctxlabel": "The item on Coral's board (GitHub)",
       "ask": {
-        "done": "I released 1.1.1"
+        "options": [
+          {
+            "label": "Yes: No to all four",
+            "rec": true
+          },
+          {
+            "label": "Leave the China mainland store instead"
+          },
+          {
+            "label": "An answer isn't No (I'll say which)"
+          }
+        ]
       },
-      "effort": "minutes",
+      "effort": "click",
       "rank": 1
     },
     {

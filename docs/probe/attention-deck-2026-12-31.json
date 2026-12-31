@@ -1,25 +1,25 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-31T20:44:00.184Z",
+  "exportedAt": "2026-12-31T21:22:54.961Z",
   "tasks": [
     {
-      "id": "89c6cf4d-c4cd-4156-9071-96472463b973",
-      "title": "Release version 1.1.1 to the App Store?",
-      "description": "🔴 #60 · Apple approved 1.1.1. Release it to the App Store?\n\n1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.\n2. In the left rail, under iOS App, open 1.1.1 (it says Pending Developer Release).\n3. Press the release button at the top right, and confirm.\n\nCoral's rec: Release it now. It is the step that gets the security fix to App Store users.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
+      "id": "e35cc552-b5cb-4ea3-a07d-2dbc819b4a1b",
+      "title": "May I answer No to Apple's four new questions?",
+      "description": "🔴 #62 · Three Apple notices want four answers. Is \"No\" to all four right?\n\nCoral's rec: Yes, No to all four, and stay in the China mainland store unless its form demands a filing.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T20:44:00.184Z",
+      "createdAt": "2026-12-31T21:22:54.961Z",
       "sortOrder": 1,
       "source": "coral/attention-rollup"
     },
     {
-      "id": "21524d91-ea67-42ff-aca2-4e64c1f5e6a2",
+      "id": "d6ca70ff-5b9d-4964-8c08-c0aecb124ceb",
       "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 140 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T20:44:00.184Z",
+      "createdAt": "2026-12-31T21:22:54.961Z",
       "sortOrder": 2,
       "source": "coral/attention-rollup"
     }
