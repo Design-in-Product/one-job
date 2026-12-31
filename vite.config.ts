@@ -1,6 +1,8 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from "vite";
-import { version } from "./package.json";
+import pkg from "./package.json" with { type: "json" };
+
+const { version } = pkg;
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { VitePWA } from "vite-plugin-pwa";
@@ -60,9 +62,15 @@ export default defineConfig(({ mode }) => ({
       },
     }),
   ].filter(Boolean),
+  // Scan only the app's own page for dependencies. Vite 8's default
+  // scans every .html under the repo, which includes the old phone
+  // archives in build/ and fails on what their bundles import.
+  optimizeDeps: {
+    entries: ["index.html"],
+  },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   define: {
