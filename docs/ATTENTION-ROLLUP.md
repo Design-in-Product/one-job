@@ -1,6 +1,6 @@
-# One Job — what needs xian · v143 (2026-12-31)
+# One Job — what needs xian · v144 (2026-12-31)
 
-**Cite as "Coral rollup v143".** One file, one URL:
+**Cite as "Coral rollup v144".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,14 +8,16 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Three things are open for you. The first two are new; the third you
-have said waits:
+Two things are open for you. The first is new; the second you have
+said waits:
 - **Release 1.1.1 (60):** Apple approved it on 12-30. It is held for
   your button in App Store Connect.
-- **Build 47 to Pilot (61):** you passed 47 on your phone; a yes sends
-  it to the Pilot group.
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
+
+Done on 12-31, on your "Yes, please." (61, archived): build 47 is in
+the Pilot group. Apple's beta review read "WAITING_FOR_REVIEW" at
+12:44 PST; the Pilot tester gets 47 when Apple approves it.
 
 Done on 12-31: you ran the four phone checks on build 47 and said
 "All four pass" (58, archived).
@@ -111,23 +113,6 @@ in session, or mark this item's card in your rollup.
 **Rec:** Release it now. It is the step that gets the security fix to
 App Store users.
 
-### 🟡 61. Build 47 passed your checks. May it go to the Pilot group?
-You said "All four pass" on 12-31. Build 1.1.2 (47) is in TestFlight's
-Internal group only. Pilot has 1 tester, on 46. 47 is 46 with the
-layer under the app updated (Capacitor 8.7.2, a security fix to the
-native bridge); the app's own code is the same. On a yes I attach 47
-to Pilot with the tester note below; Apple's beta review may take a
-few minutes to a day. I send the tester nothing myself. This is only
-about Pilot: App Store review for 1.1.2 would be a later item, after
-1.1.1 is released. The note the tester reads:
-https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47-testflight.txt
-**Where to act:** this item's card in your rollup, or tell Coral in session.
-**Since:** 2026-12-31
-**Effort:** click (yes or not yet)
-**Card:** onejob-build-47-pilot
-**Ask:** May build 47 go to the Pilot group?
-**Rec:** Yes. It gives the Pilot tester the second security fix.
-
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card
 added over a face-down card arriving face down, is fixed in the web
@@ -147,6 +132,7 @@ hesitate, that's the thing to tell me.
 
 ## Recorded, final (not re-asked)
 
+- 2026-12-31 · **Build 47 to Pilot** (61). Your words, in session: "Yes, please." Attached at 12:44 PST; beta review reads "WAITING_FOR_REVIEW". Pilot has 1 tester.
 - 2026-12-31 · **Build 47 passed the four phone checks** (58). Your words, on the rollup card at 10:25 PT, relayed by Janus: "All four pass". That is the button's label; no note came with it. Pilot is item 61.
 - 2026-12-30 · **Rebuilt web app looks and acts right** (59). Your words, on the rollup card at 19:32 PT, relayed by Janus: "Looks and acts right." No note with it, so the installed app is not known to be covered. Vite 8 and Router 7 stay live.
 - 2026-12-30 · **Cut CLAUDE.md toward 200 lines** (53). Your words, in session: "Yes, it sounds overdue and will make everyone's job lighter. I trust you aren't cutting something "load-bearing" and that we watch out for anomalous or otherwise unintended side-effects." Done the same day; a second reader checked the cut and its seven findings were put back.

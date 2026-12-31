@@ -1,36 +1,26 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-31T20:40:22.609Z",
+  "exportedAt": "2026-12-31T20:44:00.184Z",
   "tasks": [
     {
-      "id": "dd5ea857-aa26-4f95-abf4-504fe612ddd2",
+      "id": "89c6cf4d-c4cd-4156-9071-96472463b973",
       "title": "Release version 1.1.1 to the App Store?",
       "description": "🔴 #60 · Apple approved 1.1.1. Release it to the App Store?\n\n1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.\n2. In the left rail, under iOS App, open 1.1.1 (it says Pending Developer Release).\n3. Press the release button at the top right, and confirm.\n\nCoral's rec: Release it now. It is the step that gets the security fix to App Store users.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T20:40:22.609Z",
+      "createdAt": "2026-12-31T20:44:00.184Z",
       "sortOrder": 1,
       "source": "coral/attention-rollup"
     },
     {
-      "id": "c9f9a10d-a99a-46bd-8361-f7c13c10a039",
-      "title": "May build 47 go to the Pilot group?",
-      "description": "🟡 #61 · Build 47 passed your checks. May it go to the Pilot group?\n\nCoral's rec: Yes. It gives the Pilot tester the second security fix.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
-      "completed": false,
-      "status": "todo",
-      "createdAt": "2026-12-31T20:40:22.609Z",
-      "sortOrder": 2,
-      "source": "coral/attention-rollup"
-    },
-    {
-      "id": "4ed94c34-ea7f-4753-89f4-6dad4744579c",
+      "id": "21524d91-ea67-42ff-aca2-4e64c1f5e6a2",
       "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 140 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T20:40:22.609Z",
-      "sortOrder": 3,
+      "createdAt": "2026-12-31T20:44:00.184Z",
+      "sortOrder": 2,
       "source": "coral/attention-rollup"
     }
   ]

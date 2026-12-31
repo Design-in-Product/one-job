@@ -55,6 +55,25 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 61. Build 47 passed your checks. May it go to the Pilot group? (answered 2026-12-31)
+xian, in session: "Yes, please." Attached with `scripts/asc-pilot.mjs 1.1.2 47` at 12:44 PST: attached = true, beta review WAITING_FOR_REVIEW on read-back, Pilot 1 tester. The item as it stood:
+
+You said "All four pass" on 12-31. Build 1.1.2 (47) is in TestFlight's
+Internal group only. Pilot has 1 tester, on 46. 47 is 46 with the
+layer under the app updated (Capacitor 8.7.2, a security fix to the
+native bridge); the app's own code is the same. On a yes I attach 47
+to Pilot with the tester note below; Apple's beta review may take a
+few minutes to a day. I send the tester nothing myself. This is only
+about Pilot: App Store review for 1.1.2 would be a later item, after
+1.1.1 is released. The note the tester reads:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47-testflight.txt
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-31
+**Effort:** click (yes or not yet)
+**Card:** onejob-build-47-pilot
+**Ask:** May build 47 go to the Pilot group?
+**Rec:** Yes. It gives the Pilot tester the second security fix.
+
 ### ✅ 58. Build 47 is on TestFlight. Do the four checks pass on your phone? (answered 2026-12-31)
 xian answered on the rollup card at 10:25 PT, relayed by Janus: "All four pass". That is the button's label; there was no note. The item as it stood:
 

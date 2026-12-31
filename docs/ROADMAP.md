@@ -430,6 +430,8 @@ change to the app's own code. Version 1.1.2, because 1.1.1 is in App
 Store review. Note: `docs/releases/1.1.2-47.md`.
 *2026-12-31:* xian passed 47 on his phone ("All four pass"). Pilot
 waits for his word (board item 61).
+On his "Yes, please." the same day, 47 went to the Pilot group; beta
+review pending at 12:44 PST.
 
 *Build tools, 2026-12-30 (web, live):* Vite 5 to 8, React Router 6 to
 7, and two overrides for build-time packages. `npm audit` reads 0

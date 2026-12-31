@@ -1,7 +1,7 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-31 12:40 PST",
+  "as_of": "2026-12-31 12:44 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
     {
@@ -27,36 +27,6 @@
       "rank": 1
     },
     {
-      "id": "onejob-build-47-pilot",
-      "project": "One Job",
-      "poc": "Coral",
-      "owner": "Coral",
-      "type": "pick",
-      "essence": "Build 47 passed your checks. May it go to the Pilot group?",
-      "hover": "1.1.2 (47) is in Internal only; Pilot's 1 tester is on 46.",
-      "why": {
-        "reason": "new",
-        "calm": false,
-        "text": "You said \"All four pass\" on 2026-12-31. Coral sends a build to Pilot only on your word for that build."
-      },
-      "briefing": "Build 1.1.2 (47) is build 46 with the layer under the app updated (Capacitor 8.7.2, a security fix to the native bridge); the app's own code is the same. It is in TestFlight's Internal group only. Pilot has 1 tester, on 46. On a yes, Coral attaches 47 to Pilot with the tester note linked here; Apple's beta review may take a few minutes to a day. Coral sends the tester nothing itself. This is only about Pilot: App Store review for 1.1.2 would be a later question, after 1.1.1 is released. Coral's recommendation: yes.",
-      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47-testflight.txt",
-      "ctxlabel": "The note the tester reads (GitHub)",
-      "ask": {
-        "options": [
-          {
-            "label": "Yes, 47 to Pilot",
-            "rec": true
-          },
-          {
-            "label": "Not yet"
-          }
-        ]
-      },
-      "effort": "click",
-      "rank": 2
-    },
-    {
       "id": "onejob-ux-walk-step-4",
       "project": "One Job",
       "poc": "Coral",
@@ -77,7 +47,7 @@
         "placeholder": "Anything that made you hesitate"
       },
       "effort": "sitting",
-      "rank": 3
+      "rank": 2
     }
   ]
 }
