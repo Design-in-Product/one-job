@@ -1,6 +1,6 @@
-# One Job — what needs xian · v141 (2026-12-30)
+# One Job — what needs xian · v142 (2026-12-30)
 
-**Cite as "Coral rollup v141".** One file, one URL:
+**Cite as "Coral rollup v142".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,12 +8,12 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Three things are open for you. The first two are new; the third you
-have said waits:
+Two things are open for you. The first is new; the second you have
+said waits:
 
-- **Web app eyeball (59):** the web app's build tool and router moved
-  up by major versions tonight. My browser checks pass; yours is the
-  look I can't give it. One page, a few minutes on the laptop.
+Done on 12-30: you looked at the rebuilt web app on your laptop and
+said "Looks and acts right." (59, archived). Whether the installed
+app was tried is not known.
 - **Build 47 phone check (58):** on your word ("new phone build
   approved", 12-30) build 1.1.2 (47) is in TestFlight's Internal
   group. Four checks, a few minutes.
@@ -105,31 +105,6 @@ in session, or pick an answer on this item's card in your rollup.
 **Ask:** Do the four checks pass on build 47 on your phone?
 **Rec:** Run them in order; step 1 first. Stop at the first failure.
 
-### 🟡 59. The web app was rebuilt on new tools. Does it look and act right on your laptop?
-Tonight the web app moved from Vite 5 to 8 (the tool that builds it)
-and React Router 6 to 7, with two smaller build-time fixes. `npm
-audit` went from 15 findings to 0 and GitHub's alerts from 54 to 0.
-The app's own code is unchanged. It is live now. My checks, in a
-headless browser on the built app and on the live site: cards load
-and stay saved, a swipe finishes a card, a link opens outside, the app
-reloads offline, no errors. Screenshots before and after match. What I
-can't check is how it looks to you, on a real browser that had the
-old version, and as an installed app. If something is off, say what
-you saw; don't clear the site's data.
-**Steps:**
-1. Open https://onejob.co/app/ in the browser you normally use for it. Your cards should be there, in the same order.
-2. Reload once. It should come back the same (this is the new version taking over from the old).
-3. Turn a card over, open its details, and swipe one card to finish or put off. Anything that looks or moves differently from before is worth saying.
-4. If you have One Job installed as an app on the laptop, open that too and do step 1.
-
-**Where to act:** https://onejob.co/app/ on your laptop. Then tell
-Coral in session, or pick an answer on this item's card.
-**Since:** 2026-12-30
-**Effort:** minutes (one page, four steps)
-**Card:** onejob-web-rebuild-eyeball
-**Ask:** Does the rebuilt web app look and act right on your laptop?
-**Rec:** Use the browser that already has your cards; that is the case I can't test.
-
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card
 added over a face-down card arriving face down, is fixed in the web
@@ -149,6 +124,7 @@ hesitate, that's the thing to tell me.
 
 ## Recorded, final (not re-asked)
 
+- 2026-12-30 · **Rebuilt web app looks and acts right** (59). Your words, on the rollup card at 19:32 PT, relayed by Janus: "Looks and acts right." No note with it, so the installed app is not known to be covered. Vite 8 and Router 7 stay live.
 - 2026-12-30 · **Cut CLAUDE.md toward 200 lines** (53). Your words, in session: "Yes, it sounds overdue and will make everyone's job lighter. I trust you aren't cutting something "load-bearing" and that we watch out for anomalous or otherwise unintended side-effects." Done the same day; a second reader checked the cut and its seven findings were put back.
 - 2026-12-30 · **Build 46 to App Store review as 1.1.1** (57). Your word, in session: "yes". Submitted 11:13 PT; Apple reads "WAITING_FOR_REVIEW", release manual. Store text as proposed in the item.
 - 2026-12-30 · **Build 46 to Pilot** (56). Your word, in session: "yes". Attached the same minute; beta review reads "APPROVED". Pilot has 1 tester.

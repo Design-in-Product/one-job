@@ -1,36 +1,26 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-31T03:06:12.857Z",
+  "exportedAt": "2026-12-31T03:37:21.899Z",
   "tasks": [
     {
-      "id": "ec0ee34d-a4ad-4751-9bcd-07b67ce53220",
+      "id": "ac89373c-704b-4b7b-acd6-7194c72834d7",
       "title": "Do the four checks pass on build 47 on your phone?",
       "description": "🔴 #58 · Build 47 is on TestFlight. Do the four checks pass on your phone?\n\n1. Update One Job in TestFlight to 1.1.2 (47), then open it. All your cards and decks should be there, in the same order as before.\n2. Add a card by Siri (\"Add a card in One Job\"). Siri should say the title back. When Siri closes, the card should be on top, face up.\n3. Swipe one card to finish it and another to put it off. Each should move as before, with the usual tap of feedback.\n4. Open a card whose description has a web address starting with https:// and tap it. The page should open outside One Job. Come back: the app should be as you left it.\n\nCoral's rec: Run them in order; step 1 first. Stop at the first failure.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-30 · waiting 0 days (since 2026-12-30)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T03:06:12.857Z",
+      "createdAt": "2026-12-31T03:37:21.899Z",
       "sortOrder": 1,
       "source": "coral/attention-rollup"
     },
     {
-      "id": "c669b97c-4e2c-4764-9db8-fc1dd7fc549d",
-      "title": "Does the rebuilt web app look and act right on your laptop?",
-      "description": "🟡 #59 · The web app was rebuilt on new tools. Does it look and act right on your laptop?\n\n1. Open https://onejob.co/app/ in the browser you normally use for it. Your cards should be there, in the same order.\n2. Reload once. It should come back the same (this is the new version taking over from the old).\n3. Turn a card over, open its details, and swipe one card to finish or put off. Anything that looks or moves differently from before is worth saying.\n4. If you have One Job installed as an app on the laptop, open that too and do step 1.\n\nCoral's rec: Use the browser that already has your cards; that is the case I can't test.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-30 · waiting 0 days (since 2026-12-30)",
-      "completed": false,
-      "status": "todo",
-      "createdAt": "2026-12-31T03:06:12.857Z",
-      "sortOrder": 2,
-      "source": "coral/attention-rollup"
-    },
-    {
-      "id": "b19cb69d-eb4b-4709-8229-637e26a7ee77",
+      "id": "97624993-4206-40bc-9ff1-fc66c98eddc5",
       "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-30 · waiting 139 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T03:06:12.857Z",
-      "sortOrder": 3,
+      "createdAt": "2026-12-31T03:37:21.899Z",
+      "sortOrder": 2,
       "source": "coral/attention-rollup"
     }
   ]
