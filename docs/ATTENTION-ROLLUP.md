@@ -10,15 +10,15 @@ The narrative is in `development/coral-logs/`.
 
 Two things are open for you. The first is new; the second you have
 said waits:
-
-Done on 12-30: you looked at the rebuilt web app on your laptop and
-said "Looks and acts right." (59, archived). Whether the installed
-app was tried is not known.
 - **Build 47 phone check (58):** on your word ("new phone build
   approved", 12-30) build 1.1.2 (47) is in TestFlight's Internal
   group. Four checks, a few minutes.
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
+
+Done on 12-30: you looked at the rebuilt web app on your laptop and
+said "Looks and acts right." (59, archived). Whether the installed
+app was tried is not known.
 
 Done on 12-30: CLAUDE.md cut from 1,093 lines to 200 on your yes (53,
 archived). The full text moved word for word to `docs/agent/`; the
