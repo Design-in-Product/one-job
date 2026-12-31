@@ -98,6 +98,12 @@
   "engines": {
     "node": ">=22"
   },
+  "overrides": {
+    "postcss-selector-parser": "^6.1.6",
+    "workbox-build": {
+      "glob": "^15.0.20"
+    }
+  },
   "allowScripts": {
     "fsevents@2.3.3": true,
     "@swc/core@1.16.0": true,
