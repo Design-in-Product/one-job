@@ -1,25 +1,25 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-31T21:22:54.961Z",
+  "exportedAt": "2026-12-31T21:37:34.948Z",
   "tasks": [
     {
-      "id": "e35cc552-b5cb-4ea3-a07d-2dbc819b4a1b",
-      "title": "May I answer No to Apple's four new questions?",
-      "description": "🔴 #62 · Three Apple notices want four answers. Is \"No\" to all four right?\n\nCoral's rec: Yes, No to all four, and stay in the China mainland store unless its form demands a filing.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
+      "id": "e8892264-6642-4a24-b71b-d08db0d1bb24",
+      "title": "Set Apple's four answers to No in App Store Connect.",
+      "description": "🔴 #63 · Apple's four answers need your clicks. Set all four to No?\n\n1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.\n2. In the sidebar, under General, click App Information. Edit the age rating, answer No to Shared Location and No to Dating and Relationships, and save.\n3. In the sidebar, under General, click App Compliance.\n4. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save.\n5. Next to Security Assessment, click Edit, answer No, and save.\n\nCoral's rec: Do it in one sitting. Stop if a China form asks for a document.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T21:22:54.961Z",
+      "createdAt": "2026-12-31T21:37:34.948Z",
       "sortOrder": 1,
       "source": "coral/attention-rollup"
     },
     {
-      "id": "d6ca70ff-5b9d-4964-8c08-c0aecb124ceb",
+      "id": "c465a2aa-010b-4eb0-ac77-e484ceb61396",
       "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 140 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T21:22:54.961Z",
+      "createdAt": "2026-12-31T21:37:34.948Z",
       "sortOrder": 2,
       "source": "coral/attention-rollup"
     }

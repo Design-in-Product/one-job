@@ -55,6 +55,40 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 62. Three Apple notices want four answers. Is "No" to all four right? (answered 2026-12-31)
+xian, in session: "Yes". At 13:37 PST the key's PATCH of the two age answers came back 409, "This age rating declaration is not editable"; a read-back shows both still unanswered. The China declarations are not among the key's resources. The clicks went to xian as item 63. The item as it stood:
+
+Apple's 1.1.1 page shows three notices. Each is a question about what
+the app does, and for One Job I believe every answer is No. I searched
+the app's code for location and AI features and found none.
+- **Age rating, two new questions** (Shared Location; Dating and
+  Relationships). Apple's news post says all apps must answer by Jan
+  12, 2027; the notice you saw says Jan 15. I'd treat it as Jan 12.
+  Both are unanswered now (read from Apple on 12-31). Apple also asks
+  for them at the next App Store submission, so 1.1.2 can't go to
+  review without them.
+- **China mainland, two declarations** (AI-generated content; security
+  assessment), due verified by Jan 31, 2027. One Job is on sale in
+  China mainland, as in all 175 stores (read from Apple on 12-31).
+  The assessment is for apps with features such as AI-generated
+  content or encrypted messaging; One Job has neither. Apple's help
+  page says an app must declare; I have not seen the form, so I
+  can't promise that a No needs no document. If it asks for a filing,
+  leaving the China mainland store is the simple way out, and that is
+  yours to choose.
+On a yes I try to set the two age answers with the App Store Connect
+key. The China declarations are on the App Compliance page; if the key
+can't set them I bring you the exact clicks. Apple's pages:
+https://developer.apple.com/news/?id=yxkh08us
+https://developer.apple.com/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information/
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-31
+**Effort:** click (one choice; the first date is Jan 12)
+**Card:** onejob-apple-notices-jan-2027
+**Ask:** May I answer No to Apple's four new questions?
+**Rec:** Yes, No to all four, and stay in the China mainland store
+unless its form demands a filing.
+
 ### ✅ 60. Apple approved 1.1.1. Release it to the App Store? (answered 2026-12-31)
 xian, in Janus's session, relayed by Janus: "Just handled 1-4" (the release was item 1 on Janus's list). Read back from Apple at 13:22 PST: version 1.1.1 READY_FOR_DISTRIBUTION, build 46. The item as it stood:
 

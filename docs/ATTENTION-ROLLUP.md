@@ -1,6 +1,6 @@
-# One Job — what needs xian · v145 (2026-12-31)
+# One Job — what needs xian · v146 (2026-12-31)
 
-**Cite as "Coral rollup v145".** One file, one URL:
+**Cite as "Coral rollup v146".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -10,8 +10,8 @@ The narrative is in `development/coral-logs/`.
 
 Two things are open for you. The first is new, with a first date of
 Jan 12; the second you have said waits:
-- **Apple's notices (62):** four questions about what the app does.
-  I think every answer is No.
+- **Apple's four answers (63):** you said yes to No on all four, but
+  Apple's key refused them, so they need your clicks. Five steps.
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
 
@@ -90,37 +90,37 @@ In progress, mine, nothing needed from you:
 
 ## Open
 
-### 🔴 62. Three Apple notices want four answers. Is "No" to all four right?
-Apple's 1.1.1 page shows three notices. Each is a question about what
-the app does, and for One Job I believe every answer is No. I searched
-the app's code for location and AI features and found none.
-- **Age rating, two new questions** (Shared Location; Dating and
-  Relationships). Apple's news post says all apps must answer by Jan
-  12, 2027; the notice you saw says Jan 15. I'd treat it as Jan 12.
-  Both are unanswered now (read from Apple on 12-31). Apple also asks
-  for them at the next App Store submission, so 1.1.2 can't go to
-  review without them.
-- **China mainland, two declarations** (AI-generated content; security
-  assessment), due verified by Jan 31, 2027. One Job is on sale in
-  China mainland, as in all 175 stores (read from Apple on 12-31).
-  The assessment is for apps with features such as AI-generated
-  content or encrypted messaging; One Job has neither. Apple's help
-  page says an app must declare; I have not seen the form, so I
-  can't promise that a No needs no document. If it asks for a filing,
-  leaving the China mainland store is the simple way out, and that is
-  yours to choose.
-On a yes I try to set the two age answers with the App Store Connect
-key. The China declarations are on the App Compliance page; if the key
-can't set them I bring you the exact clicks. Apple's pages:
+### 🔴 63. Apple's four answers need your clicks. Set all four to No?
+You said yes to "No to all four" (62, archived). I tried the two age
+answers with the App Store Connect key and Apple refused: "This age
+rating declaration is not editable" while the app is in its released
+state. Nothing was changed. The China declarations are not in the
+key's reach at all. So these are yours, in App Store Connect. The
+steps come from Apple's help pages as summarised to me; I have not
+seen the screens, so a label may differ. Apple's page says a No on
+the China declarations is for an app that "does not offer these
+features", and it lists documents only for a Yes. If either China
+form asks for a document after a No, stop and tell me. When you are
+done I read the age answers back from Apple; the China ones I can't
+read, so tell me what the page shows (Apple's statuses include
+"Pending Verification" and "Active"). Dates: age answers by Jan 12,
+2027; China by Jan 31, 2027. Apple's pages:
 https://developer.apple.com/news/?id=yxkh08us
 https://developer.apple.com/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information/
-**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Steps:**
+1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.
+2. In the sidebar, under General, click App Information. Edit the age rating, answer No to Shared Location and No to Dating and Relationships, and save.
+3. In the sidebar, under General, click App Compliance.
+4. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save.
+5. Next to Security Assessment, click Edit, answer No, and save.
+
+**Where to act:** App Store Connect, with your sign-in. Then tell Coral
+in session, or mark this item's card in your rollup.
 **Since:** 2026-12-31
-**Effort:** click (one choice; the first date is Jan 12)
-**Card:** onejob-apple-notices-jan-2027
-**Ask:** May I answer No to Apple's four new questions?
-**Rec:** Yes, No to all four, and stay in the China mainland store
-unless its form demands a filing.
+**Effort:** minutes (five steps, four answers; first date Jan 12)
+**Card:** onejob-apple-four-answers
+**Ask:** Set Apple's four answers to No in App Store Connect.
+**Rec:** Do it in one sitting. Stop if a China form asks for a document.
 
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card
@@ -141,6 +141,7 @@ hesitate, that's the thing to tell me.
 
 ## Recorded, final (not re-asked)
 
+- 2026-12-31 · **No to Apple's four new questions** (62). Your word, in session: "Yes". The key could not set them (Apple: "This age rating declaration is not editable"); the clicks are item 63.
 - 2026-12-31 · **1.1.1 released to the App Store** (60). Your words, in Janus's session and relayed: "Just handled 1-4" (the release was item 1 on Janus's list). I read Apple at 13:22 PST: version 1.1.1 "READY_FOR_DISTRIBUTION", build 46.
 - 2026-12-31 · **Build 47 to Pilot** (61). Your words, in session: "Yes, please." Attached at 12:44 PST; beta review reads "WAITING_FOR_REVIEW". Pilot has 1 tester.
 - 2026-12-31 · **Build 47 passed the four phone checks** (58). Your words, on the rollup card at 10:25 PT, relayed by Janus: "All four pass". That is the button's label; no note came with it. Pilot is item 61.

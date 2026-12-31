@@ -1,40 +1,29 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-31 13:22 PST",
+  "as_of": "2026-12-31 13:37 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
     {
-      "id": "onejob-apple-notices-jan-2027",
+      "id": "onejob-apple-four-answers",
       "project": "One Job",
       "poc": "Coral",
       "owner": "Coral",
-      "type": "pick",
-      "essence": "Apple's three notices: is No to all four questions right?",
-      "hover": "Two age-rating questions (by Jan 12) and two China mainland declarations (by Jan 31).",
+      "type": "misc",
+      "essence": "Set Apple's four answers to No in App Store Connect.",
+      "hover": "You said yes to No on all four; Apple's key refused them, so they need your sign-in.",
       "why": {
         "reason": "due",
         "calm": false,
-        "text": "First date is 2027-01-12 (Apple's news post; the notice on the page says Jan 15). The China declarations are due verified by 2027-01-31."
+        "text": "Age answers are due 2027-01-12 and the China mainland declarations 2027-01-31. Coral tried the age answers on 2026-12-31 and Apple refused the key."
       },
-      "briefing": "Apple's 1.1.1 page shows three notices, four questions in all. Age rating: does the app have Shared Location, or Dating and Relationships? China mainland: does it offer AI-generated content, and does it need a security assessment? Coral searched the app's code for location and AI features and found none, so Coral believes every answer is No. One Job is on sale in China mainland, as in all 175 stores. On a yes, Coral tries to set the two age answers with the App Store Connect key, and brings you the exact clicks for anything the key can't set. Coral has not seen the China form: if a No there still demands a filing, leaving the China mainland store is the simple way out, and Coral asks you before that. Apple also asks the age questions at the next App Store submission, so 1.1.2 can't go to review without them. Coral's recommendation: No to all four, and stay in the China store unless its form demands a filing.",
-      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
-      "ctxlabel": "The item on Coral's board (GitHub)",
+      "briefing": "You said yes to answering No to Apple's four new questions. Coral tried the two age answers with the App Store Connect key and Apple refused (\"This age rating declaration is not editable\"); nothing was changed, and the China declarations are out of the key's reach. The steps, from Apple's help pages (Coral has not seen the screens, so a label may differ): 1. Sign in at appstoreconnect.apple.com/apps and open One Job. 2. In the sidebar, under General, click App Information; edit the age rating, answer No to Shared Location and No to Dating and Relationships, and save. 3. In the sidebar, under General, click App Compliance. 4. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save. 5. Next to Security Assessment, click Edit, answer No, and save. If a China form asks for a document after a No, stop and tell Coral. Afterwards Coral reads the age answers back from Apple; Coral can't read the China ones, so say what the page shows.",
+      "context": "https://appstoreconnect.apple.com/apps",
+      "ctxlabel": "App Store Connect (your sign-in)",
       "ask": {
-        "options": [
-          {
-            "label": "Yes: No to all four",
-            "rec": true
-          },
-          {
-            "label": "Leave the China mainland store instead"
-          },
-          {
-            "label": "An answer isn't No (I'll say which)"
-          }
-        ]
+        "done": "All four are set to No"
       },
-      "effort": "click",
+      "effort": "minutes",
       "rank": 1
     },
     {
