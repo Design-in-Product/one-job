@@ -146,9 +146,8 @@ past 200 lines). Old file, whole: `docs/archive/CLAUDE-MD-HISTORY.md`.
 - After any dependency change, `npm ci` must pass under BOTH Node 22
   (npm 10) and Node 26 (npm 11), and the build must run. CI's green
   run is the proof; watch it.
-- `npm audit` and the Dependabot alerts (on since 2026-12-30; they
-  cover `requirements.txt` too) every fire. Fix in range with a
-  scoped `npm update <names>`, never a bare one.
+- `npm audit` and Dependabot alerts (they cover `requirements.txt`)
+  every fire. Fix in range with a scoped `npm update <names>` only.
 - A fresh `npm install` can report success with no esbuild binary:
   `npm approve-scripts esbuild @swc/core fsevents`.
 - Never delete `src/test/setup.ts`. Playwright and jsonwebtoken live
