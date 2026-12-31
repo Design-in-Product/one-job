@@ -1,26 +1,16 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-31T21:44:08.996Z",
+  "exportedAt": "2026-12-31T21:50:12.658Z",
   "tasks": [
     {
-      "id": "21a60475-cdd5-4abd-81b0-b3cc7dbf8e8f",
-      "title": "Set the two China mainland declarations to No.",
-      "description": "🔴 #63 · Two China mainland declarations need your clicks. Set both to No?\n\n1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.\n2. In the sidebar, under General, click App Compliance.\n3. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save.\n4. Next to Security Assessment, click Edit, answer No, and save.\n\nCoral's rec: Do both in one sitting. Stop if a form asks for a document.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
-      "completed": false,
-      "status": "todo",
-      "createdAt": "2026-12-31T21:44:08.996Z",
-      "sortOrder": 1,
-      "source": "coral/attention-rollup"
-    },
-    {
-      "id": "187f60f6-15d0-4408-964f-35c24ca25d44",
+      "id": "15baf110-b3b2-49d8-9d77-8b50b1b8fd1f",
       "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 140 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T21:44:08.996Z",
-      "sortOrder": 2,
+      "createdAt": "2026-12-31T21:50:12.658Z",
+      "sortOrder": 1,
       "source": "coral/attention-rollup"
     }
   ]

@@ -55,6 +55,35 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 63. Two China mainland declarations need your clicks. Set both to No? (answered 2026-12-31)
+xian, in session at 13:50 PST: "This is done, via radio button, no attestment required beyond that". Not read back from Apple (the key can't see these); the status the page shows is not known. The item as it stood:
+
+You said yes to "No to all four" (62, archived). The two age answers
+are done on the 1.1.2 record (see 64). These two are left, and the
+App Store Connect key can't reach them, so they are yours. The steps
+come from Apple's help page as summarised to me; I have not seen the
+screens, so a label may differ. Apple's page says No is for an app
+that "does not offer these features", and it lists documents only
+for a Yes. If either form asks for a document after a No, stop and
+tell me. I can't read these back from Apple, so tell me what the
+page shows afterwards (Apple's statuses include "Pending
+Verification" and "Active"). Due verified by Jan 31, 2027. Apple's
+page:
+https://developer.apple.com/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information/
+**Steps:**
+1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.
+2. In the sidebar, under General, click App Compliance.
+3. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save.
+4. Next to Security Assessment, click Edit, answer No, and save.
+
+**Where to act:** App Store Connect, with your sign-in. Then tell Coral
+in session, or mark this item's card in your rollup.
+**Since:** 2026-12-31
+**Effort:** minutes (four steps, two answers; due Jan 31)
+**Card:** onejob-apple-four-answers
+**Ask:** Set the two China mainland declarations to No.
+**Rec:** Do both in one sitting. Stop if a form asks for a document.
+
 ### ✅ 64. The age answers go live with 1.1.2. May build 47 go to App Store review? (answered 2026-12-31)
 xian, in session: "Yes!" Submitted with `scripts/asc-submit.mjs 1.1.2 47` at 13:43 PT: the prepared version reused, release manual, build 47 attached, the store text set as proposed, state WAITING_FOR_REVIEW on read-back. The item as it stood:
 

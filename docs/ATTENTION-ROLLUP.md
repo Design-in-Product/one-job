@@ -1,6 +1,6 @@
-# One Job — what needs xian · v148 (2026-12-31)
+# One Job — what needs xian · v149 (2026-12-31)
 
-**Cite as "Coral rollup v148".** One file, one URL:
+**Cite as "Coral rollup v149".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,12 +8,14 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Two things are open for you. The first is new, due Jan 31; the second
-you have said waits:
-- **China declarations (63):** two answers, both No, by your clicks
-  in App Store Connect.
+One thing is open for you, and you have said it waits:
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
+
+Done on 12-31: you set the two China mainland declarations to No
+(63, archived). Your words: "This is done, via radio button, no attestment required beyond that". I can't read them back from Apple,
+and the status the page shows (Apple verifies declarations by Jan
+31) is not known to me.
 
 Done on 12-31, on your "Yes!" (64, archived): build 47 is with Apple
 for App Store review as version 1.1.2, release held for your button.
@@ -95,33 +97,6 @@ In progress, mine, nothing needed from you:
 
 ## Open
 
-### 🔴 63. Two China mainland declarations need your clicks. Set both to No?
-You said yes to "No to all four" (62, archived). The two age answers
-are done on the 1.1.2 record (see 64). These two are left, and the
-App Store Connect key can't reach them, so they are yours. The steps
-come from Apple's help page as summarised to me; I have not seen the
-screens, so a label may differ. Apple's page says No is for an app
-that "does not offer these features", and it lists documents only
-for a Yes. If either form asks for a document after a No, stop and
-tell me. I can't read these back from Apple, so tell me what the
-page shows afterwards (Apple's statuses include "Pending
-Verification" and "Active"). Due verified by Jan 31, 2027. Apple's
-page:
-https://developer.apple.com/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information/
-**Steps:**
-1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.
-2. In the sidebar, under General, click App Compliance.
-3. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save.
-4. Next to Security Assessment, click Edit, answer No, and save.
-
-**Where to act:** App Store Connect, with your sign-in. Then tell Coral
-in session, or mark this item's card in your rollup.
-**Since:** 2026-12-31
-**Effort:** minutes (four steps, two answers; due Jan 31)
-**Card:** onejob-apple-four-answers
-**Ask:** Set the two China mainland declarations to No.
-**Rec:** Do both in one sitting. Stop if a form asks for a document.
-
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card
 added over a face-down card arriving face down, is fixed in the web
@@ -141,6 +116,7 @@ hesitate, that's the thing to tell me.
 
 ## Recorded, final (not re-asked)
 
+- 2026-12-31 · **China mainland declarations set to No** (63). Your words, in session at 13:50 PST: "This is done, via radio button, no attestment required beyond that". Not read back: the key can't see them. The status on Apple's page is not known.
 - 2026-12-31 · **Build 47 to App Store review as 1.1.2** (64). Your word, in session: "Yes!" Submitted 13:43 PT; Apple reads "WAITING_FOR_REVIEW", release manual, build 47. Store text as proposed in the item.
 - 2026-12-31 · **Create the 1.1.2 version record** (in session, no board item). I asked: "May I create the 1.1.2 version record for One Job in App Store Connect, with no build attached and nothing submitted?" Your word: "Yes". Created at 13:42 PST; the two age answers set to No on it and read back.
 - 2026-12-31 · **No to Apple's four new questions** (62). Your word, in session: "Yes". The key could not set them (Apple: "This age rating declaration is not editable"); the clicks are item 63.
