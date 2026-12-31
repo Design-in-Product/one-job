@@ -438,6 +438,8 @@ Beta review approved by 13:22 PST.
 The 1.1.2 App Store version record exists since 13:42 PST (xian's yes),
 with no build and nothing submitted; Apple's two new age answers are
 set to No on it. Submitting 47 for review is board item 64.
+On xian's "Yes!" 47 went to App Store review as 1.1.2 at 13:43 PT,
+release held for his button (store text: `docs/releases/1.1.2-app-store.txt`).
 
 *Build tools, 2026-12-30 (web, live):* Vite 5 to 8, React Router 6 to
 7, and two overrides for build-time packages. `npm audit` reads 0

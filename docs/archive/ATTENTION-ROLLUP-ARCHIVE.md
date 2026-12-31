@@ -55,6 +55,33 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 64. The age answers go live with 1.1.2. May build 47 go to App Store review? (answered 2026-12-31)
+xian, in session: "Yes!" Submitted with `scripts/asc-submit.mjs 1.1.2 47` at 13:43 PT: the prepared version reused, release manual, build 47 attached, the store text set as proposed, state WAITING_FOR_REVIEW on read-back. The item as it stood:
+
+The age rating was locked while no new version was in preparation
+(your screenshot; the key's refusal). On your yes I created the 1.1.2
+version record at 13:42 PT, with no build and nothing submitted, and set
+Shared Location and Dating and Relationships to No on it. Read back
+from Apple: both are No on the 1.1.2 record, and still unanswered on
+the live 1.1.1 record. The page says changes "will be released with
+your next app version", so I think the answers count only once 1.1.2
+is released. I don't know whether Apple accepts answers on a pending
+version for its Jan 12 date. Build 47 is the natural 1.1.2: you
+passed it on your phone on 12-31 and Apple approved it for Pilot. It
+is 46 plus a second security fix in the layer under the app. A yes
+covers submitting 47 for review as 1.1.2, with release held for your
+button as before. The store's "What's New" text I would use:
+"Security fixes in the layer under the app. Nothing looks different."
+The build's note:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47.md
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-31
+**Effort:** click (yes or not yet; say so if you want different store text)
+**Card:** onejob-build-47-app-store-review
+**Ask:** May build 47 go to App Store review as version 1.1.2?
+**Rec:** Yes, this week. Review took about ten hours last time, and
+the age answers are due Jan 12.
+
 ### ✅ 62. Three Apple notices want four answers. Is "No" to all four right? (answered 2026-12-31)
 xian, in session: "Yes". At 13:37 PST the key's PATCH of the two age answers came back 409, "This age rating declaration is not editable"; a read-back shows both still unanswered. The China declarations are not among the key's resources. The clicks went to xian as item 63. The item as it stood:
 
