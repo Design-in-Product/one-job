@@ -1,9 +1,39 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-30 17:49 PST",
+  "as_of": "2026-12-30 18:52 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
+    {
+      "id": "onejob-build-47-phone-check",
+      "project": "One Job",
+      "poc": "Coral",
+      "owner": "Coral",
+      "type": "pick",
+      "essence": "Build 47 is on TestFlight. Do the four checks pass on your phone?",
+      "hover": "1.1.2 (47) updates the layer under the app; it is in TestFlight's Internal group only.",
+      "why": {
+        "reason": "blocking",
+        "calm": false,
+        "text": "Uploaded 2026-12-30 on your word. Pilot waits on this check, and the security fix reaches no other phone until then."
+      },
+      "briefing": "Build 1.1.2 (47) moves the layer under the app from Capacitor 8.5.3 to 8.7.2 (a security fix to the native bridge). The app's own code is unchanged since 46, so nothing should look different. The four checks: 1. Update One Job in TestFlight to 1.1.2 (47) and open it; all your cards and decks should be there, in the same order. 2. Add a card by Siri (\"Add a card in One Job\"); Siri should say the title back, and when Siri closes the card should be on top, face up. 3. Swipe one card to finish it and another to put it off; each should move as before, with the usual tap of feedback. 4. Open a card whose description has a web address starting with https:// and tap it; the page should open outside One Job, and the app should be as you left it when you come back. If a step fails, stop and say which; don't delete the app or clear anything. On a pass, Coral asks you separately whether 47 goes to Pilot.",
+      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47.md",
+      "ctxlabel": "What's in build 47 (GitHub)",
+      "ask": {
+        "what": "Do the four checks pass on build 47?",
+        "options": [
+          {
+            "label": "All four pass"
+          },
+          {
+            "label": "A step failed (I'll say which)"
+          }
+        ]
+      },
+      "effort": "minutes",
+      "rank": 1
+    },
     {
       "id": "onejob-ux-walk-step-4",
       "project": "One Job",
@@ -25,7 +55,7 @@
         "placeholder": "Anything that made you hesitate"
       },
       "effort": "sitting",
-      "rank": 1
+      "rank": 2
     }
   ]
 }
