@@ -55,6 +55,33 @@ ask-shaped absence of one; the fourth guard caught it, correctly.)
 
 ## Settled
 
+### ✅ 58. Build 47 is on TestFlight. Do the four checks pass on your phone? (answered 2026-12-31)
+xian answered on the rollup card at 10:25 PT, relayed by Janus: "All four pass". That is the button's label; there was no note. The item as it stood:
+
+Build 1.1.2 (47) moves the layer under the app from Capacitor 8.5.3 to
+8.7.2: a security fix to the native bridge and hardened internal
+routes. The app's own code is unchanged since 46, so nothing should
+look different. It is in TestFlight's Internal group only. Step 1
+matters most: an update must never lose a card. If any step fails,
+stop there and tell me what you saw; don't delete the app or clear
+anything. On a pass I ask you, as its own item, whether 47 goes to
+Pilot. It is 1.1.2 because 1.1.1 (46) is in App Store review. The
+build's note:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47.md
+**Steps:**
+1. Update One Job in TestFlight to 1.1.2 (47), then open it. All your cards and decks should be there, in the same order as before.
+2. Add a card by Siri ("Add a card in One Job"). Siri should say the title back. When Siri closes, the card should be on top, face up.
+3. Swipe one card to finish it and another to put it off. Each should move as before, with the usual tap of feedback.
+4. Open a card whose description has a web address starting with https:// and tap it. The page should open outside One Job. Come back: the app should be as you left it.
+
+**Where to act:** TestFlight and One Job on your phone. Then tell Coral
+in session, or pick an answer on this item's card in your rollup.
+**Since:** 2026-12-30
+**Effort:** minutes (the four checks on the phone)
+**Card:** onejob-build-47-phone-check
+**Ask:** Do the four checks pass on build 47 on your phone?
+**Rec:** Run them in order; step 1 first. Stop at the first failure.
+
 ### ✅ 53. CLAUDE.md is 1,080 lines; may I cut it toward 200? (answered 2026-12-30)
 xian, in session: "Yes, it sounds overdue and will make everyone's job
 lighter. I trust you aren't cutting something "load-bearing" and that

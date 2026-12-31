@@ -420,12 +420,16 @@ any source. Note: `docs/releases/1.1.1-46.md`.
 *2026-12-30:* xian passed 46 on his phone. On his yes, 46 went to the
 Pilot group (beta review approved) and to App Store review as version
 1.1.1, release held for his button (`scripts/asc-submit.mjs`).
+*2026-12-31:* Apple approved 1.1.1 (12-30, 21:20 PT). It is pending
+xian's release button (board item 60).
 
 *Build 47, 2026-12-30 (xian's go):* Capacitor 8.5.3 to 8.7.2: a
 security fix to the native bridge (GHSA-7h4g-wwcm-g79w), hardened
 internal routes, and fixed build tools (`npm audit` 14 to 10). No
 change to the app's own code. Version 1.1.2, because 1.1.1 is in App
 Store review. Note: `docs/releases/1.1.2-47.md`.
+*2026-12-31:* xian passed 47 on his phone ("All four pass"). Pilot
+waits for his word (board item 61).
 
 *Build tools, 2026-12-30 (web, live):* Vite 5 to 8, React Router 6 to
 7, and two overrides for build-time packages. `npm audit` reads 0

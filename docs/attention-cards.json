@@ -1,38 +1,60 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-30 19:37 PST",
+  "as_of": "2026-12-31 12:40 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
     {
-      "id": "onejob-build-47-phone-check",
+      "id": "onejob-release-1-1-1",
+      "project": "One Job",
+      "poc": "Coral",
+      "owner": "Coral",
+      "type": "misc",
+      "essence": "Apple approved 1.1.1. Release it to the App Store?",
+      "hover": "Version 1.1.1 (build 46) is Pending Developer Release; nothing ships until you press the button.",
+      "why": {
+        "reason": "new",
+        "calm": false,
+        "text": "Apple finished review on 2026-12-30 at 21:20 PT. App Store users stay on 1.1, without the critical security fix, until this is pressed."
+      },
+      "briefing": "Apple approved version 1.1.1 (build 46) on 12-30. Coral read the state from App Store Connect on 12-31 at 12:40 PT: Pending Developer Release, release manual. 1.1.1 carries the critical security fix (GHSA-rvm3-566m-v7fv); you passed build 46 on your phone on 12-30 and it has been with the Pilot tester since. The steps: 1. Sign in at appstoreconnect.apple.com/apps and open One Job. 2. In the left rail, under iOS App, open 1.1.1 (it says Pending Developer Release). 3. Press the release button at the top right, and confirm. Coral recalls the button as \"Release This Version\" but has not seen the page, so the wording may differ. Coral can't press it: it needs your sign-in. Afterwards Coral reads the state back from Apple and records it. Coral's recommendation: release it now.",
+      "context": "https://appstoreconnect.apple.com/apps",
+      "ctxlabel": "App Store Connect (your sign-in)",
+      "ask": {
+        "done": "I released 1.1.1"
+      },
+      "effort": "minutes",
+      "rank": 1
+    },
+    {
+      "id": "onejob-build-47-pilot",
       "project": "One Job",
       "poc": "Coral",
       "owner": "Coral",
       "type": "pick",
-      "essence": "Build 47 is on TestFlight. Do the four checks pass on your phone?",
-      "hover": "1.1.2 (47) updates the layer under the app; it is in TestFlight's Internal group only.",
+      "essence": "Build 47 passed your checks. May it go to the Pilot group?",
+      "hover": "1.1.2 (47) is in Internal only; Pilot's 1 tester is on 46.",
       "why": {
-        "reason": "blocking",
+        "reason": "new",
         "calm": false,
-        "text": "Uploaded 2026-12-30 on your word. Pilot waits on this check, and the security fix reaches no other phone until then."
+        "text": "You said \"All four pass\" on 2026-12-31. Coral sends a build to Pilot only on your word for that build."
       },
-      "briefing": "Build 1.1.2 (47) moves the layer under the app from Capacitor 8.5.3 to 8.7.2 (a security fix to the native bridge). The app's own code is unchanged since 46, so nothing should look different. The four checks: 1. Update One Job in TestFlight to 1.1.2 (47) and open it; all your cards and decks should be there, in the same order. 2. Add a card by Siri (\"Add a card in One Job\"); Siri should say the title back, and when Siri closes the card should be on top, face up. 3. Swipe one card to finish it and another to put it off; each should move as before, with the usual tap of feedback. 4. Open a card whose description has a web address starting with https:// and tap it; the page should open outside One Job, and the app should be as you left it when you come back. If a step fails, stop and say which; don't delete the app or clear anything. On a pass, Coral asks you separately whether 47 goes to Pilot.",
-      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47.md",
-      "ctxlabel": "What's in build 47 (GitHub)",
+      "briefing": "Build 1.1.2 (47) is build 46 with the layer under the app updated (Capacitor 8.7.2, a security fix to the native bridge); the app's own code is the same. It is in TestFlight's Internal group only. Pilot has 1 tester, on 46. On a yes, Coral attaches 47 to Pilot with the tester note linked here; Apple's beta review may take a few minutes to a day. Coral sends the tester nothing itself. This is only about Pilot: App Store review for 1.1.2 would be a later question, after 1.1.1 is released. Coral's recommendation: yes.",
+      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47-testflight.txt",
+      "ctxlabel": "The note the tester reads (GitHub)",
       "ask": {
-        "what": "Do the four checks pass on build 47?",
         "options": [
           {
-            "label": "All four pass"
+            "label": "Yes, 47 to Pilot",
+            "rec": true
           },
           {
-            "label": "A step failed (I'll say which)"
+            "label": "Not yet"
           }
         ]
       },
-      "effort": "minutes",
-      "rank": 1
+      "effort": "click",
+      "rank": 2
     },
     {
       "id": "onejob-ux-walk-step-4",
@@ -55,7 +77,7 @@
         "placeholder": "Anything that made you hesitate"
       },
       "effort": "sitting",
-      "rank": 2
+      "rank": 3
     }
   ]
 }

@@ -1,6 +1,6 @@
-# One Job — what needs xian · v142 (2026-12-30)
+# One Job — what needs xian · v143 (2026-12-31)
 
-**Cite as "Coral rollup v142".** One file, one URL:
+**Cite as "Coral rollup v143".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,13 +8,17 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-Two things are open for you. The first is new; the second you have
-said waits:
-- **Build 47 phone check (58):** on your word ("new phone build
-  approved", 12-30) build 1.1.2 (47) is in TestFlight's Internal
-  group. Four checks, a few minutes.
+Three things are open for you. The first two are new; the third you
+have said waits:
+- **Release 1.1.1 (60):** Apple approved it on 12-30. It is held for
+  your button in App Store Connect.
+- **Build 47 to Pilot (61):** you passed 47 on your phone; a yes sends
+  it to the Pilot group.
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
+
+Done on 12-31: you ran the four phone checks on build 47 and said
+"All four pass" (58, archived).
 
 Done on 12-30: you looked at the rebuilt web app on your laptop and
 said "Looks and acts right." (59, archived). Whether the installed
@@ -80,30 +84,49 @@ In progress, mine, nothing needed from you:
 
 ## Open
 
-### 🔴 58. Build 47 is on TestFlight. Do the four checks pass on your phone?
-Build 1.1.2 (47) moves the layer under the app from Capacitor 8.5.3 to
-8.7.2: a security fix to the native bridge and hardened internal
-routes. The app's own code is unchanged since 46, so nothing should
-look different. It is in TestFlight's Internal group only. Step 1
-matters most: an update must never lose a card. If any step fails,
-stop there and tell me what you saw; don't delete the app or clear
-anything. On a pass I ask you, as its own item, whether 47 goes to
-Pilot. It is 1.1.2 because 1.1.1 (46) is in App Store review. The
-build's note:
-https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47.md
+### 🔴 60. Apple approved 1.1.1. Release it to the App Store?
+Apple finished its review on Wed 12-30 at 21:20 PT. I read the state
+from App Store Connect on 12-31 at 12:40 PT: version 1.1.1 (build 46)
+is "PENDING_DEVELOPER_RELEASE", release manual. Nothing reaches the
+App Store until you press the button. 1.1.1 carries the critical
+security fix (GHSA-rvm3-566m-v7fv); everyone who installed from the
+App Store is on 1.1 without it. You passed 46 on your phone on 12-30
+and it has been with the Pilot tester since. I can't press this one:
+it needs your sign-in. I recall the button as "Release This Version"
+but have not seen the page, so the wording may differ. After you
+press it I read the state back from Apple and record it. The build's
+note:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.1-46.md
 **Steps:**
-1. Update One Job in TestFlight to 1.1.2 (47), then open it. All your cards and decks should be there, in the same order as before.
-2. Add a card by Siri ("Add a card in One Job"). Siri should say the title back. When Siri closes, the card should be on top, face up.
-3. Swipe one card to finish it and another to put it off. Each should move as before, with the usual tap of feedback.
-4. Open a card whose description has a web address starting with https:// and tap it. The page should open outside One Job. Come back: the app should be as you left it.
+1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.
+2. In the left rail, under iOS App, open 1.1.1 (it says Pending Developer Release).
+3. Press the release button at the top right, and confirm.
 
-**Where to act:** TestFlight and One Job on your phone. Then tell Coral
-in session, or pick an answer on this item's card in your rollup.
-**Since:** 2026-12-30
-**Effort:** minutes (the four checks on the phone)
-**Card:** onejob-build-47-phone-check
-**Ask:** Do the four checks pass on build 47 on your phone?
-**Rec:** Run them in order; step 1 first. Stop at the first failure.
+**Where to act:** App Store Connect, with your sign-in. Then tell Coral
+in session, or mark this item's card in your rollup.
+**Since:** 2026-12-31
+**Effort:** minutes (sign in, one button)
+**Card:** onejob-release-1-1-1
+**Ask:** Release version 1.1.1 to the App Store?
+**Rec:** Release it now. It is the step that gets the security fix to
+App Store users.
+
+### 🟡 61. Build 47 passed your checks. May it go to the Pilot group?
+You said "All four pass" on 12-31. Build 1.1.2 (47) is in TestFlight's
+Internal group only. Pilot has 1 tester, on 46. 47 is 46 with the
+layer under the app updated (Capacitor 8.7.2, a security fix to the
+native bridge); the app's own code is the same. On a yes I attach 47
+to Pilot with the tester note below; Apple's beta review may take a
+few minutes to a day. I send the tester nothing myself. This is only
+about Pilot: App Store review for 1.1.2 would be a later item, after
+1.1.1 is released. The note the tester reads:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47-testflight.txt
+**Where to act:** this item's card in your rollup, or tell Coral in session.
+**Since:** 2026-12-31
+**Effort:** click (yes or not yet)
+**Card:** onejob-build-47-pilot
+**Ask:** May build 47 go to the Pilot group?
+**Rec:** Yes. It gives the Pilot tester the second security fix.
 
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card
@@ -124,6 +147,7 @@ hesitate, that's the thing to tell me.
 
 ## Recorded, final (not re-asked)
 
+- 2026-12-31 · **Build 47 passed the four phone checks** (58). Your words, on the rollup card at 10:25 PT, relayed by Janus: "All four pass". That is the button's label; no note came with it. Pilot is item 61.
 - 2026-12-30 · **Rebuilt web app looks and acts right** (59). Your words, on the rollup card at 19:32 PT, relayed by Janus: "Looks and acts right." No note with it, so the installed app is not known to be covered. Vite 8 and Router 7 stay live.
 - 2026-12-30 · **Cut CLAUDE.md toward 200 lines** (53). Your words, in session: "Yes, it sounds overdue and will make everyone's job lighter. I trust you aren't cutting something "load-bearing" and that we watch out for anomalous or otherwise unintended side-effects." Done the same day; a second reader checked the cut and its seven findings were put back.
 - 2026-12-30 · **Build 46 to App Store review as 1.1.1** (57). Your word, in session: "yes". Submitted 11:13 PT; Apple reads "WAITING_FOR_REVIEW", release manual. Store text as proposed in the item.
