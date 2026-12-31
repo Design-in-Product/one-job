@@ -435,6 +435,9 @@ waits for his word (board item 61).
 On his "Yes, please." the same day, 47 went to the Pilot group; beta
 review pending at 12:44 PST.
 Beta review approved by 13:22 PST.
+The 1.1.2 App Store version record exists since 13:42 PST (xian's yes),
+with no build and nothing submitted; Apple's two new age answers are
+set to No on it. Submitting 47 for review is board item 64.
 
 *Build tools, 2026-12-30 (web, live):* Vite 5 to 8, React Router 6 to
 7, and two overrides for build-time packages. `npm audit` reads 0

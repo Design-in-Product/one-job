@@ -1,26 +1,36 @@
 {
   "app": "one-job",
   "version": 2,
-  "exportedAt": "2026-12-31T21:37:34.948Z",
+  "exportedAt": "2026-12-31T21:42:09.561Z",
   "tasks": [
     {
-      "id": "e8892264-6642-4a24-b71b-d08db0d1bb24",
-      "title": "Set Apple's four answers to No in App Store Connect.",
-      "description": "🔴 #63 · Apple's four answers need your clicks. Set all four to No?\n\n1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.\n2. In the sidebar, under General, click App Information. Edit the age rating, answer No to Shared Location and No to Dating and Relationships, and save.\n3. In the sidebar, under General, click App Compliance.\n4. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save.\n5. Next to Security Assessment, click Edit, answer No, and save.\n\nCoral's rec: Do it in one sitting. Stop if a China form asks for a document.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
+      "id": "3397be3e-1dcf-4594-9466-a3cb85228319",
+      "title": "Set the two China mainland declarations to No.",
+      "description": "🔴 #63 · Two China mainland declarations need your clicks. Set both to No?\n\n1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.\n2. In the sidebar, under General, click App Compliance.\n3. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save.\n4. Next to Security Assessment, click Edit, answer No, and save.\n\nCoral's rec: Do both in one sitting. Stop if a form asks for a document.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T21:37:34.948Z",
+      "createdAt": "2026-12-31T21:42:09.561Z",
       "sortOrder": 1,
       "source": "coral/attention-rollup"
     },
     {
-      "id": "c465a2aa-010b-4eb0-ac77-e484ceb61396",
+      "id": "79c08be0-7124-42e1-bdbc-bdb5471a7b88",
+      "title": "May build 47 go to App Store review as version 1.1.2?",
+      "description": "🔴 #64 · The age answers go live with 1.1.2. May build 47 go to App Store review?\n\nCoral's rec: Yes, this week. Review took about ten hours last time, and the age answers are due Jan 12.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 0 days (since 2026-12-31)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2026-12-31T21:42:09.561Z",
+      "sortOrder": 2,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "aaebea91-31f9-42b9-ae2a-42ac87737b4e",
       "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
       "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2026-12-31 · waiting 140 days (since 2026-08-13)",
       "completed": false,
       "status": "todo",
-      "createdAt": "2026-12-31T21:37:34.948Z",
-      "sortOrder": 2,
+      "createdAt": "2026-12-31T21:42:09.561Z",
+      "sortOrder": 3,
       "source": "coral/attention-rollup"
     }
   ]

@@ -1,30 +1,60 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2026-12-31 13:37 PST",
+  "as_of": "2026-12-31 13:42 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
+    {
+      "id": "onejob-build-47-app-store-review",
+      "project": "One Job",
+      "poc": "Coral",
+      "owner": "Coral",
+      "type": "pick",
+      "essence": "May build 47 go to App Store review as version 1.1.2?",
+      "hover": "The two age answers are set on the 1.1.2 record and go live only when 1.1.2 is released.",
+      "why": {
+        "reason": "due",
+        "calm": false,
+        "text": "Apple wants the age answers by 2027-01-12. The age rating can't change on the live 1.1.1; it changes with the next version."
+      },
+      "briefing": "The age rating was locked while no new version was in preparation. On your yes Coral created the 1.1.2 version record (no build, nothing submitted) and set Shared Location and Dating and Relationships to No on it; Apple reads both back as No there, and still unanswered on the live 1.1.1. Apple's page says changes \"will be released with your next app version\", so Coral thinks the answers count only once 1.1.2 is released, and doesn't know whether a pending version satisfies the Jan 12 date. Build 47 is the natural 1.1.2: you passed it on your phone on 12-31 and Apple approved it for Pilot. It is 46 plus a second security fix in the layer under the app. A yes covers submitting 47 for review as 1.1.2, with release held for your button. Store text: \"Security fixes in the layer under the app. Nothing looks different.\" Coral's recommendation: yes, this week.",
+      "context": "https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47.md",
+      "ctxlabel": "What's in build 47 (GitHub)",
+      "ask": {
+        "options": [
+          {
+            "label": "Yes, 47 to App Store review",
+            "rec": true
+          },
+          {
+            "label": "Not yet"
+          }
+        ]
+      },
+      "effort": "click",
+      "rank": 1
+    },
     {
       "id": "onejob-apple-four-answers",
       "project": "One Job",
       "poc": "Coral",
       "owner": "Coral",
       "type": "misc",
-      "essence": "Set Apple's four answers to No in App Store Connect.",
-      "hover": "You said yes to No on all four; Apple's key refused them, so they need your sign-in.",
+      "essence": "Set the two China mainland declarations to No.",
+      "hover": "The age answers are done on the 1.1.2 record; these two are out of the key's reach.",
       "why": {
         "reason": "due",
         "calm": false,
-        "text": "Age answers are due 2027-01-12 and the China mainland declarations 2027-01-31. Coral tried the age answers on 2026-12-31 and Apple refused the key."
+        "text": "Due verified by 2027-01-31. You said yes to No on all four on 2026-12-31; the key can't set these two."
       },
-      "briefing": "You said yes to answering No to Apple's four new questions. Coral tried the two age answers with the App Store Connect key and Apple refused (\"This age rating declaration is not editable\"); nothing was changed, and the China declarations are out of the key's reach. The steps, from Apple's help pages (Coral has not seen the screens, so a label may differ): 1. Sign in at appstoreconnect.apple.com/apps and open One Job. 2. In the sidebar, under General, click App Information; edit the age rating, answer No to Shared Location and No to Dating and Relationships, and save. 3. In the sidebar, under General, click App Compliance. 4. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save. 5. Next to Security Assessment, click Edit, answer No, and save. If a China form asks for a document after a No, stop and tell Coral. Afterwards Coral reads the age answers back from Apple; Coral can't read the China ones, so say what the page shows.",
+      "briefing": "You said yes to answering No to Apple's four new questions. The two age answers are set on the 1.1.2 record. The two China mainland declarations are left, and the App Store Connect key can't reach them. The steps, from Apple's help page (Coral has not seen the screens, so a label may differ): 1. Sign in at appstoreconnect.apple.com/apps and open One Job. 2. In the sidebar, under General, click App Compliance. 3. Next to AI-Generated or Synthetic Content, click Edit, answer No, and save. 4. Next to Security Assessment, click Edit, answer No, and save. If a form asks for a document after a No, stop and tell Coral. Coral can't read these back from Apple, so say what the page shows afterwards.",
       "context": "https://appstoreconnect.apple.com/apps",
       "ctxlabel": "App Store Connect (your sign-in)",
       "ask": {
-        "done": "All four are set to No"
+        "done": "Both are set to No"
       },
       "effort": "minutes",
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "onejob-ux-walk-step-4",
@@ -47,7 +77,7 @@
         "placeholder": "Anything that made you hesitate"
       },
       "effort": "sitting",
-      "rank": 2
+      "rank": 3
     }
   ]
 }
