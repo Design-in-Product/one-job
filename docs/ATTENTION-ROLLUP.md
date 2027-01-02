@@ -1,6 +1,6 @@
-# One Job — what needs xian · v149 (2026-12-31)
+# One Job — what needs xian · v150 (2027-01-01)
 
-**Cite as "Coral rollup v149".** One file, one URL:
+**Cite as "Coral rollup v150".** One file, one URL:
 https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md
 Older items, settled decisions and history:
 [`docs/archive/ATTENTION-ROLLUP-ARCHIVE.md`](archive/ATTENTION-ROLLUP-ARCHIVE.md).
@@ -8,7 +8,9 @@ The narrative is in `development/coral-logs/`.
 
 ## Where things stand
 
-One thing is open for you, and you have said it waits:
+Two things are open for you. The first is new:
+- **Release 1.1.2 (65):** Apple approved it on 01-01. It is held for
+  your button in App Store Connect.
 - **UX walk (22):** step 4, going into a card. Step 3 is given; the
   question is in this item.
 
@@ -96,6 +98,35 @@ In progress, mine, nothing needed from you:
   doc. It is not in a store build.
 
 ## Open
+
+### 🔴 65. Apple approved 1.1.2. Release it to the App Store?
+Apple finished its review on Fri 01-01 at about 18:50 PT. I read the
+state from App Store Connect at 20:13 PT: version 1.1.2 (build 47) is
+"PENDING_DEVELOPER_RELEASE", release manual. Nothing reaches the App
+Store until you press the button. 1.1.2 is 1.1.1 plus a second
+security fix in the layer under the app; nothing looks different. You
+passed build 47 on your phone on 12-31 and the Pilot group has had it
+since. It also carries the two age answers (both No), which Apple
+wants by Jan 12: they read No on this version's record and are still
+unanswered on the live one, so I think they count once this is
+released. I know of no reason to hold it. The steps are the ones you
+used for 1.1.1 on 12-31; I have not seen the page, so a label may
+differ. Afterwards I read the state and the age answers back from
+Apple and record them. The build's note:
+https://github.com/Design-in-Product/one-job/blob/main/docs/releases/1.1.2-47.md
+**Steps:**
+1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.
+2. In the left rail, under iOS App, open 1.1.2 (it says Pending Developer Release).
+3. Press the release button at the top right, and confirm.
+
+**Where to act:** App Store Connect, with your sign-in. Then tell Coral
+in session, or mark this item's card in your rollup.
+**Since:** 2027-01-01
+**Effort:** minutes (sign in, one button)
+**Card:** onejob-release-1-1-2
+**Ask:** Release version 1.1.2 to the App Store?
+**Rec:** Release it now. It ships the second security fix and puts
+the age answers in place before Jan 12.
 
 ### 🟡 22. UX walk, step 4: into a card. What works and what doesn't?
 Step 3 (adding a card) is given: both ways work. Your one catch, a card

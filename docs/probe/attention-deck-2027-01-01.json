@@ -1,0 +1,27 @@
+{
+  "app": "one-job",
+  "version": 2,
+  "exportedAt": "2027-01-02T04:13:29.471Z",
+  "tasks": [
+    {
+      "id": "ec020ee7-0de0-458e-98ac-ef4735545b45",
+      "title": "Release version 1.1.2 to the App Store?",
+      "description": "🔴 #65 · Apple approved 1.1.2. Release it to the App Store?\n\n1. Sign in at https://appstoreconnect.apple.com/apps and open One Job.\n2. In the left rail, under iOS App, open 1.1.2 (it says Pending Developer Release).\n3. Press the release button at the top right, and confirm.\n\nCoral's rec: Release it now. It ships the second security fix and puts the age answers in place before Jan 12.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2027-01-01 · waiting 0 days (since 2027-01-01)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2027-01-02T04:13:29.471Z",
+      "sortOrder": 1,
+      "source": "coral/attention-rollup"
+    },
+    {
+      "id": "d60e1cdf-73c8-47ba-8392-ab587aa580f5",
+      "title": "UX walk, step 4: go into a card. What feels right and what doesn't?",
+      "description": "🟡 #22 · UX walk, step 4: into a card. What works and what doesn't?\n\nCoral's rec: Start from a card with a sub-deck. If anything makes you hesitate, that's the thing to tell me.\n\nFull context: docs/ATTENTION-ROLLUP.md\n— dealt by Coral · 2027-01-01 · waiting 141 days (since 2026-08-13)",
+      "completed": false,
+      "status": "todo",
+      "createdAt": "2027-01-02T04:13:29.471Z",
+      "sortOrder": 2,
+      "source": "coral/attention-rollup"
+    }
+  ]
+}

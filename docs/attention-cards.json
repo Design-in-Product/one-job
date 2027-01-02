@@ -1,9 +1,31 @@
 {
   "generated_by": "Coral",
   "format": "designinproduct docs/conventions/attention-cards.md",
-  "as_of": "2027-01-01 17:49 PST",
+  "as_of": "2027-01-01 20:13 PST",
   "board": "https://github.com/Design-in-Product/one-job/blob/main/docs/ATTENTION-ROLLUP.md",
   "cards": [
+    {
+      "id": "onejob-release-1-1-2",
+      "project": "One Job",
+      "poc": "Coral",
+      "owner": "Coral",
+      "type": "misc",
+      "essence": "Apple approved 1.1.2. Release it to the App Store?",
+      "hover": "Version 1.1.2 (build 47) is Pending Developer Release; nothing ships until you press the button.",
+      "why": {
+        "reason": "due",
+        "calm": false,
+        "text": "Apple finished review on 2027-01-01 at about 18:50 PT. 1.1.2 carries the two age answers Apple wants by 2027-01-12."
+      },
+      "briefing": "Apple approved version 1.1.2 (build 47) on 01-01. Coral read the state from App Store Connect at 20:13 PT: Pending Developer Release, release manual. 1.1.2 is 1.1.1 plus a second security fix in the layer under the app; nothing looks different. You passed build 47 on your phone on 12-31 and the Pilot group has had it since. It also carries the two age answers (both No) that Apple wants by Jan 12: they read No on this version's record and are still unanswered on the live one, so Coral thinks they count once this is released. Coral knows of no reason to hold it. The steps, as for 1.1.1: 1. Sign in at appstoreconnect.apple.com/apps and open One Job. 2. In the left rail, under iOS App, open 1.1.2 (it says Pending Developer Release). 3. Press the release button at the top right, and confirm. Coral has not seen the page, so a label may differ. Afterwards Coral reads the state and the age answers back from Apple and records them. Coral's recommendation: release it now.",
+      "context": "https://appstoreconnect.apple.com/apps",
+      "ctxlabel": "App Store Connect (your sign-in)",
+      "ask": {
+        "done": "I released 1.1.2"
+      },
+      "effort": "minutes",
+      "rank": 1
+    },
     {
       "id": "onejob-ux-walk-step-4",
       "project": "One Job",
@@ -25,7 +47,7 @@
         "placeholder": "Anything that made you hesitate"
       },
       "effort": "sitting",
-      "rank": 1
+      "rank": 2
     }
   ]
 }
